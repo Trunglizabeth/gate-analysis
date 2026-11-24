@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env_py310/
+.ipynb_checkpoints/
+
+# Bí mật
+.env
+*.key
+*credentials*.json
+service-account*.json
+
+# Dữ liệu, log thô, checkpoint (lưu trên GCS)
+data/
+runs/
+checkpoints/
+cache/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.zip
+
+# LaTeX build
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.synctex.gz
+paper/*.fdb_latexmk
+paper/*.fls
+
+# Hệ điều hành
+.DS_Store
+Thumbs.db
