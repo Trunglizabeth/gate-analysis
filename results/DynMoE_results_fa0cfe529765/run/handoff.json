@@ -1,0 +1,59 @@
+{
+  "notebook_basis": "moemoe(1).ipynb",
+  "experiment": {
+    "gate_init": "orthogonal",
+    "gate_init_scale": 32.0,
+    "gate_backward": "formula",
+    "eval_k0_rule": "argmax_weight1",
+    "seeds": [
+      0
+    ],
+    "model_name_or_path": "bert-large-cased",
+    "model_revision": "06fa25dc1b6e034e91607fd67c247051ccaeff65",
+    "source_commit": "49272326e794b24bbebe3a9c6df3c079b3dd887b",
+    "tasks": [
+      "mrpc",
+      "cola",
+      "rte"
+    ],
+    "n_splits": 5,
+    "split_seed": 42,
+    "holdout_split": {
+      "mrpc": "test",
+      "cola": "validation",
+      "rte": "validation"
+    },
+    "selection": "validation_loss_min_delta",
+    "batch_size": 32,
+    "eval_batch_size": 8,
+    "gradient_accumulation_steps": 1,
+    "variant": "C",
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "epochs": 10,
+    "max_length": 128,
+    "precision": "fp16",
+    "moe_layers": [
+      10
+    ],
+    "num_experts": 8,
+    "max_expert_num": 16,
+    "expert_repeat": 16,
+    "aux_loss_weight": 0.01,
+    "early_stopping_patience": 2,
+    "early_stopping_min_delta": 0.0001,
+    "min_epochs": 5,
+    "router_no_decay": true,
+    "router_capture_examples": 64,
+    "reset_training_rng_after_moe": true,
+    "log_router_weights": true,
+    "save_best_model": false,
+    "checkpoint_precision": "fp16"
+  },
+  "run_directory": "/content/drive/MyDrive/dynmoe_project/runs/bs32_k5_fa0cfe529765",
+  "layout": "run/seed_<s>/<task>/fold_<k>/result.json (seeds are not part of RUN_ID)",
+  "selection": "best epoch selected by CV validation task loss and min_delta; holdout scored at every epoch",
+  "resume_policy": "skip completed folds; restart incomplete fold from epoch 1",
+  "checkpoint_policy": "save_best_model=False",
+  "setup_logs": "/content/drive/MyDrive/dynmoe_project/setup_logs"
+}

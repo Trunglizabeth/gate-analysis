@@ -1,0 +1,7 @@
+DATA_READY mrpc {"origin": {"loader": "original_local_glue_builder", "code_commit": "49272326e794b24bbebe3a9c6df3c079b3dd887b"}, "dataset_fingerprint": "6d4000dc6cf56b0d", "split_sizes": {"train": 3668, "validation": 408, "test": 1725}, "labels": ["not_equivalent", "equivalent"], "n_splits": 5, "holdout": {"split": "test", "num_examples": 1725, "label_counts": {"1": 1147, "0": 578}, "dataset_fingerprint": "df6f5aca5ed1afe2"}}
+DATA_READY cola {"origin": {"loader": "original_local_glue_builder", "code_commit": "49272326e794b24bbebe3a9c6df3c079b3dd887b"}, "dataset_fingerprint": "d4dd49e96aaa5f59", "split_sizes": {"train": 8551, "validation": 1043, "test": 1063}, "labels": ["unacceptable", "acceptable"], "n_splits": 5, "holdout": {"split": "validation", "num_examples": 1043, "label_counts": {"1": 721, "0": 322}, "dataset_fingerprint": "706d8217c8c8bca1"}}
+DATA_READY rte {"origin": {"loader": "original_local_glue_builder", "code_commit": "49272326e794b24bbebe3a9c6df3c079b3dd887b"}, "dataset_fingerprint": "dc73d415e3ae31d4", "split_sizes": {"train": 2490, "validation": 277, "test": 3000}, "labels": ["entailment", "not_entailment"], "n_splits": 5, "holdout": {"split": "validation", "num_examples": 277, "label_counts": {"1": 131, "0": 146}, "dataset_fingerprint": "02265af84a88cfef"}}
+
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]
+Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 2279.76it/s]
+ALL_ASSETS_READY /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65

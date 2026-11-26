@@ -1,0 +1,34 @@
+{
+  "status": "completed",
+  "mode": "full",
+  "config_hash": "9cd8cc5f1a70653a6a72d75cdd2c43631b599a628c11df5fb6e4f5fd77cc0524",
+  "task": "mrpc",
+  "fold": 3,
+  "model_seed": 0,
+  "gate_init_seed": 0,
+  "epochs_completed": 10,
+  "selection": "per_fold_best_epoch",
+  "best_epoch": 5,
+  "fold_val_best": {
+    "accuracy": 0.6907356948228883,
+    "f1": 0.8128606760098929
+  },
+  "fold_val_last": {
+    "accuracy": 0.6811989100817438,
+    "f1": 0.8088235294117647
+  },
+  "holdout_split": "test",
+  "holdout_examples": 1725,
+  "holdout_best": {
+    "accuracy": 0.6834782608695652,
+    "f1": 0.8055555555555556
+  },
+  "holdout_last": {
+    "accuracy": 0.6771014492753623,
+    "f1": 0.8046299544019643
+  },
+  "total_epoch_seconds": 1080.1470196330001,
+  "wall_seconds_this_process": 1087.4598319289998,
+  "peak_vram_gib": 14.376189708709717,
+  "run_directory": "/content/drive/MyDrive/dynmoe_project/runs/bs32_k5_955e5b5a5240/seed_0/mrpc/fold_03/s0_lr3e-05"
+}

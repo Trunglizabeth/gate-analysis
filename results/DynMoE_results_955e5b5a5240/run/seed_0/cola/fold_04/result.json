@@ -1,0 +1,30 @@
+{
+  "status": "completed",
+  "mode": "full",
+  "config_hash": "9cd8cc5f1a70653a6a72d75cdd2c43631b599a628c11df5fb6e4f5fd77cc0524",
+  "task": "cola",
+  "fold": 4,
+  "model_seed": 0,
+  "gate_init_seed": 0,
+  "epochs_completed": 10,
+  "selection": "per_fold_best_epoch",
+  "best_epoch": 7,
+  "fold_val_best": {
+    "matthews_correlation": 0.6805784795194446
+  },
+  "fold_val_last": {
+    "matthews_correlation": 0.6696718677567848
+  },
+  "holdout_split": "validation",
+  "holdout_examples": 1043,
+  "holdout_best": {
+    "matthews_correlation": 0.6362621815348365
+  },
+  "holdout_last": {
+    "matthews_correlation": 0.625700128214775
+  },
+  "total_epoch_seconds": 1074.4873879889983,
+  "wall_seconds_this_process": 1081.2161255070005,
+  "peak_vram_gib": 10.405762195587158,
+  "run_directory": "/content/drive/MyDrive/dynmoe_project/runs/bs32_k5_955e5b5a5240/seed_0/cola/fold_04/s0_lr3e-05"
+}

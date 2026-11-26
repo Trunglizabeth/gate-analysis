@@ -1,0 +1,481 @@
+/content/drive/MyDrive/dynmoe_project/runs/bs32_k5_955e5b5a5240/smoke/seed_0/mrpc/fold_01/s0_lr3e-05
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/accelerate/accelerator.py:427: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  self.scaler = torch.cuda.amp.GradScaler(**kwargs)
+FOLD 1: train=2934, val=734, holdout[test]=1725
+loading configuration file /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65/config.json
+Model config BertConfig {
+  "_name_or_path": "/content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65",
+  "architectures": [
+    "BertForMaskedLM"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "classifier_dropout": null,
+  "directionality": "bidi",
+  "finetuning_task": "mrpc",
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 4096,
+  "layer_norm_eps": 1e-12,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 24,
+  "pad_token_id": 0,
+  "pooler_fc_size": 768,
+  "pooler_num_attention_heads": 12,
+  "pooler_num_fc_layers": 3,
+  "pooler_size_per_head": 128,
+  "pooler_type": "first_token_transform",
+  "position_embedding_type": "absolute",
+  "transformers_version": "4.31.0",
+  "type_vocab_size": 2,
+  "use_cache": true,
+  "vocab_size": 28996
+}
+
+loading configuration file /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65/config.json
+Model config BertConfig {
+  "_name_or_path": "/content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65",
+  "architectures": [
+    "BertForMaskedLM"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "classifier_dropout": null,
+  "directionality": "bidi",
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 4096,
+  "layer_norm_eps": 1e-12,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 24,
+  "pad_token_id": 0,
+  "pooler_fc_size": 768,
+  "pooler_num_attention_heads": 12,
+  "pooler_num_fc_layers": 3,
+  "pooler_size_per_head": 128,
+  "pooler_type": "first_token_transform",
+  "position_embedding_type": "absolute",
+  "transformers_version": "4.31.0",
+  "type_vocab_size": 2,
+  "use_cache": true,
+  "vocab_size": 28996
+}
+
+loading file vocab.txt
+loading file tokenizer.json
+loading file added_tokens.json
+loading file special_tokens_map.json
+loading file tokenizer_config.json
+loading configuration file /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65/config.json
+Model config BertConfig {
+  "_name_or_path": "/content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65",
+  "architectures": [
+    "BertForMaskedLM"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "classifier_dropout": null,
+  "directionality": "bidi",
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 4096,
+  "layer_norm_eps": 1e-12,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 24,
+  "pad_token_id": 0,
+  "pooler_fc_size": 768,
+  "pooler_num_attention_heads": 12,
+  "pooler_num_fc_layers": 3,
+  "pooler_size_per_head": 128,
+  "pooler_type": "first_token_transform",
+  "position_embedding_type": "absolute",
+  "transformers_version": "4.31.0",
+  "type_vocab_size": 2,
+  "use_cache": true,
+  "vocab_size": 28996
+}
+
+loading weights file /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65/model.safetensors
+Some weights of the model checkpoint at /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65 were not used when initializing BertForSequenceClassification: ['cls.seq_relationship.weight', 'cls.predictions.transform.dense.bias', 'cls.predictions.transform.dense.weight', 'cls.predictions.transform.LayerNorm.weight', 'cls.predictions.transform.LayerNorm.bias', 'cls.predictions.bias', 'cls.seq_relationship.bias']
+- This IS expected if you are initializing BertForSequenceClassification from the checkpoint of a model trained on another task or with another architecture (e.g. initializing a BertForSequenceClassification model from a BertForPreTraining model).
+- This IS NOT expected if you are initializing BertForSequenceClassification from the checkpoint of a model that you expect to be exactly identical (initializing a BertForSequenceClassification model from a BertForSequenceClassification model).
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65 and are newly initialized: ['classifier.weight', 'classifier.bias']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+all layers:  24
+layer 10, weight_0 torch.Size([4096, 1024]), weight_1 torch.Size([1024, 4096]), bias_1 torch.Size([1024])
+begin constructing MoEs...
+weight_0.shape[0] {} 4096
+==dynamic moe==
+Random cluster!
+/content/dynmoe_local/DynMoE/EMoE/Language/moe_utils.py:105: UserWarning: torch.range is deprecated and will be removed in a future release because its behavior is inconsistent with Python's range builtin. Instead, use torch.arange, which produces values in [start, end).
+  expert_ids = torch.range(0, args.max_expert_num-1).unsqueeze(1).repeat(1, expert_size).view(-1).to(weight_0.device)
+Repeat experts 16 times, each expert size 4096
+Gate types:  ['GAMoEGate']
+16
+Random init gate
+turn FFN to MoE
+
+Running tokenizer on dataset:   0%|          | 0/2934 [00:00<?, ? examples/s]
+Running tokenizer on dataset:  34%|███▍      | 1000/2934 [00:00<00:00, 3128.04 examples/s]
+Running tokenizer on dataset:  68%|██████▊   | 2000/2934 [00:00<00:00, 4085.69 examples/s]
+Running tokenizer on dataset: 100%|██████████| 2934/2934 [00:00<00:00, 4528.20 examples/s]
+Running tokenizer on dataset: 100%|██████████| 2934/2934 [00:00<00:00, 4192.17 examples/s]
+
+Running tokenizer on dataset:   0%|          | 0/734 [00:00<?, ? examples/s]
+Running tokenizer on dataset: 100%|██████████| 734/734 [00:00<00:00, 4905.74 examples/s]
+Running tokenizer on dataset: 100%|██████████| 734/734 [00:00<00:00, 4640.25 examples/s]
+
+Running tokenizer on dataset:   0%|          | 0/1725 [00:00<?, ? examples/s]
+Running tokenizer on dataset:  58%|█████▊    | 1000/1725 [00:00<00:00, 5191.97 examples/s]
+Running tokenizer on dataset: 100%|██████████| 1725/1725 [00:00<00:00, 5314.83 examples/s]
+Running tokenizer on dataset: 100%|██████████| 1725/1725 [00:00<00:00, 5166.61 examples/s]
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/accelerate/accelerator.py:510: FutureWarning: The `use_fp16` property is deprecated and will be removed in version 1.0 of Accelerate use `Accelerator.mixed_precision == 'fp16'` instead.
+  warnings.warn(
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/accelerate/accelerator.py:1301: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  new_forward = torch.cuda.amp.autocast(dtype=torch.float16)(model_forward_func)
+
+  0%|          | 0/8 [00:00<?, ?it/s]You're using a BertTokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+Average Top K is 4.062855243682861, max is 8
+
+ 12%|█▎        | 1/8 [00:03<00:23,  3.41s/it]Average Top K is 4.041406154632568, max is 8
+
+ 25%|██▌       | 2/8 [00:04<00:11,  1.83s/it]Average Top K is 4.033984661102295, max is 8
+
+ 38%|███▊      | 3/8 [00:04<00:06,  1.33s/it]Average Top K is 3.9889914989471436, max is 7
+
+ 50%|█████     | 4/8 [00:05<00:04,  1.12s/it]Average Top K is 4.0031962394714355, max is 8
+
+ 62%|██████▎   | 5/8 [00:06<00:02,  1.01it/s]Average Top K is 3.9235026836395264, max is 7
+
+ 75%|███████▌  | 6/8 [00:07<00:01,  1.07it/s]Average Top K is 4.00994348526001, max is 8
+
+ 88%|████████▊ | 7/8 [00:08<00:00,  1.13it/s]Average Top K is 3.985546827316284, max is 7
+
+100%|██████████| 8/8 [00:08<00:00,  1.20it/s]Average Top K is 4.07244348526001, max is 7
+Average Top K is 3.9984376430511475, max is 7
+Average Top K is 4.012152671813965, max is 7
+Average Top K is 4.271484375, max is 7
+Average Top K is 4.142187595367432, max is 7
+Average Top K is 4.0078125, max is 7
+Average Top K is 4.067708492279053, max is 7
+Average Top K is 4.14756965637207, max is 7
+Average Top K is 3.979687452316284, max is 7
+Average Top K is 3.966796875, max is 7
+Average Top K is 4.076388835906982, max is 7
+Average Top K is 3.9895832538604736, max is 7
+Average Top K is 4.042410850524902, max is 7
+Average Top K is 3.9312500953674316, max is 7
+Average Top K is 4.035937786102295, max is 7
+Average Top K is 3.946180582046509, max is 7
+Average Top K is 4.020833492279053, max is 7
+Average Top K is 3.975694417953491, max is 7
+Average Top K is 3.9045138359069824, max is 7
+Average Top K is 3.885937452316284, max is 7
+Average Top K is 4.001562595367432, max is 7
+Average Top K is 4.029687404632568, max is 7
+Average Top K is 4.079687595367432, max is 7
+Average Top K is 4.128472328186035, max is 7
+Average Top K is 3.881944417953491, max is 7
+Average Top K is 3.9859375953674316, max is 7
+Average Top K is 4.098958492279053, max is 7
+Average Top K is 4.055397987365723, max is 7
+Average Top K is 4.0078125, max is 7
+Average Top K is 3.918750047683716, max is 7
+Average Top K is 4.05859375, max is 7
+Average Top K is 4.078125, max is 7
+Average Top K is 4.1015625, max is 7
+Average Top K is 3.96875, max is 7
+Average Top K is 3.9859375953674316, max is 7
+Average Top K is 4.028125286102295, max is 7
+Average Top K is 4.027777671813965, max is 7
+Average Top K is 3.9431819915771484, max is 8
+Average Top K is 4.0546875, max is 7
+Average Top K is 3.9176137447357178, max is 7
+Average Top K is 4.0625, max is 7
+Average Top K is 4.0, max is 7
+Average Top K is 4.111111164093018, max is 7
+Average Top K is 3.984375, max is 7
+Average Top K is 3.97265625, max is 7
+Average Top K is 3.98828125, max is 7
+Average Top K is 3.9625000953674316, max is 7
+Average Top K is 4.082386493682861, max is 7
+Average Top K is 4.045138835906982, max is 7
+Average Top K is 4.126562595367432, max is 7
+Average Top K is 4.107638835906982, max is 7
+Average Top K is 4.035511493682861, max is 7
+Average Top K is 4.13194465637207, max is 7
+Average Top K is 3.918402910232544, max is 7
+Average Top K is 3.981250047683716, max is 7
+Average Top K is 4.015625, max is 7
+Average Top K is 3.954545497894287, max is 7
+Average Top K is 3.921875, max is 7
+Average Top K is 3.9859375953674316, max is 7
+Average Top K is 4.039930820465088, max is 7
+Average Top K is 4.048611164093018, max is 7
+Average Top K is 4.034375190734863, max is 7
+Average Top K is 3.9236111640930176, max is 7
+Average Top K is 4.118750095367432, max is 7
+Average Top K is 4.0234375, max is 7
+Average Top K is 3.9596354961395264, max is 7
+Average Top K is 3.9602274894714355, max is 7
+Average Top K is 3.9602274894714355, max is 7
+Average Top K is 4.032986164093018, max is 7
+Average Top K is 3.93359375, max is 7
+Average Top K is 3.9593751430511475, max is 8
+Average Top K is 3.8977274894714355, max is 7
+Average Top K is 3.8707387447357178, max is 7
+Average Top K is 3.8136162757873535, max is 7
+Average Top K is 3.8921875953674316, max is 7
+Average Top K is 3.9312500953674316, max is 7
+Average Top K is 3.8765625953674316, max is 7
+Average Top K is 3.985795497894287, max is 7
+Average Top K is 3.8958334922790527, max is 7
+Average Top K is 4.087890625, max is 7
+Average Top K is 4.010416507720947, max is 7
+Average Top K is 3.9019887447357178, max is 7
+Average Top K is 3.950284242630005, max is 7
+Average Top K is 3.987847328186035, max is 7
+Average Top K is 4.0546875, max is 7
+Average Top K is 4.005208492279053, max is 7
+Average Top K is 3.98828125, max is 7
+Average Top K is 3.878124952316284, max is 7
+Average Top K is 4.010416507720947, max is 7
+Average Top K is 4.040625095367432, max is 7
+Average Top K is 4.105902671813965, max is 7
+Average Top K is 3.972916841506958, max is 7
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+Average Top K is 3.9515626430511475, max is 7
+Average Top K is 4.010416507720947, max is 7
+Average Top K is 3.9921875, max is 7
+Average Top K is 3.981250047683716, max is 7
+Average Top K is 3.9828126430511475, max is 7
+Average Top K is 4.056250095367432, max is 7
+Average Top K is 4.046875, max is 7
+Average Top K is 3.8923611640930176, max is 7
+Average Top K is 4.078125, max is 7
+Average Top K is 4.164930820465088, max is 7
+Average Top K is 3.961805582046509, max is 7
+Average Top K is 3.7903647422790527, max is 7
+Average Top K is 3.934375047683716, max is 7
+Average Top K is 4.125, max is 7
+Average Top K is 3.971874952316284, max is 7
+Average Top K is 3.8385417461395264, max is 7
+Average Top K is 3.9460227489471436, max is 7
+Average Top K is 3.8333332538604736, max is 7
+Average Top K is 4.017361164093018, max is 7
+Average Top K is 3.9201388359069824, max is 7
+Average Top K is 4.009375095367432, max is 8
+Average Top K is 3.984375, max is 7
+Average Top K is 4.203125, max is 7
+Average Top K is 4.096590995788574, max is 8
+Average Top K is 4.145312786102295, max is 7
+Average Top K is 4.064062595367432, max is 8
+Average Top K is 3.854687452316284, max is 7
+Average Top K is 3.935096263885498, max is 8
+Average Top K is 4.037109375, max is 7
+Average Top K is 4.02734375, max is 7
+Average Top K is 4.092187404632568, max is 7
+Average Top K is 3.9671876430511475, max is 7
+Average Top K is 3.895312547683716, max is 7
+Average Top K is 4.059027671813965, max is 7
+Average Top K is 4.014062404632568, max is 6
+Average Top K is 3.9005682468414307, max is 7
+Average Top K is 3.9630682468414307, max is 7
+Average Top K is 4.106250286102295, max is 7
+Average Top K is 4.142578125, max is 7
+Average Top K is 3.9453125, max is 7
+Average Top K is 4.0078125, max is 7
+Average Top K is 4.048611164093018, max is 7
+Average Top K is 4.036458492279053, max is 7
+Average Top K is 4.107638835906982, max is 7
+Average Top K is 3.981250047683716, max is 7
+Average Top K is 3.9758524894714355, max is 7
+Average Top K is 4.0, max is 7
+Average Top K is 4.015625, max is 8
+Average Top K is 3.913194417953491, max is 7
+Average Top K is 3.9593751430511475, max is 7
+Average Top K is 3.842329740524292, max is 7
+Average Top K is 3.9296875, max is 7
+Average Top K is 3.8806819915771484, max is 7
+Average Top K is 3.9984376430511475, max is 7
+Average Top K is 3.989062547683716, max is 7
+Average Top K is 4.025000095367432, max is 8
+Average Top K is 4.013888835906982, max is 7
+Average Top K is 4.126736164093018, max is 8
+Average Top K is 3.8948864936828613, max is 7
+Average Top K is 3.914930582046509, max is 7
+Average Top K is 4.032986164093018, max is 8
+Average Top K is 3.9357638359069824, max is 7
+Average Top K is 4.0, max is 6
+Average Top K is 4.067708492279053, max is 7
+Average Top K is 4.042187690734863, max is 8
+Average Top K is 3.918750047683716, max is 8
+Average Top K is 4.135937690734863, max is 7
+Average Top K is 3.971874952316284, max is 7
+Average Top K is 4.0089287757873535, max is 7
+Average Top K is 3.8963069915771484, max is 7
+Average Top K is 3.9036459922790527, max is 7
+Average Top K is 4.014062404632568, max is 8
+Average Top K is 3.892045497894287, max is 8
+Average Top K is 4.065340995788574, max is 8
+Average Top K is 4.103125095367432, max is 7
+Average Top K is 4.032986164093018, max is 8
+Average Top K is 4.042187690734863, max is 7
+Average Top K is 4.0, max is 8
+Average Top K is 3.8828125, max is 7
+Average Top K is 3.972222328186035, max is 7
+Average Top K is 4.145312786102295, max is 7
+Average Top K is 3.9765625, max is 7
+Average Top K is 3.979687452316284, max is 7
+Average Top K is 4.037499904632568, max is 8
+Average Top K is 3.964062452316284, max is 7
+Average Top K is 4.055555820465088, max is 7
+Average Top K is 4.052083492279053, max is 7
+Average Top K is 4.014062404632568, max is 7
+Average Top K is 4.185763835906982, max is 7
+Average Top K is 4.084374904632568, max is 7
+Average Top K is 4.073863983154297, max is 7
+Average Top K is 4.025390625, max is 8
+Average Top K is 4.080078125, max is 7
+Average Top K is 4.12890625, max is 7
+Average Top K is 3.944444417953491, max is 8
+Average Top K is 4.03125, max is 7
+Average Top K is 3.9765625, max is 7
+Average Top K is 3.8843750953674316, max is 8
+Average Top K is 3.9739582538604736, max is 7
+Average Top K is 4.067708492279053, max is 7
+Average Top K is 3.95703125, max is 8
+Average Top K is 3.9312500953674316, max is 7
+Average Top K is 4.166666507720947, max is 7
+Average Top K is 3.845170497894287, max is 7
+Average Top K is 3.973437547683716, max is 7
+Average Top K is 4.086805820465088, max is 7
+Average Top K is 3.972222328186035, max is 7
+Average Top K is 4.03125, max is 7
+Average Top K is 4.07244348526001, max is 7
+Average Top K is 3.966796875, max is 7
+Average Top K is 3.9446024894714355, max is 8
+Average Top K is 4.010416507720947, max is 7
+Average Top K is 4.055555820465088, max is 7
+Average Top K is 3.924715995788574, max is 7
+Average Top K is 3.903125047683716, max is 7
+Average Top K is 3.862215995788574, max is 7
+Average Top K is 4.142361164093018, max is 7
+Average Top K is 4.112847328186035, max is 7
+Average Top K is 4.078125, max is 7
+Average Top K is 3.926562547683716, max is 8
+Average Top K is 4.134375095367432, max is 8
+Average Top K is 4.162109375, max is 7
+Average Top K is 3.979687452316284, max is 7
+Average Top K is 4.012152671813965, max is 7
+Average Top K is 3.948317527770996, max is 7
+Average Top K is 4.045312404632568, max is 7
+Average Top K is 4.154296875, max is 8
+Average Top K is 4.098958492279053, max is 8
+Average Top K is 4.024305820465088, max is 7
+Average Top K is 3.9359376430511475, max is 7
+Average Top K is 4.05078125, max is 7
+Average Top K is 4.098437786102295, max is 7
+Average Top K is 4.1171875, max is 7
+Average Top K is 4.123263835906982, max is 7
+Average Top K is 4.112847328186035, max is 7
+Average Top K is 4.026041507720947, max is 7
+Average Top K is 4.044921875, max is 7
+Average Top K is 4.074652671813965, max is 7
+Average Top K is 3.8167614936828613, max is 7
+Average Top K is 4.026562690734863, max is 7
+Average Top K is 4.0234375, max is 7
+Average Top K is 4.154017925262451, max is 7
+Average Top K is 4.02734375, max is 7
+Average Top K is 3.960069417953491, max is 7
+Average Top K is 4.01953125, max is 8
+Average Top K is 4.095170497894287, max is 7
+Average Top K is 4.060546875, max is 7
+Average Top K is 3.9861111640930176, max is 8
+Average Top K is 3.9270832538604736, max is 8
+Average Top K is 3.9943182468414307, max is 7
+Average Top K is 3.8489584922790527, max is 7
+Average Top K is 4.004687786102295, max is 7
+Average Top K is 4.16015625, max is 8
+Average Top K is 4.168402671813965, max is 7
+Average Top K is 4.1008524894714355, max is 7
+Average Top K is 4.019097328186035, max is 7
+Average Top K is 3.8578126430511475, max is 8
+Average Top K is 3.970170497894287, max is 7
+Average Top K is 4.03819465637207, max is 7
+Average Top K is 4.046875, max is 7
+Average Top K is 3.9921875, max is 7
+Average Top K is 4.109375, max is 8
+Average Top K is 4.053124904632568, max is 8
+Average Top K is 3.906250238418579, max is 7
+Average Top K is 3.9588069915771484, max is 8
+Average Top K is 4.104166507720947, max is 7
+Average Top K is 3.940624952316284, max is 7
+Average Top K is 4.194196701049805, max is 7
+Average Top K is 4.074652671813965, max is 7
+Average Top K is 4.142187595367432, max is 8
+Average Top K is 4.1953125, max is 7
+Average Top K is 4.1328125, max is 7
+Average Top K is 4.107812404632568, max is 7
+Average Top K is 4.056250095367432, max is 7
+Average Top K is 3.957812547683716, max is 7
+Average Top K is 3.934659242630005, max is 7
+Average Top K is 4.1321024894714355, max is 7
+Average Top K is 3.9826388359069824, max is 7
+Average Top K is 4.201388835906982, max is 7
+Average Top K is 3.9375, max is 7
+Average Top K is 3.8991477489471436, max is 7
+Average Top K is 3.934375047683716, max is 7
+Average Top K is 3.9616477489471436, max is 8
+Average Top K is 4.03125, max is 7
+Average Top K is 4.110937595367432, max is 7
+Average Top K is 3.944444417953491, max is 7
+Average Top K is 4.00994348526001, max is 7
+Average Top K is 3.9000000953674316, max is 8
+Average Top K is 4.041666507720947, max is 7
+Average Top K is 4.018750190734863, max is 8
+Average Top K is 4.005208492279053, max is 7
+Average Top K is 3.9609375, max is 7
+Average Top K is 3.955078125, max is 7
+Average Top K is 3.9593751430511475, max is 7
+Average Top K is 4.0859375, max is 7
+Average Top K is 3.96875, max is 7
+Average Top K is 4.133680820465088, max is 7
+Average Top K is 3.9616477489471436, max is 7
+Average Top K is 4.055555820465088, max is 7
+Average Top K is 4.065972328186035, max is 7
+Average Top K is 3.9750001430511475, max is 7
+Average Top K is 4.197916507720947, max is 7
+Average Top K is 3.9982638359069824, max is 7
+Average Top K is 3.944444417953491, max is 7
+Average Top K is 4.1875, max is 7
+Average Top K is 4.138888835906982, max is 7
+Average Top K is 3.942187547683716, max is 7
+Average Top K is 3.932812452316284, max is 7
+Average Top K is 4.06944465637207, max is 7
+Average Top K is 3.903409242630005, max is 6
+Average Top K is 4.140625, max is 7
+Average Top K is 4.0, max is 7
+Average Top K is 3.921875, max is 8
+Average Top K is 4.029296875, max is 7
+Average Top K is 4.0625, max is 8
+Average Top K is 3.859090805053711, max is 7
+EPOCH_RESULT {"epoch": 1, "optimizer_step": 8, "train_examples_seen": 256, "train_task_loss": 1.0026006698608398, "train_weighted_aux_loss": 0.012608617544174194, "train_total_loss": 1.0152093172073364, "val_task_loss": 0.8356727373047811, "active_experts": {"10": 8}, "peak_vram_gib": 13.181575775146484, "accuracy": 0.32561307901907355, "f1": 0.0, "fold_val_selection_score": 0.16280653950953677, "holdout_split": "test", "holdout_examples": 1725, "holdout_task_loss": 0.8301372848040816, "holdout_accuracy": 0.33507246376811595, "holdout_f1": 0.0, "router_W_norm": 3.9923575826048965, "router_W_relative_change": 0.004305509489130959, "router_grad_norm_mean": 0.020527882557298743, "epoch_seconds": 47.00511969299998}
+
+100%|██████████| 8/8 [00:47<00:00,  5.88s/it]
+FOLD_FINISHED {"status": "completed", "mode": "smoke", "config_hash": "9cd8cc5f1a70653a6a72d75cdd2c43631b599a628c11df5fb6e4f5fd77cc0524", "task": "mrpc", "fold": 1, "model_seed": 0, "gate_init_seed": 0, "epochs_completed": 1, "selection": "per_fold_best_epoch", "best_epoch": 1, "fold_val_best": {"accuracy": 0.32561307901907355, "f1": 0.0}, "fold_val_last": {"accuracy": 0.32561307901907355, "f1": 0.0}, "holdout_split": "test", "holdout_examples": 1725, "holdout_best": {"accuracy": 0.33507246376811595, "f1": 0.0}, "holdout_last": {"accuracy": 0.33507246376811595, "f1": 0.0}, "total_epoch_seconds": 47.00511969299998, "wall_seconds_this_process": 54.175763999000026, "peak_vram_gib": 13.181575775146484, "run_directory": "/content/drive/MyDrive/dynmoe_project/runs/bs32_k5_955e5b5a5240/smoke/seed_0/mrpc/fold_01/s0_lr3e-05"}

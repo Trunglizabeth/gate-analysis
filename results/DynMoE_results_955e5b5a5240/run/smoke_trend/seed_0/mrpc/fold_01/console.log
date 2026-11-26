@@ -1,0 +1,1168 @@
+/content/drive/MyDrive/dynmoe_project/runs/bs32_k5_955e5b5a5240/smoke_trend/seed_0/mrpc/fold_01/s0_lr3e-05
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/accelerate/accelerator.py:427: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  self.scaler = torch.cuda.amp.GradScaler(**kwargs)
+TREND_SMOKE subset: train=512, val=256, holdout=256
+FOLD 1: train=2934, val=734, holdout[test]=1725
+loading configuration file /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65/config.json
+Model config BertConfig {
+  "_name_or_path": "/content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65",
+  "architectures": [
+    "BertForMaskedLM"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "classifier_dropout": null,
+  "directionality": "bidi",
+  "finetuning_task": "mrpc",
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 4096,
+  "layer_norm_eps": 1e-12,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 24,
+  "pad_token_id": 0,
+  "pooler_fc_size": 768,
+  "pooler_num_attention_heads": 12,
+  "pooler_num_fc_layers": 3,
+  "pooler_size_per_head": 128,
+  "pooler_type": "first_token_transform",
+  "position_embedding_type": "absolute",
+  "transformers_version": "4.31.0",
+  "type_vocab_size": 2,
+  "use_cache": true,
+  "vocab_size": 28996
+}
+
+loading configuration file /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65/config.json
+Model config BertConfig {
+  "_name_or_path": "/content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65",
+  "architectures": [
+    "BertForMaskedLM"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "classifier_dropout": null,
+  "directionality": "bidi",
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 4096,
+  "layer_norm_eps": 1e-12,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 24,
+  "pad_token_id": 0,
+  "pooler_fc_size": 768,
+  "pooler_num_attention_heads": 12,
+  "pooler_num_fc_layers": 3,
+  "pooler_size_per_head": 128,
+  "pooler_type": "first_token_transform",
+  "position_embedding_type": "absolute",
+  "transformers_version": "4.31.0",
+  "type_vocab_size": 2,
+  "use_cache": true,
+  "vocab_size": 28996
+}
+
+loading file vocab.txt
+loading file tokenizer.json
+loading file added_tokens.json
+loading file special_tokens_map.json
+loading file tokenizer_config.json
+loading configuration file /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65/config.json
+Model config BertConfig {
+  "_name_or_path": "/content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65",
+  "architectures": [
+    "BertForMaskedLM"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "classifier_dropout": null,
+  "directionality": "bidi",
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 4096,
+  "layer_norm_eps": 1e-12,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 24,
+  "pad_token_id": 0,
+  "pooler_fc_size": 768,
+  "pooler_num_attention_heads": 12,
+  "pooler_num_fc_layers": 3,
+  "pooler_size_per_head": 128,
+  "pooler_type": "first_token_transform",
+  "position_embedding_type": "absolute",
+  "transformers_version": "4.31.0",
+  "type_vocab_size": 2,
+  "use_cache": true,
+  "vocab_size": 28996
+}
+
+loading weights file /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65/model.safetensors
+Some weights of the model checkpoint at /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65 were not used when initializing BertForSequenceClassification: ['cls.predictions.bias', 'cls.predictions.transform.dense.bias', 'cls.predictions.transform.LayerNorm.weight', 'cls.seq_relationship.weight', 'cls.predictions.transform.dense.weight', 'cls.predictions.transform.LayerNorm.bias', 'cls.seq_relationship.bias']
+- This IS expected if you are initializing BertForSequenceClassification from the checkpoint of a model trained on another task or with another architecture (e.g. initializing a BertForSequenceClassification model from a BertForPreTraining model).
+- This IS NOT expected if you are initializing BertForSequenceClassification from the checkpoint of a model that you expect to be exactly identical (initializing a BertForSequenceClassification model from a BertForSequenceClassification model).
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65 and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+all layers:  24
+layer 10, weight_0 torch.Size([4096, 1024]), weight_1 torch.Size([1024, 4096]), bias_1 torch.Size([1024])
+begin constructing MoEs...
+weight_0.shape[0] {} 4096
+==dynamic moe==
+Random cluster!
+/content/dynmoe_local/DynMoE/EMoE/Language/moe_utils.py:105: UserWarning: torch.range is deprecated and will be removed in a future release because its behavior is inconsistent with Python's range builtin. Instead, use torch.arange, which produces values in [start, end).
+  expert_ids = torch.range(0, args.max_expert_num-1).unsqueeze(1).repeat(1, expert_size).view(-1).to(weight_0.device)
+Repeat experts 16 times, each expert size 4096
+Gate types:  ['GAMoEGate']
+16
+Random init gate
+turn FFN to MoE
+
+Running tokenizer on dataset:   0%|          | 0/512 [00:00<?, ? examples/s]
+Running tokenizer on dataset: 100%|██████████| 512/512 [00:00<00:00, 2225.41 examples/s]
+Running tokenizer on dataset: 100%|██████████| 512/512 [00:00<00:00, 2144.15 examples/s]
+
+Running tokenizer on dataset:   0%|          | 0/256 [00:00<?, ? examples/s]
+Running tokenizer on dataset: 100%|██████████| 256/256 [00:00<00:00, 3267.48 examples/s]
+
+Running tokenizer on dataset:   0%|          | 0/256 [00:00<?, ? examples/s]
+Running tokenizer on dataset: 100%|██████████| 256/256 [00:00<00:00, 3939.83 examples/s]
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/accelerate/accelerator.py:510: FutureWarning: The `use_fp16` property is deprecated and will be removed in version 1.0 of Accelerate use `Accelerator.mixed_precision == 'fp16'` instead.
+  warnings.warn(
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/accelerate/accelerator.py:1301: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  new_forward = torch.cuda.amp.autocast(dtype=torch.float16)(model_forward_func)
+
+  0%|          | 0/160 [00:00<?, ?it/s]You're using a BertTokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+Average Top K is 3.9833984375, max is 7
+
+  1%|          | 1/160 [00:03<09:08,  3.45s/it]Average Top K is 4.04146671295166, max is 8
+
+  1%|▏         | 2/160 [00:04<05:22,  2.04s/it]Average Top K is 3.948317527770996, max is 7
+
+  2%|▏         | 3/160 [00:05<03:56,  1.51s/it]Average Top K is 4.0110087394714355, max is 7
+
+  2%|▎         | 4/160 [00:06<03:10,  1.22s/it]Average Top K is 4.014843940734863, max is 8
+
+  3%|▎         | 5/160 [00:06<02:40,  1.04s/it]Average Top K is 4.026988983154297, max is 7
+
+  4%|▍         | 6/160 [00:07<02:25,  1.06it/s]Average Top K is 4.087673664093018, max is 7
+
+  4%|▍         | 7/160 [00:08<02:11,  1.17it/s]Average Top K is 3.9651694297790527, max is 8
+
+  5%|▌         | 8/160 [00:09<02:08,  1.18it/s]Average Top K is 4.002485752105713, max is 7
+
+  6%|▌         | 9/160 [00:09<02:04,  1.21it/s]Average Top K is 4.143359661102295, max is 8
+
+  6%|▋         | 10/160 [00:10<01:58,  1.26it/s]Average Top K is 4.103906154632568, max is 8
+
+  7%|▋         | 11/160 [00:11<01:54,  1.30it/s]Average Top K is 4.056107997894287, max is 8
+
+  8%|▊         | 12/160 [00:12<01:54,  1.30it/s]Average Top K is 4.130859375, max is 7
+
+  8%|▊         | 13/160 [00:12<01:50,  1.32it/s]Adaptive update: From 8 experts -> 8 experts
+Average Top K is 4.090198993682861, max is 7
+
+  9%|▉         | 14/160 [00:13<01:51,  1.31it/s]Average Top K is 4.149609565734863, max is 7
+
+  9%|▉         | 15/160 [00:14<01:42,  1.42it/s]Average Top K is 4.16015625, max is 7
+
+ 10%|█         | 16/160 [00:14<01:42,  1.41it/s]Average Top K is 4.1633524894714355, max is 7
+Average Top K is 4.143750190734863, max is 7
+Average Top K is 4.230902671813965, max is 7
+Average Top K is 4.192708492279053, max is 7
+Average Top K is 4.130208492279053, max is 7
+Average Top K is 4.083333492279053, max is 7
+Average Top K is 4.157986164093018, max is 7
+Average Top K is 4.09375, max is 7
+Average Top K is 4.138888835906982, max is 7
+Average Top K is 4.089062690734863, max is 7
+Average Top K is 4.126953125, max is 7
+Average Top K is 4.035937786102295, max is 8
+Average Top K is 4.136363983154297, max is 7
+Average Top K is 4.15625, max is 7
+Average Top K is 4.082386493682861, max is 7
+Average Top K is 4.0625, max is 7
+Average Top K is 4.151988983154297, max is 7
+Average Top K is 4.159090995788574, max is 7
+Average Top K is 4.05681848526001, max is 7
+Average Top K is 4.262500286102295, max is 7
+Average Top K is 3.984375, max is 7
+Average Top K is 4.11328125, max is 7
+Average Top K is 3.965909242630005, max is 7
+Average Top K is 3.9758524894714355, max is 7
+Average Top K is 4.039772987365723, max is 7
+Average Top K is 4.064062595367432, max is 7
+Average Top K is 4.0383524894714355, max is 7
+Average Top K is 3.9947917461395264, max is 7
+Average Top K is 3.967329740524292, max is 7
+Average Top K is 4.068359375, max is 7
+Average Top K is 3.9828126430511475, max is 7
+Average Top K is 4.207812786102295, max is 7
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+Average Top K is 4.1875, max is 7
+Average Top K is 3.9609375, max is 7
+Average Top K is 4.0, max is 7
+Average Top K is 4.139062404632568, max is 7
+Average Top K is 3.980769395828247, max is 7
+Average Top K is 4.126953125, max is 7
+Average Top K is 4.215625286102295, max is 7
+Average Top K is 4.0390625, max is 7
+Average Top K is 4.248046875, max is 7
+Average Top K is 4.073437690734863, max is 7
+Average Top K is 3.9928977489471436, max is 7
+Average Top K is 4.234375, max is 8
+Average Top K is 4.106250286102295, max is 7
+Average Top K is 4.365234375, max is 7
+Average Top K is 4.0859375, max is 7
+Average Top K is 4.133680820465088, max is 7
+Average Top K is 4.138888835906982, max is 6
+Average Top K is 4.06944465637207, max is 7
+Average Top K is 4.125, max is 7
+Average Top K is 4.189062595367432, max is 8
+Average Top K is 4.25, max is 7
+Average Top K is 4.114062786102295, max is 8
+Average Top K is 4.175347328186035, max is 8
+Average Top K is 4.055555820465088, max is 8
+Average Top K is 4.057812690734863, max is 7
+Average Top K is 4.200000286102295, max is 7
+Average Top K is 4.060546875, max is 7
+Average Top K is 4.076388835906982, max is 7
+Average Top K is 4.059659004211426, max is 8
+Average Top K is 4.235937595367432, max is 7
+Average Top K is 4.14756965637207, max is 7
+Average Top K is 4.170138835906982, max is 7
+EPOCH_RESULT {"epoch": 1, "optimizer_step": 16, "train_examples_seen": 512, "train_task_loss": 0.8069119453430176, "train_weighted_aux_loss": 0.012397542595863342, "train_total_loss": 0.8193095922470093, "val_task_loss": 0.5816702842712402, "active_experts": {"10": 8}, "peak_vram_gib": 13.721175193786621, "accuracy": 0.70703125, "f1": 0.8283752860411899, "fold_val_selection_score": 0.767703268020595, "holdout_split": "test", "holdout_examples": 256, "holdout_task_loss": 0.619509220123291, "holdout_accuracy": 0.6484375, "holdout_f1": 0.7867298578199052, "router_W_norm": 3.9757182306117658, "router_W_relative_change": 0.01366646374324097, "router_grad_norm_mean": 0.020519330294493585, "epoch_seconds": 22.63442747299996}
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+Average Top K is 4.102627754211426, max is 7
+
+ 11%|█         | 17/160 [00:23<07:18,  3.07s/it]Average Top K is 4.0234375, max is 8
+
+ 11%|█▏        | 18/160 [00:24<05:40,  2.40s/it]Average Top K is 4.165234565734863, max is 7
+
+ 12%|█▏        | 19/160 [00:25<04:27,  1.90s/it]Average Top K is 4.282031536102295, max is 7
+
+ 12%|█▎        | 20/160 [00:25<03:35,  1.54s/it]Average Top K is 4.192116737365723, max is 7
+
+ 13%|█▎        | 21/160 [00:26<03:02,  1.31s/it]Average Top K is 4.1828837394714355, max is 7
+
+ 14%|█▍        | 22/160 [00:27<02:39,  1.15s/it]Average Top K is 4.216796875, max is 8
+
+ 14%|█▍        | 23/160 [00:28<02:20,  1.02s/it]Average Top K is 4.246448993682861, max is 7
+
+ 15%|█▌        | 24/160 [00:28<02:09,  1.05it/s]Average Top K is 4.02854585647583, max is 7
+
+ 16%|█▌        | 25/160 [00:29<02:05,  1.07it/s]Average Top K is 4.078835487365723, max is 7
+
+ 16%|█▋        | 26/160 [00:30<01:58,  1.13it/s]Average Top K is 4.126172065734863, max is 7
+
+ 17%|█▋        | 27/160 [00:31<01:51,  1.20it/s]Average Top K is 4.131640911102295, max is 7
+
+ 18%|█▊        | 28/160 [00:31<01:45,  1.25it/s]Average Top K is 4.121875286102295, max is 7
+
+ 18%|█▊        | 29/160 [00:32<01:41,  1.29it/s]Adaptive update: From 8 experts -> 9 experts
+Average Top K is 5.067307949066162, max is 9
+
+ 19%|█▉        | 30/160 [00:33<01:39,  1.30it/s]Average Top K is 5.182812690734863, max is 8
+
+ 19%|█▉        | 31/160 [00:34<01:37,  1.33it/s]Average Top K is 5.138494491577148, max is 8
+
+ 20%|██        | 32/160 [00:34<01:37,  1.31it/s]Average Top K is 5.208806991577148, max is 8
+Average Top K is 5.151562690734863, max is 8
+Average Top K is 5.244791507720947, max is 8
+Average Top K is 5.175347328186035, max is 8
+Average Top K is 5.159722328186035, max is 8
+Average Top K is 5.076388835906982, max is 7
+Average Top K is 5.161458492279053, max is 8
+Average Top K is 5.098437786102295, max is 8
+Average Top K is 5.152777671813965, max is 8
+Average Top K is 5.073437690734863, max is 8
+Average Top K is 5.12890625, max is 8
+Average Top K is 5.021874904632568, max is 8
+Average Top K is 5.129261493682861, max is 8
+Average Top K is 5.206597328186035, max is 8
+Average Top K is 5.102272987365723, max is 8
+Average Top K is 5.081250190734863, max is 8
+Average Top K is 5.167613983154297, max is 8
+Average Top K is 5.164772987365723, max is 8
+Average Top K is 5.073863983154297, max is 8
+Average Top K is 5.298437595367432, max is 8
+Average Top K is 4.972222328186035, max is 8
+Average Top K is 5.13671875, max is 8
+Average Top K is 4.9602274894714355, max is 9
+Average Top K is 4.96875, max is 8
+Average Top K is 5.071022987365723, max is 8
+Average Top K is 5.110937595367432, max is 8
+Average Top K is 5.055397987365723, max is 8
+Average Top K is 4.998263835906982, max is 8
+Average Top K is 4.971590995788574, max is 8
+Average Top K is 5.07421875, max is 8
+Average Top K is 4.965625286102295, max is 9
+Average Top K is 5.231250286102295, max is 8
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+Average Top K is 5.185763835906982, max is 9
+Average Top K is 4.9674482345581055, max is 8
+Average Top K is 5.004687786102295, max is 8
+Average Top K is 5.145312786102295, max is 8
+Average Top K is 5.00240421295166, max is 9
+Average Top K is 5.13671875, max is 8
+Average Top K is 5.243750095367432, max is 8
+Average Top K is 5.071875095367432, max is 8
+Average Top K is 5.244140625, max is 8
+Average Top K is 5.0625, max is 8
+Average Top K is 5.002840995788574, max is 8
+Average Top K is 5.251562595367432, max is 8
+Average Top K is 5.118750095367432, max is 8
+Average Top K is 5.357421875, max is 8
+Average Top K is 5.0859375, max is 8
+Average Top K is 5.092013835906982, max is 8
+Average Top K is 5.142361164093018, max is 8
+Average Top K is 5.0625, max is 8
+Average Top K is 5.109375, max is 8
+Average Top K is 5.203125, max is 9
+Average Top K is 5.263888835906982, max is 8
+Average Top K is 5.151562690734863, max is 9
+Average Top K is 5.203125, max is 9
+Average Top K is 5.059027671813965, max is 9
+Average Top K is 5.068749904632568, max is 8
+Average Top K is 5.215625286102295, max is 8
+Average Top K is 5.1171875, max is 8
+Average Top K is 5.111111164093018, max is 8
+Average Top K is 5.078125, max is 8
+Average Top K is 5.234375, max is 8
+Average Top K is 5.138888835906982, max is 8
+Average Top K is 5.173611164093018, max is 8
+EPOCH_RESULT {"epoch": 2, "optimizer_step": 32, "train_examples_seen": 512, "train_task_loss": 0.6124852895736694, "train_weighted_aux_loss": 0.011811967939138412, "train_total_loss": 0.6242972612380981, "val_task_loss": 0.5287642478942871, "active_experts": {"10": 9}, "peak_vram_gib": 13.757049083709717, "accuracy": 0.734375, "f1": 0.83, "fold_val_selection_score": 0.7821875, "holdout_split": "test", "holdout_examples": 256, "holdout_task_loss": 0.5597271919250488, "holdout_accuracy": 0.71875, "holdout_f1": 0.8153846153846154, "router_W_norm": 3.959066517170169, "router_W_relative_change": 0.3449966890298137, "router_grad_norm_mean": 0.02053074768012477, "epoch_seconds": 20.024055096999973}
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+Average Top K is 5.073828220367432, max is 9
+
+ 21%|██        | 33/160 [00:43<06:28,  3.06s/it]Average Top K is 5.068509578704834, max is 8
+
+ 21%|██▏       | 34/160 [00:44<05:03,  2.41s/it]Average Top K is 5.160866737365723, max is 8
+
+ 22%|██▏       | 35/160 [00:44<03:59,  1.92s/it]Average Top K is 5.197265625, max is 9
+
+ 22%|██▎       | 36/160 [00:45<03:13,  1.56s/it]Average Top K is 5.091145992279053, max is 9
+
+ 23%|██▎       | 37/160 [00:46<02:45,  1.34s/it]Average Top K is 5.17578125, max is 9
+
+ 24%|██▍       | 38/160 [00:47<02:23,  1.18s/it]Average Top K is 5.213672161102295, max is 9
+
+ 24%|██▍       | 39/160 [00:48<02:06,  1.04s/it]Average Top K is 5.139843940734863, max is 9
+
+ 25%|██▌       | 40/160 [00:48<01:53,  1.05it/s]Average Top K is 5.138494491577148, max is 9
+
+ 26%|██▌       | 41/160 [00:49<01:47,  1.10it/s]Average Top K is 5.098011493682861, max is 9
+
+ 26%|██▋       | 42/160 [00:50<01:43,  1.15it/s]Average Top K is 5.20703125, max is 9
+
+ 27%|██▋       | 43/160 [00:51<01:39,  1.18it/s]Average Top K is 5.104867935180664, max is 9
+
+ 28%|██▊       | 44/160 [00:52<01:39,  1.16it/s]Average Top K is 5.224609375, max is 9
+
+ 28%|██▊       | 45/160 [00:52<01:34,  1.22it/s]Adaptive update: From 9 experts -> 9 experts
+Average Top K is 5.182422161102295, max is 9
+
+ 29%|██▉       | 46/160 [00:53<01:30,  1.26it/s]Average Top K is 5.219140529632568, max is 8
+
+ 29%|██▉       | 47/160 [00:54<01:27,  1.29it/s]Average Top K is 5.1828837394714355, max is 9
+
+ 30%|███       | 48/160 [00:55<01:26,  1.29it/s]Average Top K is 5.370738983154297, max is 9
+Average Top K is 5.262500286102295, max is 8
+Average Top K is 5.376736164093018, max is 9
+Average Top K is 5.305555820465088, max is 8
+Average Top K is 5.25694465637207, max is 8
+Average Top K is 5.206597328186035, max is 8
+Average Top K is 5.270833492279053, max is 8
+Average Top K is 5.224999904632568, max is 8
+Average Top K is 5.282986164093018, max is 8
+Average Top K is 5.2109375, max is 8
+Average Top K is 5.232421875, max is 8
+Average Top K is 5.151562690734863, max is 8
+Average Top K is 5.251420497894287, max is 8
+Average Top K is 5.331597328186035, max is 8
+Average Top K is 5.235795497894287, max is 8
+Average Top K is 5.217187404632568, max is 9
+Average Top K is 5.261363983154297, max is 8
+Average Top K is 5.265625, max is 8
+Average Top K is 5.177556991577148, max is 8
+Average Top K is 5.390625, max is 8
+Average Top K is 5.125, max is 9
+Average Top K is 5.2526044845581055, max is 8
+Average Top K is 5.05681848526001, max is 9
+Average Top K is 5.071022987365723, max is 8
+Average Top K is 5.230113983154297, max is 8
+Average Top K is 5.256249904632568, max is 8
+Average Top K is 5.204545497894287, max is 8
+Average Top K is 5.142361164093018, max is 8
+Average Top K is 5.0852274894714355, max is 8
+Average Top K is 5.16796875, max is 9
+Average Top K is 5.103125095367432, max is 9
+Average Top K is 5.329687595367432, max is 8
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+Average Top K is 5.310763835906982, max is 9
+Average Top K is 5.071614742279053, max is 8
+Average Top K is 5.167187690734863, max is 8
+Average Top K is 5.268750190734863, max is 8
+Average Top K is 5.134615421295166, max is 9
+Average Top K is 5.263671875, max is 8
+Average Top K is 5.346875190734863, max is 8
+Average Top K is 5.1875, max is 8
+Average Top K is 5.33984375, max is 8
+Average Top K is 5.217187404632568, max is 8
+Average Top K is 5.096590995788574, max is 8
+Average Top K is 5.370312690734863, max is 8
+Average Top K is 5.256249904632568, max is 8
+Average Top K is 5.490234375, max is 8
+Average Top K is 5.206250190734863, max is 8
+Average Top K is 5.21006965637207, max is 8
+Average Top K is 5.263888835906982, max is 8
+Average Top K is 5.197916507720947, max is 8
+Average Top K is 5.279513835906982, max is 8
+Average Top K is 5.292187690734863, max is 9
+Average Top K is 5.376736164093018, max is 8
+Average Top K is 5.275000095367432, max is 9
+Average Top K is 5.352430820465088, max is 9
+Average Top K is 5.166666507720947, max is 9
+Average Top K is 5.200000286102295, max is 8
+Average Top K is 5.315625190734863, max is 8
+Average Top K is 5.212890625, max is 8
+Average Top K is 5.234375, max is 8
+Average Top K is 5.204545497894287, max is 8
+Average Top K is 5.332812786102295, max is 8
+Average Top K is 5.251736164093018, max is 8
+Average Top K is 5.267361164093018, max is 8
+EPOCH_RESULT {"epoch": 3, "optimizer_step": 48, "train_examples_seen": 512, "train_task_loss": 0.5470256805419922, "train_weighted_aux_loss": 0.011427057906985283, "train_total_loss": 0.5584527254104614, "val_task_loss": 0.5246856212615967, "active_experts": {"10": 9}, "peak_vram_gib": 13.78025484085083, "accuracy": 0.73046875, "f1": 0.8207792207792208, "fold_val_selection_score": 0.7756239853896104, "holdout_split": "test", "holdout_examples": 256, "holdout_task_loss": 0.5264286994934082, "holdout_accuracy": 0.7265625, "holdout_f1": 0.8066298342541437, "router_W_norm": 3.941380359878421, "router_W_relative_change": 0.010772686543842478, "router_grad_norm_mean": 0.02056671996936172, "epoch_seconds": 20.266596434999997}
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+Average Top K is 5.266406536102295, max is 9
+
+ 31%|███       | 49/160 [01:03<05:50,  3.16s/it]Average Top K is 5.273046970367432, max is 9
+
+ 31%|███▏      | 50/160 [01:04<04:26,  2.43s/it]Average Top K is 5.237109661102295, max is 8
+
+ 32%|███▏      | 51/160 [01:05<03:28,  1.92s/it]Average Top K is 5.284375190734863, max is 9
+
+ 32%|███▎      | 52/160 [01:05<02:48,  1.56s/it]Average Top K is 5.307422161102295, max is 9
+
+ 33%|███▎      | 53/160 [01:06<02:20,  1.31s/it]Average Top K is 5.316051483154297, max is 8
+
+ 34%|███▍      | 54/160 [01:07<02:02,  1.15s/it]Average Top K is 5.184195041656494, max is 8
+
+ 34%|███▍      | 55/160 [01:08<01:52,  1.07s/it]Average Top K is 5.34375, max is 9
+
+ 35%|███▌      | 56/160 [01:09<01:40,  1.03it/s]Average Top K is 5.3359375, max is 9
+
+ 36%|███▌      | 57/160 [01:09<01:32,  1.12it/s]Average Top K is 5.346590995788574, max is 9
+
+ 36%|███▋      | 58/160 [01:10<01:28,  1.16it/s]Average Top K is 5.315340995788574, max is 9
+
+ 37%|███▋      | 59/160 [01:11<01:25,  1.19it/s]Average Top K is 5.226863384246826, max is 9
+
+ 38%|███▊      | 60/160 [01:12<01:25,  1.17it/s]Average Top K is 5.284090995788574, max is 9
+
+ 38%|███▊      | 61/160 [01:13<01:22,  1.19it/s]Adaptive update: From 9 experts -> 9 experts
+Average Top K is 5.353841304779053, max is 8
+
+ 39%|███▉      | 62/160 [01:13<01:22,  1.19it/s]Average Top K is 5.3586649894714355, max is 8
+
+ 39%|███▉      | 63/160 [01:14<01:20,  1.21it/s]Average Top K is 5.32634973526001, max is 9
+
+ 40%|████      | 64/160 [01:15<01:18,  1.22it/s]Average Top K is 5.484375, max is 9
+Average Top K is 5.357812404632568, max is 8
+Average Top K is 5.4375, max is 9
+Average Top K is 5.416666507720947, max is 8
+Average Top K is 5.380208492279053, max is 8
+Average Top K is 5.35069465637207, max is 8
+Average Top K is 5.357638835906982, max is 8
+Average Top K is 5.354687690734863, max is 8
+Average Top K is 5.411458492279053, max is 8
+Average Top K is 5.309375286102295, max is 8
+Average Top K is 5.314453125, max is 8
+Average Top K is 5.253125190734863, max is 9
+Average Top K is 5.323863983154297, max is 8
+Average Top K is 5.407986164093018, max is 8
+Average Top K is 5.348011493682861, max is 8
+Average Top K is 5.306250095367432, max is 8
+Average Top K is 5.33806848526001, max is 9
+Average Top K is 5.360795497894287, max is 8
+Average Top K is 5.28125, max is 8
+Average Top K is 5.459374904632568, max is 9
+Average Top K is 5.239583492279053, max is 9
+Average Top K is 5.3307294845581055, max is 8
+Average Top K is 5.164772987365723, max is 8
+Average Top K is 5.15625, max is 8
+Average Top K is 5.3508524894714355, max is 8
+Average Top K is 5.370312690734863, max is 8
+Average Top K is 5.294034481048584, max is 9
+Average Top K is 5.21875, max is 8
+Average Top K is 5.19744348526001, max is 8
+Average Top K is 5.2890625, max is 9
+Average Top K is 5.215625286102295, max is 9
+Average Top K is 5.4140625, max is 8
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+Average Top K is 5.418402671813965, max is 9
+Average Top K is 5.19140625, max is 8
+Average Top K is 5.270312786102295, max is 8
+Average Top K is 5.3671875, max is 8
+Average Top K is 5.25, max is 9
+Average Top K is 5.361328125, max is 8
+Average Top K is 5.456250190734863, max is 9
+Average Top K is 5.292187690734863, max is 8
+Average Top K is 5.443359375, max is 8
+Average Top K is 5.340625286102295, max is 9
+Average Top K is 5.208806991577148, max is 8
+Average Top K is 5.4609375, max is 8
+Average Top K is 5.387500286102295, max is 8
+Average Top K is 5.5625, max is 8
+Average Top K is 5.318749904632568, max is 8
+Average Top K is 5.352430820465088, max is 8
+Average Top K is 5.354166507720947, max is 8
+Average Top K is 5.314236164093018, max is 8
+Average Top K is 5.362847328186035, max is 8
+Average Top K is 5.396874904632568, max is 9
+Average Top K is 5.517361164093018, max is 9
+Average Top K is 5.415625095367432, max is 9
+Average Top K is 5.407986164093018, max is 8
+Average Top K is 5.270833492279053, max is 9
+Average Top K is 5.293750286102295, max is 8
+Average Top K is 5.384375095367432, max is 8
+Average Top K is 5.29296875, max is 8
+Average Top K is 5.331597328186035, max is 8
+Average Top K is 5.315340995788574, max is 8
+Average Top K is 5.435937404632568, max is 8
+Average Top K is 5.340277671813965, max is 8
+Average Top K is 5.354166507720947, max is 8
+EPOCH_RESULT {"epoch": 4, "optimizer_step": 64, "train_examples_seen": 512, "train_task_loss": 0.4279288649559021, "train_weighted_aux_loss": 0.010889383032917976, "train_total_loss": 0.4388182461261749, "val_task_loss": 0.6466948986053467, "active_experts": {"10": 9}, "peak_vram_gib": 13.776867389678955, "accuracy": 0.734375, "f1": 0.8308457711442786, "fold_val_selection_score": 0.7826103855721394, "holdout_split": "test", "holdout_examples": 256, "holdout_task_loss": 0.6245003342628479, "holdout_accuracy": 0.734375, "holdout_f1": 0.8152173913043478, "router_W_norm": 3.9247263235909697, "router_W_relative_change": 0.010056531547810894, "router_grad_norm_mean": 0.020458306951902004, "epoch_seconds": 20.23136058299997}
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+Average Top K is 5.335156440734863, max is 9
+
+ 41%|████      | 65/160 [01:23<04:57,  3.13s/it]Average Top K is 5.345170497894287, max is 9
+
+ 41%|████▏     | 66/160 [01:24<03:48,  2.43s/it]Average Top K is 5.36241340637207, max is 8
+
+ 42%|████▏     | 67/160 [01:25<02:57,  1.90s/it]Average Top K is 5.30859375, max is 9
+
+ 42%|████▎     | 68/160 [01:26<02:27,  1.60s/it]Average Top K is 5.331640720367432, max is 9
+
+ 43%|████▎     | 69/160 [01:27<02:01,  1.34s/it]Average Top K is 5.376302242279053, max is 9
+
+ 44%|████▍     | 70/160 [01:27<01:42,  1.14s/it]Average Top K is 5.279447078704834, max is 9
+
+ 44%|████▍     | 71/160 [01:28<01:34,  1.07s/it]Average Top K is 5.310014247894287, max is 9
+
+ 45%|████▌     | 72/160 [01:29<01:26,  1.02it/s]Average Top K is 5.2626953125, max is 9
+
+ 46%|████▌     | 73/160 [01:30<01:21,  1.06it/s]Average Top K is 5.327343940734863, max is 9
+
+ 46%|████▋     | 74/160 [01:31<01:15,  1.14it/s]Average Top K is 5.212003231048584, max is 8
+
+ 47%|████▋     | 75/160 [01:31<01:12,  1.17it/s]Average Top K is 5.299360752105713, max is 8
+
+ 48%|████▊     | 76/160 [01:32<01:09,  1.20it/s]Average Top K is 5.16015625, max is 9
+
+ 48%|████▊     | 77/160 [01:33<01:09,  1.20it/s]Adaptive update: From 9 experts -> 9 experts
+Average Top K is 5.310156345367432, max is 9
+
+ 49%|████▉     | 78/160 [01:34<01:05,  1.24it/s]Average Top K is 5.23259973526001, max is 8
+
+ 49%|████▉     | 79/160 [01:34<01:04,  1.25it/s]Average Top K is 5.16619348526001, max is 9
+
+ 50%|█████     | 80/160 [01:35<01:03,  1.26it/s]Average Top K is 5.427556991577148, max is 9
+Average Top K is 5.315625190734863, max is 8
+Average Top K is 5.40625, max is 8
+Average Top K is 5.340277671813965, max is 8
+Average Top K is 5.338541507720947, max is 8
+Average Top K is 5.237847328186035, max is 8
+Average Top K is 5.305555820465088, max is 8
+Average Top K is 5.300000190734863, max is 8
+Average Top K is 5.328125, max is 8
+Average Top K is 5.248437404632568, max is 8
+Average Top K is 5.236328125, max is 8
+Average Top K is 5.206250190734863, max is 9
+Average Top K is 5.267045497894287, max is 8
+Average Top K is 5.31944465637207, max is 8
+Average Top K is 5.3125, max is 8
+Average Top K is 5.221875190734863, max is 8
+Average Top K is 5.305397987365723, max is 8
+Average Top K is 5.309659481048584, max is 8
+Average Top K is 5.21875, max is 8
+Average Top K is 5.420312404632568, max is 8
+Average Top K is 5.201388835906982, max is 9
+Average Top K is 5.255208492279053, max is 9
+Average Top K is 5.112215995788574, max is 9
+Average Top K is 5.096590995788574, max is 8
+Average Top K is 5.289772987365723, max is 8
+Average Top K is 5.321875095367432, max is 8
+Average Top K is 5.193181991577148, max is 9
+Average Top K is 5.164930820465088, max is 8
+Average Top K is 5.161931991577148, max is 8
+Average Top K is 5.228515625, max is 9
+Average Top K is 5.154687404632568, max is 9
+Average Top K is 5.370312690734863, max is 8
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+Average Top K is 5.357638835906982, max is 8
+Average Top K is 5.09375, max is 8
+Average Top K is 5.1953125, max is 8
+Average Top K is 5.275000095367432, max is 8
+Average Top K is 5.216346263885498, max is 9
+Average Top K is 5.337890625, max is 8
+Average Top K is 5.384375095367432, max is 9
+Average Top K is 5.25, max is 8
+Average Top K is 5.443359375, max is 8
+Average Top K is 5.253125190734863, max is 8
+Average Top K is 5.164772987365723, max is 8
+Average Top K is 5.410937786102295, max is 9
+Average Top K is 5.296875, max is 9
+Average Top K is 5.5390625, max is 8
+Average Top K is 5.237500190734863, max is 8
+Average Top K is 5.27256965637207, max is 8
+Average Top K is 5.307291507720947, max is 8
+Average Top K is 5.253472328186035, max is 8
+Average Top K is 5.309027671813965, max is 8
+Average Top K is 5.34375, max is 9
+Average Top K is 5.480902671813965, max is 8
+Average Top K is 5.373437404632568, max is 9
+Average Top K is 5.35069465637207, max is 9
+Average Top K is 5.227430820465088, max is 9
+Average Top K is 5.260937690734863, max is 8
+Average Top K is 5.3671875, max is 8
+Average Top K is 5.23046875, max is 8
+Average Top K is 5.248263835906982, max is 8
+Average Top K is 5.245738983154297, max is 8
+Average Top K is 5.392187595367432, max is 8
+Average Top K is 5.302083492279053, max is 9
+Average Top K is 5.276041507720947, max is 8
+EPOCH_RESULT {"epoch": 5, "optimizer_step": 80, "train_examples_seen": 512, "train_task_loss": 0.3725365549325943, "train_weighted_aux_loss": 0.010439559817314148, "train_total_loss": 0.38297611474990845, "val_task_loss": 0.5613147020339966, "active_experts": {"10": 9}, "peak_vram_gib": 13.74727487564087, "accuracy": 0.70703125, "f1": 0.7910863509749304, "fold_val_selection_score": 0.7490588004874652, "holdout_split": "test", "holdout_examples": 256, "holdout_task_loss": 0.5294744670391083, "holdout_accuracy": 0.75, "holdout_f1": 0.8128654970760234, "router_W_norm": 3.9104202592955506, "router_W_relative_change": 0.008336917752166608, "router_grad_norm_mean": 0.020388057724025688, "epoch_seconds": 20.31177288699996}
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+Average Top K is 5.331676483154297, max is 9
+
+ 51%|█████     | 81/160 [01:44<04:08,  3.15s/it]Average Top K is 5.295703411102295, max is 9
+
+ 51%|█████▏    | 82/160 [01:45<03:08,  2.42s/it]Average Top K is 5.292578220367432, max is 9
+
+ 52%|█████▏    | 83/160 [01:45<02:27,  1.91s/it]Average Top K is 5.343359470367432, max is 9
+
+ 52%|█████▎    | 84/160 [01:46<01:58,  1.56s/it]Average Top K is 5.246875286102295, max is 9
+
+ 53%|█████▎    | 85/160 [01:47<01:38,  1.31s/it]Average Top K is 5.288707733154297, max is 9
+
+ 54%|█████▍    | 86/160 [01:48<01:25,  1.16s/it]Average Top K is 5.336328029632568, max is 9
+
+ 54%|█████▍    | 87/160 [01:48<01:14,  1.03s/it]Average Top K is 5.214192867279053, max is 9
+
+ 55%|█████▌    | 88/160 [01:49<01:13,  1.02s/it]Average Top K is 5.359765529632568, max is 9
+
+ 56%|█████▌    | 89/160 [01:50<01:05,  1.08it/s]Average Top K is 5.140024185180664, max is 9
+
+ 56%|█████▋    | 90/160 [01:51<01:04,  1.09it/s]Average Top K is 5.180589199066162, max is 9
+
+ 57%|█████▋    | 91/160 [01:52<00:59,  1.15it/s]Average Top K is 5.212713241577148, max is 9
+
+ 57%|█████▊    | 92/160 [01:52<00:57,  1.18it/s]Average Top K is 5.2890625, max is 8
+
+ 58%|█████▊    | 93/160 [01:53<00:55,  1.21it/s]Adaptive update: From 9 experts -> 9 experts
+Average Top K is 5.278515815734863, max is 9
+
+ 59%|█████▉    | 94/160 [01:54<00:52,  1.25it/s]Average Top K is 5.26384973526001, max is 8
+
+ 59%|█████▉    | 95/160 [01:55<00:51,  1.25it/s]Average Top K is 5.203835487365723, max is 9
+
+ 60%|██████    | 96/160 [01:56<00:50,  1.26it/s]Average Top K is 5.434659481048584, max is 9
+Average Top K is 5.310937404632568, max is 8
+Average Top K is 5.385416507720947, max is 8
+Average Top K is 5.336805820465088, max is 8
+Average Top K is 5.331597328186035, max is 8
+Average Top K is 5.243055820465088, max is 8
+Average Top K is 5.324652671813965, max is 8
+Average Top K is 5.296875, max is 9
+Average Top K is 5.35069465637207, max is 9
+Average Top K is 5.200000286102295, max is 8
+Average Top K is 5.232421875, max is 8
+Average Top K is 5.196875095367432, max is 9
+Average Top K is 5.261363983154297, max is 8
+Average Top K is 5.314236164093018, max is 8
+Average Top K is 5.30681848526001, max is 8
+Average Top K is 5.206250190734863, max is 8
+Average Top K is 5.284090995788574, max is 8
+Average Top K is 5.311079502105713, max is 8
+Average Top K is 5.188920497894287, max is 8
+Average Top K is 5.432812690734863, max is 9
+Average Top K is 5.196180820465088, max is 9
+Average Top K is 5.22265625, max is 9
+Average Top K is 5.107954502105713, max is 8
+Average Top K is 5.102272987365723, max is 8
+Average Top K is 5.301136493682861, max is 9
+Average Top K is 5.307812690734863, max is 8
+Average Top K is 5.176136493682861, max is 9
+Average Top K is 5.140625, max is 8
+Average Top K is 5.133522987365723, max is 8
+Average Top K is 5.208984375, max is 8
+Average Top K is 5.160937786102295, max is 9
+Average Top K is 5.3515625, max is 8
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+Average Top K is 5.359375, max is 8
+Average Top K is 5.1080732345581055, max is 8
+Average Top K is 5.185937404632568, max is 8
+Average Top K is 5.268750190734863, max is 8
+Average Top K is 5.222355842590332, max is 9
+Average Top K is 5.318359375, max is 8
+Average Top K is 5.345312595367432, max is 8
+Average Top K is 5.228125095367432, max is 8
+Average Top K is 5.4296875, max is 8
+Average Top K is 5.235937595367432, max is 8
+Average Top K is 5.171875, max is 8
+Average Top K is 5.407812595367432, max is 9
+Average Top K is 5.264062404632568, max is 9
+Average Top K is 5.53515625, max is 8
+Average Top K is 5.209374904632568, max is 8
+Average Top K is 5.276041507720947, max is 8
+Average Top K is 5.345486164093018, max is 8
+Average Top K is 5.27256965637207, max is 8
+Average Top K is 5.302083492279053, max is 9
+Average Top K is 5.3125, max is 9
+Average Top K is 5.494791507720947, max is 8
+Average Top K is 5.331250190734863, max is 9
+Average Top K is 5.352430820465088, max is 9
+Average Top K is 5.213541507720947, max is 9
+Average Top K is 5.220312595367432, max is 8
+Average Top K is 5.354687690734863, max is 8
+Average Top K is 5.2265625, max is 8
+Average Top K is 5.234375, max is 8
+Average Top K is 5.224431991577148, max is 8
+Average Top K is 5.379687786102295, max is 8
+Average Top K is 5.267361164093018, max is 9
+Average Top K is 5.28819465637207, max is 8
+EPOCH_RESULT {"epoch": 6, "optimizer_step": 96, "train_examples_seen": 512, "train_task_loss": 0.2930651232600212, "train_weighted_aux_loss": 0.01008614245802164, "train_total_loss": 0.30315127968788147, "val_task_loss": 0.5775808393955231, "active_experts": {"10": 9}, "peak_vram_gib": 13.814180850982666, "accuracy": 0.7265625, "f1": 0.7988505747126436, "fold_val_selection_score": 0.7627065373563218, "holdout_split": "test", "holdout_examples": 256, "holdout_task_loss": 0.528887927532196, "holdout_accuracy": 0.7578125, "holdout_f1": 0.8109756097560976, "router_W_norm": 3.8991368341143735, "router_W_relative_change": 0.006320353510247077, "router_grad_norm_mean": 0.020338923391012488, "epoch_seconds": 20.271887503000016}
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+Average Top K is 5.269176483154297, max is 9
+
+ 61%|██████    | 97/160 [02:04<03:17,  3.14s/it]Average Top K is 5.1842451095581055, max is 9
+
+ 61%|██████▏   | 98/160 [02:05<02:31,  2.45s/it]Average Top K is 5.171875, max is 9
+
+ 62%|██████▏   | 99/160 [02:06<01:59,  1.95s/it]Average Top K is 5.17307710647583, max is 9
+
+ 62%|██████▎   | 100/160 [02:07<01:38,  1.63s/it]Average Top K is 5.257031440734863, max is 9
+
+ 63%|██████▎   | 101/160 [02:07<01:20,  1.36s/it]Average Top K is 5.167067527770996, max is 9
+
+ 64%|██████▍   | 102/160 [02:08<01:10,  1.22s/it]Average Top K is 5.243963241577148, max is 9
+
+ 64%|██████▍   | 103/160 [02:09<01:02,  1.09s/it]Average Top K is 5.2294921875, max is 9
+
+ 65%|██████▌   | 104/160 [02:10<00:56,  1.01s/it]Average Top K is 5.298295497894287, max is 9
+
+ 66%|██████▌   | 105/160 [02:11<00:52,  1.06it/s]Average Top K is 5.366406440734863, max is 9
+
+ 66%|██████▋   | 106/160 [02:11<00:47,  1.14it/s]Average Top K is 5.336328029632568, max is 9
+
+ 67%|██████▋   | 107/160 [02:12<00:44,  1.20it/s]Average Top K is 5.22478723526001, max is 9
+
+ 68%|██████▊   | 108/160 [02:13<00:42,  1.22it/s]Average Top K is 5.299715995788574, max is 9
+
+ 68%|██████▊   | 109/160 [02:14<00:41,  1.24it/s]Adaptive update: From 9 experts -> 9 experts
+Average Top K is 5.319531440734863, max is 9
+
+ 69%|██████▉   | 110/160 [02:14<00:39,  1.28it/s]Average Top K is 5.275390625, max is 9
+
+ 69%|██████▉   | 111/160 [02:15<00:37,  1.31it/s]Average Top K is 5.253125190734863, max is 8
+
+ 70%|███████   | 112/160 [02:16<00:36,  1.33it/s]Average Top K is 5.470170497894287, max is 9
+Average Top K is 5.317187786102295, max is 8
+Average Top K is 5.407986164093018, max is 8
+Average Top K is 5.369791507720947, max is 8
+Average Top K is 5.352430820465088, max is 8
+Average Top K is 5.27256965637207, max is 8
+Average Top K is 5.328125, max is 8
+Average Top K is 5.295312404632568, max is 9
+Average Top K is 5.38194465637207, max is 9
+Average Top K is 5.223437786102295, max is 8
+Average Top K is 5.291015625, max is 8
+Average Top K is 5.2265625, max is 9
+Average Top K is 5.282670497894287, max is 8
+Average Top K is 5.333333492279053, max is 8
+Average Top K is 5.330965995788574, max is 8
+Average Top K is 5.215625286102295, max is 8
+Average Top K is 5.3039774894714355, max is 8
+Average Top K is 5.32244348526001, max is 9
+Average Top K is 5.211647987365723, max is 8
+Average Top K is 5.467187404632568, max is 9
+Average Top K is 5.204861164093018, max is 9
+Average Top K is 5.251302242279053, max is 9
+Average Top K is 5.144886493682861, max is 9
+Average Top K is 5.107954502105713, max is 8
+Average Top K is 5.336647987365723, max is 9
+Average Top K is 5.340625286102295, max is 8
+Average Top K is 5.19744348526001, max is 9
+Average Top K is 5.166666507720947, max is 8
+Average Top K is 5.1633524894714355, max is 8
+Average Top K is 5.228515625, max is 9
+Average Top K is 5.167187690734863, max is 9
+Average Top K is 5.381249904632568, max is 8
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+Average Top K is 5.373263835906982, max is 9
+Average Top K is 5.122395992279053, max is 8
+Average Top K is 5.201562404632568, max is 9
+Average Top K is 5.301562786102295, max is 8
+Average Top K is 5.247596263885498, max is 9
+Average Top K is 5.330078125, max is 8
+Average Top K is 5.376562595367432, max is 8
+Average Top K is 5.25, max is 8
+Average Top K is 5.451171875, max is 9
+Average Top K is 5.298437595367432, max is 8
+Average Top K is 5.190340995788574, max is 8
+Average Top K is 5.442187786102295, max is 8
+Average Top K is 5.275000095367432, max is 9
+Average Top K is 5.560546875, max is 8
+Average Top K is 5.25, max is 8
+Average Top K is 5.291666507720947, max is 8
+Average Top K is 5.36631965637207, max is 8
+Average Top K is 5.289930820465088, max is 8
+Average Top K is 5.310763835906982, max is 9
+Average Top K is 5.356250286102295, max is 9
+Average Top K is 5.50694465637207, max is 8
+Average Top K is 5.349999904632568, max is 9
+Average Top K is 5.36631965637207, max is 9
+Average Top K is 5.227430820465088, max is 9
+Average Top K is 5.229687690734863, max is 8
+Average Top K is 5.379687786102295, max is 8
+Average Top K is 5.23828125, max is 8
+Average Top K is 5.244791507720947, max is 8
+Average Top K is 5.234375, max is 8
+Average Top K is 5.4140625, max is 8
+Average Top K is 5.28819465637207, max is 9
+Average Top K is 5.309027671813965, max is 8
+EPOCH_RESULT {"epoch": 7, "optimizer_step": 112, "train_examples_seen": 512, "train_task_loss": 0.1956491619348526, "train_weighted_aux_loss": 0.009822966530919075, "train_total_loss": 0.20547214150428772, "val_task_loss": 0.871531642973423, "active_experts": {"10": 9}, "peak_vram_gib": 13.77897310256958, "accuracy": 0.7421875, "f1": 0.8272251308900523, "fold_val_selection_score": 0.7847063154450262, "holdout_split": "test", "holdout_examples": 256, "holdout_task_loss": 0.7507118880748749, "holdout_accuracy": 0.7890625, "holdout_f1": 0.848314606741573, "router_W_norm": 3.8892393287315636, "router_W_relative_change": 0.005162704511910193, "router_grad_norm_mean": 0.020271547294603846, "epoch_seconds": 20.34688673300002}
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+Average Top K is 5.321022987365723, max is 9
+
+ 71%|███████   | 113/160 [02:25<02:26,  3.11s/it]Average Top K is 5.256640911102295, max is 9
+
+ 71%|███████▏  | 114/160 [02:25<01:50,  2.40s/it]Average Top K is 5.22478723526001, max is 9
+
+ 72%|███████▏  | 115/160 [02:26<01:26,  1.91s/it]Average Top K is 5.3274149894714355, max is 8
+
+ 72%|███████▎  | 116/160 [02:27<01:09,  1.58s/it]Average Top K is 5.33203125, max is 9
+
+ 73%|███████▎  | 117/160 [02:28<00:58,  1.37s/it]Average Top K is 5.237079620361328, max is 9
+
+ 74%|███████▍  | 118/160 [02:29<00:51,  1.22s/it]Average Top K is 5.3125, max is 9
+
+ 74%|███████▍  | 119/160 [02:29<00:44,  1.08s/it]Average Top K is 5.188802242279053, max is 9
+
+ 75%|███████▌  | 120/160 [02:30<00:40,  1.00s/it]Average Top K is 5.312855243682861, max is 9
+
+ 76%|███████▌  | 121/160 [02:31<00:36,  1.06it/s]Average Top K is 5.307812690734863, max is 8
+
+ 76%|███████▋  | 122/160 [02:32<00:33,  1.14it/s]Average Top K is 5.1832685470581055, max is 9
+
+ 77%|███████▋  | 123/160 [02:33<00:32,  1.15it/s]Average Top K is 5.266015529632568, max is 9
+
+ 78%|███████▊  | 124/160 [02:33<00:29,  1.21it/s]Average Top K is 5.298047065734863, max is 9
+
+ 78%|███████▊  | 125/160 [02:34<00:27,  1.26it/s]Adaptive update: From 9 experts -> 9 experts
+Average Top K is 5.362500190734863, max is 9
+
+ 79%|███████▉  | 126/160 [02:35<00:26,  1.29it/s]Average Top K is 5.312109470367432, max is 9
+
+ 79%|███████▉  | 127/160 [02:36<00:26,  1.24it/s]Average Top K is 5.336292743682861, max is 9
+
+ 80%|████████  | 128/160 [02:36<00:25,  1.25it/s]Average Top K is 5.487215995788574, max is 9
+Average Top K is 5.342187404632568, max is 8
+Average Top K is 5.420138835906982, max is 8
+Average Top K is 5.411458492279053, max is 8
+Average Top K is 5.385416507720947, max is 8
+Average Top K is 5.296875, max is 8
+Average Top K is 5.348958492279053, max is 8
+Average Top K is 5.325000286102295, max is 8
+Average Top K is 5.4375, max is 9
+Average Top K is 5.234375, max is 9
+Average Top K is 5.298828125, max is 8
+Average Top K is 5.253125190734863, max is 9
+Average Top K is 5.326704502105713, max is 8
+Average Top K is 5.357638835906982, max is 8
+Average Top K is 5.3664774894714355, max is 8
+Average Top K is 5.25, max is 8
+Average Top K is 5.318181991577148, max is 8
+Average Top K is 5.359375, max is 9
+Average Top K is 5.248579502105713, max is 9
+Average Top K is 5.5, max is 9
+Average Top K is 5.230902671813965, max is 9
+Average Top K is 5.28125, max is 9
+Average Top K is 5.160511493682861, max is 9
+Average Top K is 5.129261493682861, max is 8
+Average Top K is 5.372159481048584, max is 9
+Average Top K is 5.368750095367432, max is 8
+Average Top K is 5.223011493682861, max is 9
+Average Top K is 5.184027671813965, max is 8
+Average Top K is 5.18181848526001, max is 8
+Average Top K is 5.263671875, max is 9
+Average Top K is 5.201562404632568, max is 9
+Average Top K is 5.400000095367432, max is 8
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+Average Top K is 5.402777671813965, max is 9
+Average Top K is 5.13671875, max is 8
+Average Top K is 5.229687690734863, max is 9
+Average Top K is 5.325000286102295, max is 8
+Average Top K is 5.271634578704834, max is 9
+Average Top K is 5.3359375, max is 8
+Average Top K is 5.407812595367432, max is 8
+Average Top K is 5.268750190734863, max is 8
+Average Top K is 5.45703125, max is 8
+Average Top K is 5.326562404632568, max is 9
+Average Top K is 5.223011493682861, max is 8
+Average Top K is 5.478125095367432, max is 9
+Average Top K is 5.317187786102295, max is 9
+Average Top K is 5.5625, max is 8
+Average Top K is 5.262500286102295, max is 8
+Average Top K is 5.321180820465088, max is 8
+Average Top K is 5.395833492279053, max is 8
+Average Top K is 5.322916507720947, max is 8
+Average Top K is 5.329861164093018, max is 8
+Average Top K is 5.381249904632568, max is 9
+Average Top K is 5.53125, max is 8
+Average Top K is 5.378125190734863, max is 9
+Average Top K is 5.376736164093018, max is 9
+Average Top K is 5.251736164093018, max is 9
+Average Top K is 5.259375095367432, max is 8
+Average Top K is 5.387500286102295, max is 8
+Average Top K is 5.2734375, max is 8
+Average Top K is 5.25694465637207, max is 8
+Average Top K is 5.242897987365723, max is 9
+Average Top K is 5.40625, max is 8
+Average Top K is 5.317708492279053, max is 9
+Average Top K is 5.336805820465088, max is 8
+EPOCH_RESULT {"epoch": 8, "optimizer_step": 128, "train_examples_seen": 512, "train_task_loss": 0.11183812096714973, "train_weighted_aux_loss": 0.00973144406452775, "train_total_loss": 0.12156957387924194, "val_task_loss": 0.998209722340107, "active_experts": {"10": 9}, "peak_vram_gib": 13.811495304107666, "accuracy": 0.74609375, "f1": 0.8284960422163589, "fold_val_selection_score": 0.7872948961081794, "holdout_split": "test", "holdout_examples": 256, "holdout_task_loss": 0.822004646062851, "holdout_accuracy": 0.7734375, "holdout_f1": 0.8370786516853933, "router_W_norm": 3.881268875641312, "router_W_relative_change": 0.0029421543954726358, "router_grad_norm_mean": 0.020243597800138707, "epoch_seconds": 20.395272944}
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+Average Top K is 5.256249904632568, max is 9
+
+ 81%|████████  | 129/160 [02:45<01:36,  3.11s/it]Average Top K is 5.30588960647583, max is 8
+
+ 81%|████████▏ | 130/160 [02:46<01:13,  2.44s/it]Average Top K is 5.209735870361328, max is 9
+
+ 82%|████████▏ | 131/160 [02:47<00:57,  1.98s/it]Average Top K is 5.2682294845581055, max is 9
+
+ 82%|████████▎ | 132/160 [02:48<00:45,  1.64s/it]Average Top K is 5.271484375, max is 8
+
+ 83%|████████▎ | 133/160 [02:48<00:37,  1.40s/it]Average Top K is 5.302343845367432, max is 9
+
+ 84%|████████▍ | 134/160 [02:49<00:31,  1.19s/it]Average Top K is 5.354403495788574, max is 9
+
+ 84%|████████▍ | 135/160 [02:50<00:26,  1.07s/it]Average Top K is 5.340909481048584, max is 8
+
+ 85%|████████▌ | 136/160 [02:51<00:23,  1.01it/s]Average Top K is 5.344140529632568, max is 9
+
+ 86%|████████▌ | 137/160 [02:51<00:20,  1.10it/s]Average Top K is 5.286718845367432, max is 9
+
+ 86%|████████▋ | 138/160 [02:52<00:18,  1.17it/s]Average Top K is 5.33203125, max is 9
+
+ 87%|████████▋ | 139/160 [02:53<00:17,  1.20it/s]Average Top K is 5.264453411102295, max is 8
+
+ 88%|████████▊ | 140/160 [02:54<00:16,  1.25it/s]Average Top K is 5.380468845367432, max is 9
+
+ 88%|████████▊ | 141/160 [02:54<00:14,  1.28it/s]Adaptive update: From 9 experts -> 9 experts
+Average Top K is 5.321875095367432, max is 8
+
+ 89%|████████▉ | 142/160 [02:55<00:13,  1.31it/s]Average Top K is 5.314843654632568, max is 9
+
+ 89%|████████▉ | 143/160 [02:56<00:12,  1.32it/s]Average Top K is 5.243750095367432, max is 8
+
+ 90%|█████████ | 144/160 [02:57<00:11,  1.34it/s]Average Top K is 5.47869348526001, max is 9
+Average Top K is 5.340625286102295, max is 8
+Average Top K is 5.418402671813965, max is 8
+Average Top K is 5.399305820465088, max is 8
+Average Top K is 5.388888835906982, max is 8
+Average Top K is 5.295138835906982, max is 8
+Average Top K is 5.342013835906982, max is 8
+Average Top K is 5.328125, max is 9
+Average Top K is 5.432291507720947, max is 9
+Average Top K is 5.223437786102295, max is 9
+Average Top K is 5.30078125, max is 8
+Average Top K is 5.256249904632568, max is 9
+Average Top K is 5.315340995788574, max is 8
+Average Top K is 5.348958492279053, max is 8
+Average Top K is 5.357954502105713, max is 8
+Average Top K is 5.243750095367432, max is 8
+Average Top K is 5.32244348526001, max is 8
+Average Top K is 5.360795497894287, max is 9
+Average Top K is 5.242897987365723, max is 8
+Average Top K is 5.4921875, max is 9
+Average Top K is 5.236111164093018, max is 9
+Average Top K is 5.28515625, max is 9
+Average Top K is 5.151988983154297, max is 9
+Average Top K is 5.123579502105713, max is 8
+Average Top K is 5.3664774894714355, max is 9
+Average Top K is 5.365624904632568, max is 8
+Average Top K is 5.220170497894287, max is 9
+Average Top K is 5.1875, max is 8
+Average Top K is 5.177556991577148, max is 8
+Average Top K is 5.26171875, max is 9
+Average Top K is 5.190625190734863, max is 9
+Average Top K is 5.396874904632568, max is 8
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+Average Top K is 5.401041507720947, max is 9
+Average Top K is 5.134114742279053, max is 8
+Average Top K is 5.220312595367432, max is 9
+Average Top K is 5.310937404632568, max is 8
+Average Top K is 5.270432949066162, max is 9
+Average Top K is 5.328125, max is 8
+Average Top K is 5.410937786102295, max is 8
+Average Top K is 5.264062404632568, max is 8
+Average Top K is 5.443359375, max is 9
+Average Top K is 5.3125, max is 9
+Average Top K is 5.211647987365723, max is 8
+Average Top K is 5.470312595367432, max is 9
+Average Top K is 5.314062595367432, max is 9
+Average Top K is 5.56640625, max is 8
+Average Top K is 5.2578125, max is 8
+Average Top K is 5.317708492279053, max is 8
+Average Top K is 5.378472328186035, max is 8
+Average Top K is 5.3125, max is 8
+Average Top K is 5.315972328186035, max is 9
+Average Top K is 5.376562595367432, max is 9
+Average Top K is 5.527777671813965, max is 8
+Average Top K is 5.370312690734863, max is 9
+Average Top K is 5.36631965637207, max is 9
+Average Top K is 5.255208492279053, max is 9
+Average Top K is 5.248437404632568, max is 8
+Average Top K is 5.387500286102295, max is 8
+Average Top K is 5.259765625, max is 8
+Average Top K is 5.253472328186035, max is 8
+Average Top K is 5.238636493682861, max is 8
+Average Top K is 5.4140625, max is 8
+Average Top K is 5.314236164093018, max is 9
+Average Top K is 5.326388835906982, max is 8
+EPOCH_RESULT {"epoch": 9, "optimizer_step": 144, "train_examples_seen": 512, "train_task_loss": 0.09132393449544907, "train_weighted_aux_loss": 0.009699339745566249, "train_total_loss": 0.10102327167987823, "val_task_loss": 0.9608315899968147, "active_experts": {"10": 9}, "peak_vram_gib": 13.815486431121826, "accuracy": 0.75, "f1": 0.8306878306878307, "fold_val_selection_score": 0.7903439153439153, "holdout_split": "test", "holdout_examples": 256, "holdout_task_loss": 0.8173355236649513, "holdout_accuracy": 0.78125, "holdout_f1": 0.8426966292134831, "router_W_norm": 3.876225923612899, "router_W_relative_change": 0.0018639744936463812, "router_grad_norm_mean": 0.020261099231665452, "epoch_seconds": 20.108067811999945}
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+Average Top K is 5.2571024894714355, max is 9
+
+ 91%|█████████ | 145/160 [03:05<00:46,  3.08s/it]Average Top K is 5.325520992279053, max is 9
+
+ 91%|█████████▏| 146/160 [03:06<00:33,  2.41s/it]Average Top K is 5.219050884246826, max is 8
+
+ 92%|█████████▏| 147/160 [03:07<00:25,  1.95s/it]Average Top K is 5.407118320465088, max is 9
+
+ 92%|█████████▎| 148/160 [03:07<00:18,  1.57s/it]Average Top K is 5.3977274894714355, max is 9
+
+ 93%|█████████▎| 149/160 [03:08<00:14,  1.34s/it]Average Top K is 5.298437595367432, max is 9
+
+ 94%|█████████▍| 150/160 [03:09<00:11,  1.16s/it]Average Top K is 5.364453315734863, max is 9
+
+ 94%|█████████▍| 151/160 [03:10<00:09,  1.03s/it]Average Top K is 5.290482997894287, max is 9
+
+ 95%|█████████▌| 152/160 [03:11<00:07,  1.05it/s]Average Top K is 5.230859279632568, max is 9
+
+ 96%|█████████▌| 153/160 [03:11<00:06,  1.13it/s]Average Top K is 5.282812595367432, max is 9
+
+ 96%|█████████▋| 154/160 [03:12<00:05,  1.19it/s]Average Top K is 5.365767002105713, max is 9
+
+ 97%|█████████▋| 155/160 [03:13<00:04,  1.22it/s]Average Top K is 5.323828220367432, max is 9
+
+ 98%|█████████▊| 156/160 [03:13<00:03,  1.26it/s]Average Top K is 5.348721981048584, max is 9
+
+ 98%|█████████▊| 157/160 [03:14<00:02,  1.27it/s]Adaptive update: From 9 experts -> 9 experts
+Average Top K is 5.218449592590332, max is 9
+
+ 99%|█████████▉| 158/160 [03:15<00:01,  1.22it/s]Average Top K is 5.307812690734863, max is 9
+
+ 99%|█████████▉| 159/160 [03:16<00:00,  1.26it/s]Average Top K is 5.2447919845581055, max is 9
+
+100%|██████████| 160/160 [03:17<00:00,  1.24it/s]Average Top K is 5.480113983154297, max is 9
+Average Top K is 5.331250190734863, max is 8
+Average Top K is 5.418402671813965, max is 8
+Average Top K is 5.40625, max is 8
+Average Top K is 5.378472328186035, max is 8
+Average Top K is 5.298611164093018, max is 8
+Average Top K is 5.336805820465088, max is 8
+Average Top K is 5.317187786102295, max is 9
+Average Top K is 5.434027671813965, max is 9
+Average Top K is 5.221875190734863, max is 9
+Average Top K is 5.298828125, max is 8
+Average Top K is 5.256249904632568, max is 9
+Average Top K is 5.3125, max is 8
+Average Top K is 5.348958492279053, max is 8
+Average Top K is 5.3508524894714355, max is 8
+Average Top K is 5.245312690734863, max is 8
+Average Top K is 5.318181991577148, max is 8
+Average Top K is 5.356534481048584, max is 9
+Average Top K is 5.2414774894714355, max is 8
+Average Top K is 5.489062786102295, max is 9
+Average Top K is 5.230902671813965, max is 9
+Average Top K is 5.28125, max is 9
+Average Top K is 5.159090995788574, max is 9
+Average Top K is 5.11931848526001, max is 8
+Average Top K is 5.360795497894287, max is 9
+Average Top K is 5.360937595367432, max is 8
+Average Top K is 5.2102274894714355, max is 9
+Average Top K is 5.189236164093018, max is 8
+Average Top K is 5.18181848526001, max is 8
+Average Top K is 5.25390625, max is 9
+Average Top K is 5.185937404632568, max is 9
+Average Top K is 5.392187595367432, max is 8
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+Average Top K is 5.390625, max is 9
+Average Top K is 5.1354169845581055, max is 8
+Average Top K is 5.217187404632568, max is 9
+Average Top K is 5.314062595367432, max is 8
+Average Top K is 5.269230842590332, max is 9
+Average Top K is 5.330078125, max is 8
+Average Top K is 5.403125286102295, max is 8
+Average Top K is 5.259375095367432, max is 8
+Average Top K is 5.4453125, max is 9
+Average Top K is 5.315625190734863, max is 9
+Average Top K is 5.215909481048584, max is 8
+Average Top K is 5.473437786102295, max is 9
+Average Top K is 5.307812690734863, max is 9
+Average Top K is 5.5703125, max is 8
+Average Top K is 5.254687786102295, max is 8
+Average Top K is 5.3125, max is 8
+Average Top K is 5.376736164093018, max is 8
+Average Top K is 5.307291507720947, max is 8
+Average Top K is 5.322916507720947, max is 9
+Average Top K is 5.368750095367432, max is 9
+Average Top K is 5.526041507720947, max is 8
+Average Top K is 5.371875286102295, max is 9
+Average Top K is 5.36631965637207, max is 9
+Average Top K is 5.25694465637207, max is 9
+Average Top K is 5.254687786102295, max is 8
+Average Top K is 5.389062404632568, max is 8
+Average Top K is 5.259765625, max is 8
+Average Top K is 5.251736164093018, max is 8
+Average Top K is 5.235795497894287, max is 8
+Average Top K is 5.410937786102295, max is 8
+Average Top K is 5.314236164093018, max is 9
+Average Top K is 5.324652671813965, max is 8
+EPOCH_RESULT {"epoch": 10, "optimizer_step": 160, "train_examples_seen": 512, "train_task_loss": 0.07620638608932495, "train_weighted_aux_loss": 0.009685411350801587, "train_total_loss": 0.08589179813861847, "val_task_loss": 0.9948877617716789, "active_experts": {"10": 9}, "peak_vram_gib": 13.795007228851318, "accuracy": 0.74609375, "f1": 0.8320413436692506, "fold_val_selection_score": 0.7890675468346253, "holdout_split": "test", "holdout_examples": 256, "holdout_task_loss": 0.8980727940797806, "holdout_accuracy": 0.77734375, "holdout_f1": 0.8429752066115702, "router_W_norm": 3.874013098281514, "router_W_relative_change": 0.000816315637613765, "router_grad_norm_mean": 0.02027356462819951, "epoch_seconds": 20.169177546000014}
+
+100%|██████████| 160/160 [03:25<00:00,  1.28s/it]
+FOLD_FINISHED {"status": "completed", "mode": "trend", "config_hash": "9cd8cc5f1a70653a6a72d75cdd2c43631b599a628c11df5fb6e4f5fd77cc0524", "task": "mrpc", "fold": 1, "model_seed": 0, "gate_init_seed": 0, "epochs_completed": 10, "selection": "per_fold_best_epoch", "best_epoch": 9, "fold_val_best": {"accuracy": 0.75, "f1": 0.8306878306878307}, "fold_val_last": {"accuracy": 0.74609375, "f1": 0.8320413436692506}, "holdout_split": "test", "holdout_examples": 256, "holdout_best": {"accuracy": 0.78125, "f1": 0.8426966292134831}, "holdout_last": {"accuracy": 0.77734375, "f1": 0.8429752066115702}, "total_epoch_seconds": 204.75950501299985, "wall_seconds_this_process": 211.38254308299997, "peak_vram_gib": 13.815486431121826, "run_directory": "/content/drive/MyDrive/dynmoe_project/runs/bs32_k5_955e5b5a5240/smoke_trend/seed_0/mrpc/fold_01/s0_lr3e-05"}

@@ -1,0 +1,652 @@
+/content/drive/MyDrive/dynmoe_project/runs/bs32_k5_fa0cfe529765/seed_0/mrpc/fold_01/s0_lr2e-05
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/accelerate/accelerator.py:427: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  self.scaler = torch.cuda.amp.GradScaler(**kwargs)
+FOLD 1: train=2934, val=734, holdout[test]=1725
+loading configuration file /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65/config.json
+Model config BertConfig {
+  "_name_or_path": "/content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65",
+  "architectures": [
+    "BertForMaskedLM"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "classifier_dropout": null,
+  "directionality": "bidi",
+  "finetuning_task": "mrpc",
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 4096,
+  "layer_norm_eps": 1e-12,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 24,
+  "pad_token_id": 0,
+  "pooler_fc_size": 768,
+  "pooler_num_attention_heads": 12,
+  "pooler_num_fc_layers": 3,
+  "pooler_size_per_head": 128,
+  "pooler_type": "first_token_transform",
+  "position_embedding_type": "absolute",
+  "transformers_version": "4.31.0",
+  "type_vocab_size": 2,
+  "use_cache": true,
+  "vocab_size": 28996
+}
+
+loading configuration file /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65/config.json
+Model config BertConfig {
+  "_name_or_path": "/content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65",
+  "architectures": [
+    "BertForMaskedLM"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "classifier_dropout": null,
+  "directionality": "bidi",
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 4096,
+  "layer_norm_eps": 1e-12,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 24,
+  "pad_token_id": 0,
+  "pooler_fc_size": 768,
+  "pooler_num_attention_heads": 12,
+  "pooler_num_fc_layers": 3,
+  "pooler_size_per_head": 128,
+  "pooler_type": "first_token_transform",
+  "position_embedding_type": "absolute",
+  "transformers_version": "4.31.0",
+  "type_vocab_size": 2,
+  "use_cache": true,
+  "vocab_size": 28996
+}
+
+loading file vocab.txt
+loading file tokenizer.json
+loading file added_tokens.json
+loading file special_tokens_map.json
+loading file tokenizer_config.json
+loading configuration file /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65/config.json
+Model config BertConfig {
+  "_name_or_path": "/content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65",
+  "architectures": [
+    "BertForMaskedLM"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "classifier_dropout": null,
+  "directionality": "bidi",
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 4096,
+  "layer_norm_eps": 1e-12,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 24,
+  "pad_token_id": 0,
+  "pooler_fc_size": 768,
+  "pooler_num_attention_heads": 12,
+  "pooler_num_fc_layers": 3,
+  "pooler_size_per_head": 128,
+  "pooler_type": "first_token_transform",
+  "position_embedding_type": "absolute",
+  "transformers_version": "4.31.0",
+  "type_vocab_size": 2,
+  "use_cache": true,
+  "vocab_size": 28996
+}
+
+loading weights file /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65/model.safetensors
+Some weights of the model checkpoint at /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65 were not used when initializing BertForSequenceClassification: ['cls.predictions.transform.LayerNorm.weight', 'cls.seq_relationship.bias', 'cls.predictions.transform.dense.weight', 'cls.predictions.transform.LayerNorm.bias', 'cls.predictions.transform.dense.bias', 'cls.seq_relationship.weight', 'cls.predictions.bias']
+- This IS expected if you are initializing BertForSequenceClassification from the checkpoint of a model trained on another task or with another architecture (e.g. initializing a BertForSequenceClassification model from a BertForPreTraining model).
+- This IS NOT expected if you are initializing BertForSequenceClassification from the checkpoint of a model that you expect to be exactly identical (initializing a BertForSequenceClassification model from a BertForSequenceClassification model).
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65 and are newly initialized: ['classifier.weight', 'classifier.bias']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+all layers:  24
+layer 10, weight_0 torch.Size([4096, 1024]), weight_1 torch.Size([1024, 4096]), bias_1 torch.Size([1024])
+begin constructing MoEs...
+weight_0.shape[0] {} 4096
+==dynamic moe==
+Random cluster!
+/content/dynmoe_local/DynMoE/EMoE/Language/moe_utils.py:105: UserWarning: torch.range is deprecated and will be removed in a future release because its behavior is inconsistent with Python's range builtin. Instead, use torch.arange, which produces values in [start, end).
+  expert_ids = torch.range(0, args.max_expert_num-1).unsqueeze(1).repeat(1, expert_size).view(-1).to(weight_0.device)
+Repeat experts 16 times, each expert size 4096
+Gate types:  ['GAMoEGate']
+16
+Random init gate
+turn FFN to MoE
+ROUTER_INIT_OK {"gate_init": "orthogonal", "gate_init_scale": 32.0, "gate_backward": "formula", "eval_k0_rule": "argmax_weight1", "model_seed": 0, "training_rng_reset_to_model_seed": true, "routers": ["bert.encoder.layer.10.mlp.gates.0.sim_matrix"], "max_column_norm_error": 1.52587890625e-05}
+
+Running tokenizer on dataset:   0%|          | 0/2934 [00:00<?, ? examples/s]
+Running tokenizer on dataset:  34%|███▍      | 1000/2934 [00:00<00:00, 2992.15 examples/s]
+Running tokenizer on dataset:  68%|██████▊   | 2000/2934 [00:00<00:00, 3946.70 examples/s]
+Running tokenizer on dataset: 100%|██████████| 2934/2934 [00:00<00:00, 4367.91 examples/s]
+Running tokenizer on dataset: 100%|██████████| 2934/2934 [00:00<00:00, 4036.19 examples/s]
+
+Running tokenizer on dataset:   0%|          | 0/734 [00:00<?, ? examples/s]
+Running tokenizer on dataset: 100%|██████████| 734/734 [00:00<00:00, 4715.77 examples/s]
+Running tokenizer on dataset: 100%|██████████| 734/734 [00:00<00:00, 4420.01 examples/s]
+
+Running tokenizer on dataset:   0%|          | 0/1725 [00:00<?, ? examples/s]
+Running tokenizer on dataset:  58%|█████▊    | 1000/1725 [00:00<00:00, 5162.10 examples/s]
+Running tokenizer on dataset: 100%|██████████| 1725/1725 [00:00<00:00, 5258.53 examples/s]
+Running tokenizer on dataset: 100%|██████████| 1725/1725 [00:00<00:00, 5117.15 examples/s]
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/accelerate/accelerator.py:510: FutureWarning: The `use_fp16` property is deprecated and will be removed in version 1.0 of Accelerate use `Accelerator.mixed_precision == 'fp16'` instead.
+  warnings.warn(
+ROUTER_NO_DECAY ['bert.encoder.layer.10.mlp.gates.0.sim_matrix', 'bert.encoder.layer.10.mlp.gates.0.gates', 'bert.encoder.layer.10.mlp.gates.0.experts_mask']
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/accelerate/accelerator.py:1301: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  new_forward = torch.cuda.amp.autocast(dtype=torch.float16)(model_forward_func)
+
+  0%|          | 0/920 [00:00<?, ?it/s]/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:78: FutureWarning: Positional args are being deprecated, use kwargs instead. Refer to https://pytorch.org/docs/main/generated/torch.nn.Module.html#torch.nn.Module.state_dict for details.
+  return super().state_dict(destination, prefix, keep_vars)
+You're using a BertTokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+
+  0%|          | 1/920 [00:03<55:30,  3.62s/it]
+  0%|          | 2/920 [00:04<28:52,  1.89s/it]
+  0%|          | 3/920 [00:05<21:18,  1.39s/it]
+  0%|          | 4/920 [00:05<16:53,  1.11s/it]
+  1%|          | 5/920 [00:06<14:58,  1.02it/s]
+  1%|          | 6/920 [00:07<13:19,  1.14it/s]
+  1%|          | 7/920 [00:07<12:17,  1.24it/s]
+  1%|          | 8/920 [00:08<11:35,  1.31it/s]
+  1%|          | 9/920 [00:09<10:54,  1.39it/s]
+  1%|          | 10/920 [00:09<11:05,  1.37it/s]
+  1%|          | 11/920 [00:10<11:14,  1.35it/s]
+  1%|▏         | 12/920 [00:11<11:09,  1.36it/s]
+  1%|▏         | 13/920 [00:12<11:15,  1.34it/s]
+  2%|▏         | 14/920 [00:12<10:52,  1.39it/s]
+  2%|▏         | 15/920 [00:13<10:52,  1.39it/s]
+  2%|▏         | 16/920 [00:14<11:02,  1.36it/s]
+  2%|▏         | 17/920 [00:14<10:44,  1.40it/s]
+  2%|▏         | 18/920 [00:15<10:45,  1.40it/s]
+  2%|▏         | 19/920 [00:16<10:45,  1.40it/s]
+  2%|▏         | 20/920 [00:17<10:44,  1.40it/s]
+  2%|▏         | 21/920 [00:17<10:30,  1.43it/s]
+  2%|▏         | 22/920 [00:18<10:35,  1.41it/s]
+  2%|▎         | 23/920 [00:19<10:23,  1.44it/s]
+  3%|▎         | 24/920 [00:19<10:15,  1.46it/s]
+  3%|▎         | 25/920 [00:20<10:46,  1.38it/s]
+  3%|▎         | 26/920 [00:21<10:45,  1.38it/s]
+  3%|▎         | 27/920 [00:22<10:29,  1.42it/s]
+  3%|▎         | 28/920 [00:22<10:44,  1.38it/s]
+  3%|▎         | 29/920 [00:23<10:29,  1.42it/s]
+  3%|▎         | 30/920 [00:24<10:17,  1.44it/s]
+  3%|▎         | 31/920 [00:24<10:34,  1.40it/s]
+  3%|▎         | 32/920 [00:25<10:36,  1.40it/s]
+  4%|▎         | 33/920 [00:26<10:22,  1.42it/s]
+  4%|▎         | 34/920 [00:27<10:38,  1.39it/s]
+  4%|▍         | 35/920 [00:27<10:38,  1.39it/s]
+  4%|▍         | 36/920 [00:28<10:48,  1.36it/s]
+  4%|▍         | 37/920 [00:29<10:44,  1.37it/s]
+  4%|▍         | 38/920 [00:30<10:53,  1.35it/s]
+  4%|▍         | 39/920 [00:30<10:33,  1.39it/s]
+  4%|▍         | 40/920 [00:31<10:44,  1.37it/s]
+  4%|▍         | 41/920 [00:32<10:26,  1.40it/s]
+  5%|▍         | 42/920 [00:32<10:13,  1.43it/s]
+  5%|▍         | 43/920 [00:33<09:26,  1.55it/s]
+  5%|▍         | 44/920 [00:34<10:20,  1.41it/s]
+  5%|▍         | 45/920 [00:34<09:42,  1.50it/s]
+  5%|▌         | 46/920 [00:35<09:30,  1.53it/s]
+  5%|▌         | 47/920 [00:36<09:35,  1.52it/s]
+  5%|▌         | 48/920 [00:36<10:01,  1.45it/s]
+  5%|▌         | 49/920 [00:37<09:56,  1.46it/s]
+  5%|▌         | 50/920 [00:38<10:05,  1.44it/s]
+  6%|▌         | 51/920 [00:38<10:12,  1.42it/s]
+  6%|▌         | 52/920 [00:39<10:16,  1.41it/s]
+  6%|▌         | 53/920 [00:40<10:05,  1.43it/s]
+  6%|▌         | 54/920 [00:40<09:56,  1.45it/s]
+  6%|▌         | 55/920 [00:41<10:05,  1.43it/s]
+  6%|▌         | 56/920 [00:42<09:56,  1.45it/s]
+  6%|▌         | 57/920 [00:43<09:38,  1.49it/s]
+  6%|▋         | 58/920 [00:43<09:50,  1.46it/s]
+  6%|▋         | 59/920 [00:44<09:44,  1.47it/s]
+  7%|▋         | 60/920 [00:45<09:54,  1.45it/s]
+  7%|▋         | 61/920 [00:45<09:48,  1.46it/s]
+  7%|▋         | 62/920 [00:46<10:57,  1.30it/s]
+  7%|▋         | 63/920 [00:47<10:31,  1.36it/s]
+  7%|▋         | 64/920 [00:48<10:01,  1.42it/s]
+  7%|▋         | 65/920 [00:48<10:06,  1.41it/s]
+  7%|▋         | 66/920 [00:49<09:56,  1.43it/s]
+  7%|▋         | 67/920 [00:50<10:02,  1.42it/s]
+  7%|▋         | 68/920 [00:50<10:06,  1.40it/s]
+  8%|▊         | 69/920 [00:51<09:55,  1.43it/s]
+  8%|▊         | 70/920 [00:52<10:11,  1.39it/s]Adaptive update: From 8 experts -> 9 experts
+
+  8%|▊         | 71/920 [00:53<10:23,  1.36it/s]
+  8%|▊         | 72/920 [00:53<10:31,  1.34it/s]
+  8%|▊         | 73/920 [00:54<10:12,  1.38it/s]
+  8%|▊         | 74/920 [00:55<09:59,  1.41it/s]
+  8%|▊         | 75/920 [00:55<10:12,  1.38it/s]
+  8%|▊         | 76/920 [00:56<10:13,  1.38it/s]
+  8%|▊         | 77/920 [00:57<10:22,  1.35it/s]
+  8%|▊         | 78/920 [00:58<10:04,  1.39it/s]
+  9%|▊         | 79/920 [00:58<09:52,  1.42it/s]
+  9%|▊         | 80/920 [00:59<10:20,  1.35it/s]
+  9%|▉         | 81/920 [01:00<10:16,  1.36it/s]
+  9%|▉         | 82/920 [01:01<10:14,  1.36it/s]
+  9%|▉         | 83/920 [01:01<10:12,  1.37it/s]
+  9%|▉         | 84/920 [01:02<09:57,  1.40it/s]
+  9%|▉         | 85/920 [01:03<10:21,  1.34it/s]
+  9%|▉         | 86/920 [01:04<10:16,  1.35it/s]
+  9%|▉         | 87/920 [01:04<09:59,  1.39it/s]
+ 10%|▉         | 88/920 [01:05<10:01,  1.38it/s]
+ 10%|▉         | 89/920 [01:06<10:01,  1.38it/s]
+ 10%|▉         | 90/920 [01:06<09:47,  1.41it/s]
+ 10%|▉         | 91/920 [01:07<09:51,  1.40it/s]
+ 10%|█         | 92/920 [01:08<09:12,  1.50it/s]/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+EPOCH_RESULT {"epoch": 1, "optimizer_step": 92, "train_examples_seen": 2934, "train_task_loss": 0.6188782403764874, "train_weighted_aux_loss": 0.3201493068097315, "train_total_loss": 0.9390275015177658, "val_task_loss": 0.4837433608903547, "active_experts": {"10": 9}, "peak_vram_gib": 14.211890697479248, "accuracy": 0.7574931880108992, "f1": 0.8387681159420289, "fold_val_selection_score": 0.798130651976464, "holdout_split": "test", "holdout_examples": 1725, "holdout_task_loss": 0.4870783973776776, "holdout_accuracy": 0.7646376811594203, "holdout_f1": 0.8409090909090909, "router_W_norm": 127.8409274621199, "router_W_relative_change": 0.3543906368526202, "router_grad_norm_mean": 0.0025769304450637873, "epoch_seconds": 97.0359641110008}
+ROUTER_SUMMARY {"10": {"train_mean_k": 3.895760949427778, "train_frac_k0": 0.00023038318327293558, "holdout_mean_k": 4.651124631071996, "holdout_frac_k0": 0.0, "rho_median": 0.002637974282464702, "w_norm_mean": 31.960230946540833, "active": 9}}
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+
+ 10%|█         | 93/920 [01:37<2:09:19,  9.38s/it]
+ 10%|█         | 94/920 [01:38<1:33:35,  6.80s/it]
+ 10%|█         | 95/920 [01:39<1:08:47,  5.00s/it]
+ 10%|█         | 96/920 [01:40<51:05,  3.72s/it]  
+ 11%|█         | 97/920 [01:40<38:41,  2.82s/it]
+ 11%|█         | 98/920 [01:41<30:12,  2.20s/it]
+ 11%|█         | 99/920 [01:42<23:50,  1.74s/it]
+ 11%|█         | 100/920 [01:43<20:00,  1.46s/it]
+ 11%|█         | 101/920 [01:43<16:56,  1.24s/it]
+ 11%|█         | 102/920 [01:44<14:24,  1.06s/it]
+ 11%|█         | 103/920 [01:45<13:01,  1.05it/s]
+ 11%|█▏        | 104/920 [01:45<11:51,  1.15it/s]
+ 11%|█▏        | 105/920 [01:46<11:14,  1.21it/s]
+ 12%|█▏        | 106/920 [01:47<10:35,  1.28it/s]
+ 12%|█▏        | 107/920 [01:47<10:06,  1.34it/s]
+ 12%|█▏        | 108/920 [01:48<10:11,  1.33it/s]
+ 12%|█▏        | 109/920 [01:49<10:03,  1.34it/s]
+ 12%|█▏        | 110/920 [01:50<09:46,  1.38it/s]
+ 12%|█▏        | 111/920 [01:50<09:32,  1.41it/s]
+ 12%|█▏        | 112/920 [01:51<09:36,  1.40it/s]
+ 12%|█▏        | 113/920 [01:52<09:39,  1.39it/s]
+ 12%|█▏        | 114/920 [01:52<09:51,  1.36it/s]
+ 12%|█▎        | 115/920 [01:53<09:35,  1.40it/s]
+ 13%|█▎        | 116/920 [01:54<09:48,  1.37it/s]
+ 13%|█▎        | 117/920 [01:55<09:46,  1.37it/s]
+ 13%|█▎        | 118/920 [01:55<09:54,  1.35it/s]
+ 13%|█▎        | 119/920 [01:56<09:37,  1.39it/s]
+ 13%|█▎        | 120/920 [01:57<09:37,  1.38it/s]
+ 13%|█▎        | 121/920 [01:57<08:58,  1.48it/s]
+ 13%|█▎        | 122/920 [01:58<08:46,  1.52it/s]
+ 13%|█▎        | 123/920 [01:59<09:22,  1.42it/s]
+ 13%|█▎        | 124/920 [01:59<08:59,  1.48it/s]
+ 14%|█▎        | 125/920 [02:00<08:58,  1.48it/s]
+ 14%|█▎        | 126/920 [02:01<08:55,  1.48it/s]
+ 14%|█▍        | 127/920 [02:01<08:53,  1.49it/s]
+ 14%|█▍        | 128/920 [02:02<09:16,  1.42it/s]
+ 14%|█▍        | 129/920 [02:03<09:20,  1.41it/s]
+ 14%|█▍        | 130/920 [02:04<09:00,  1.46it/s]
+ 14%|█▍        | 131/920 [02:04<08:57,  1.47it/s]
+ 14%|█▍        | 132/920 [02:05<09:40,  1.36it/s]
+ 14%|█▍        | 133/920 [02:06<09:37,  1.36it/s]
+ 15%|█▍        | 134/920 [02:06<09:23,  1.40it/s]
+ 15%|█▍        | 135/920 [02:07<09:24,  1.39it/s]
+ 15%|█▍        | 136/920 [02:08<09:12,  1.42it/s]
+ 15%|█▍        | 137/920 [02:09<09:04,  1.44it/s]
+ 15%|█▌        | 138/920 [02:09<09:20,  1.40it/s]
+ 15%|█▌        | 139/920 [02:10<09:23,  1.39it/s]
+ 15%|█▌        | 140/920 [02:11<09:24,  1.38it/s]
+ 15%|█▌        | 141/920 [02:12<10:05,  1.29it/s]
+ 15%|█▌        | 142/920 [02:13<10:13,  1.27it/s]
+ 16%|█▌        | 143/920 [02:13<09:45,  1.33it/s]
+ 16%|█▌        | 144/920 [02:14<09:25,  1.37it/s]
+ 16%|█▌        | 145/920 [02:15<09:24,  1.37it/s]
+ 16%|█▌        | 146/920 [02:15<09:22,  1.37it/s]
+ 16%|█▌        | 147/920 [02:16<09:22,  1.37it/s]
+ 16%|█▌        | 148/920 [02:17<09:32,  1.35it/s]
+ 16%|█▌        | 149/920 [02:18<09:39,  1.33it/s]
+ 16%|█▋        | 150/920 [02:18<09:33,  1.34it/s]
+ 16%|█▋        | 151/920 [02:19<09:17,  1.38it/s]
+ 17%|█▋        | 152/920 [02:20<09:05,  1.41it/s]
+ 17%|█▋        | 153/920 [02:20<08:56,  1.43it/s]
+ 17%|█▋        | 154/920 [02:21<08:49,  1.45it/s]
+ 17%|█▋        | 155/920 [02:22<08:44,  1.46it/s]
+ 17%|█▋        | 156/920 [02:22<08:41,  1.47it/s]
+ 17%|█▋        | 157/920 [02:23<08:38,  1.47it/s]
+ 17%|█▋        | 158/920 [02:24<09:09,  1.39it/s]
+ 17%|█▋        | 159/920 [02:25<09:11,  1.38it/s]
+ 17%|█▋        | 160/920 [02:25<09:11,  1.38it/s]
+ 18%|█▊        | 161/920 [02:26<08:49,  1.43it/s]
+ 18%|█▊        | 162/920 [02:27<08:55,  1.42it/s]Adaptive update: From 9 experts -> 9 experts
+
+ 18%|█▊        | 163/920 [02:27<09:00,  1.40it/s]
+ 18%|█▊        | 164/920 [02:28<08:41,  1.45it/s]
+ 18%|█▊        | 165/920 [02:29<08:36,  1.46it/s]
+ 18%|█▊        | 166/920 [02:29<08:45,  1.43it/s]
+ 18%|█▊        | 167/920 [02:30<08:30,  1.48it/s]
+ 18%|█▊        | 168/920 [02:31<08:28,  1.48it/s]
+ 18%|█▊        | 169/920 [02:31<08:27,  1.48it/s]
+ 18%|█▊        | 170/920 [02:32<08:26,  1.48it/s]
+ 19%|█▊        | 171/920 [02:33<08:25,  1.48it/s]
+ 19%|█▊        | 172/920 [02:34<08:46,  1.42it/s]
+ 19%|█▉        | 173/920 [02:34<09:21,  1.33it/s]
+ 19%|█▉        | 174/920 [02:35<09:02,  1.37it/s]
+ 19%|█▉        | 175/920 [02:36<08:49,  1.41it/s]
+ 19%|█▉        | 176/920 [02:36<08:52,  1.40it/s]
+ 19%|█▉        | 177/920 [02:37<08:54,  1.39it/s]
+ 19%|█▉        | 178/920 [02:38<08:55,  1.38it/s]
+ 19%|█▉        | 179/920 [02:39<09:06,  1.36it/s]
+ 20%|█▉        | 180/920 [02:39<08:50,  1.40it/s]
+ 20%|█▉        | 181/920 [02:40<08:53,  1.39it/s]
+ 20%|█▉        | 182/920 [02:41<08:53,  1.38it/s]
+ 20%|█▉        | 183/920 [02:42<08:42,  1.41it/s]
+ 20%|██        | 184/920 [02:42<07:57,  1.54it/s]/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+EPOCH_RESULT {"epoch": 2, "optimizer_step": 184, "train_examples_seen": 2934, "train_task_loss": 0.444799806747456, "train_weighted_aux_loss": 0.3209062131514091, "train_total_loss": 0.7657059641540985, "val_task_loss": 0.41503664071618374, "active_experts": {"10": 9}, "peak_vram_gib": 14.28918170928955, "accuracy": 0.7970027247956403, "f1": 0.8579599618684461, "fold_val_selection_score": 0.8274813433320432, "holdout_split": "test", "holdout_examples": 1725, "holdout_task_loss": 0.40253272899682974, "holdout_accuracy": 0.8179710144927537, "holdout_f1": 0.8707818930041152, "router_W_norm": 127.69402745797275, "router_W_relative_change": 0.0014578218547727803, "router_grad_norm_mean": 0.002576690764252019, "epoch_seconds": 94.31027585000083}
+ROUTER_SUMMARY {"10": {"train_mean_k": 4.667202151903464, "train_frac_k0": 0.0, "holdout_mean_k": 4.632510415223807, "holdout_frac_k0": 0.0, "rho_median": 0.004747642758378796, "w_norm_mean": 31.923503398895264, "active": 9}}
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+
+ 20%|██        | 185/920 [03:12<1:54:39,  9.36s/it]
+ 20%|██        | 186/920 [03:12<1:22:37,  6.75s/it]
+ 20%|██        | 187/920 [03:13<1:00:25,  4.95s/it]
+ 20%|██        | 188/920 [03:14<44:53,  3.68s/it]  
+ 21%|██        | 189/920 [03:15<34:02,  2.79s/it]
+ 21%|██        | 190/920 [03:15<26:27,  2.17s/it]
+ 21%|██        | 191/920 [03:16<20:56,  1.72s/it]
+ 21%|██        | 192/920 [03:17<17:26,  1.44s/it]
+ 21%|██        | 193/920 [03:17<14:37,  1.21s/it]
+ 21%|██        | 194/920 [03:18<12:40,  1.05s/it]
+ 21%|██        | 195/920 [03:19<11:17,  1.07it/s]
+ 21%|██▏       | 196/920 [03:19<10:19,  1.17it/s]
+ 21%|██▏       | 197/920 [03:20<09:51,  1.22it/s]
+ 22%|██▏       | 198/920 [03:21<09:40,  1.24it/s]
+ 22%|██▏       | 199/920 [03:22<09:22,  1.28it/s]
+ 22%|██▏       | 200/920 [03:22<09:19,  1.29it/s]
+ 22%|██▏       | 201/920 [03:23<09:17,  1.29it/s]
+ 22%|██▏       | 202/920 [03:24<08:44,  1.37it/s]
+ 22%|██▏       | 203/920 [03:24<08:30,  1.40it/s]
+ 22%|██▏       | 204/920 [03:25<08:33,  1.39it/s]
+ 22%|██▏       | 205/920 [03:26<08:22,  1.42it/s]
+ 22%|██▏       | 206/920 [03:27<08:06,  1.47it/s]
+ 22%|██▎       | 207/920 [03:27<08:33,  1.39it/s]
+ 23%|██▎       | 208/920 [03:28<08:22,  1.42it/s]
+ 23%|██▎       | 209/920 [03:29<08:13,  1.44it/s]
+ 23%|██▎       | 210/920 [03:30<08:49,  1.34it/s]
+ 23%|██▎       | 211/920 [03:30<08:44,  1.35it/s]
+ 23%|██▎       | 212/920 [03:31<08:28,  1.39it/s]
+ 23%|██▎       | 213/920 [03:32<08:19,  1.42it/s]
+ 23%|██▎       | 214/920 [03:32<08:13,  1.43it/s]
+ 23%|██▎       | 215/920 [03:33<08:48,  1.33it/s]
+ 23%|██▎       | 216/920 [03:34<08:44,  1.34it/s]
+ 24%|██▎       | 217/920 [03:35<08:28,  1.38it/s]
+ 24%|██▎       | 218/920 [03:35<09:02,  1.30it/s]
+ 24%|██▍       | 219/920 [03:36<08:40,  1.35it/s]
+ 24%|██▍       | 220/920 [03:37<08:45,  1.33it/s]
+ 24%|██▍       | 221/920 [03:38<08:39,  1.35it/s]
+ 24%|██▍       | 222/920 [03:38<08:35,  1.35it/s]
+ 24%|██▍       | 223/920 [03:39<08:21,  1.39it/s]
+ 24%|██▍       | 224/920 [03:40<08:02,  1.44it/s]
+ 24%|██▍       | 225/920 [03:40<08:18,  1.39it/s]
+ 25%|██▍       | 226/920 [03:41<08:19,  1.39it/s]
+ 25%|██▍       | 227/920 [03:42<08:21,  1.38it/s]
+ 25%|██▍       | 228/920 [03:43<08:30,  1.36it/s]
+ 25%|██▍       | 229/920 [03:43<08:15,  1.39it/s]
+ 25%|██▌       | 230/920 [03:44<08:26,  1.36it/s]
+ 25%|██▌       | 231/920 [03:45<08:42,  1.32it/s]
+ 25%|██▌       | 232/920 [03:46<08:24,  1.36it/s]
+ 25%|██▌       | 233/920 [03:46<08:31,  1.34it/s]
+ 25%|██▌       | 234/920 [03:47<08:17,  1.38it/s]
+ 26%|██▌       | 235/920 [03:48<08:17,  1.38it/s]
+ 26%|██▌       | 236/920 [03:48<08:06,  1.41it/s]
+ 26%|██▌       | 237/920 [03:49<07:57,  1.43it/s]
+ 26%|██▌       | 238/920 [03:50<08:03,  1.41it/s]
+ 26%|██▌       | 239/920 [03:51<08:15,  1.37it/s]
+ 26%|██▌       | 240/920 [03:51<08:14,  1.37it/s]
+ 26%|██▌       | 241/920 [03:52<08:03,  1.40it/s]
+ 26%|██▋       | 242/920 [03:53<08:05,  1.40it/s]
+ 26%|██▋       | 243/920 [03:53<08:07,  1.39it/s]
+ 27%|██▋       | 244/920 [03:54<07:58,  1.41it/s]
+ 27%|██▋       | 245/920 [03:55<08:01,  1.40it/s]
+ 27%|██▋       | 246/920 [03:56<07:52,  1.43it/s]
+ 27%|██▋       | 247/920 [03:56<08:15,  1.36it/s]
+ 27%|██▋       | 248/920 [03:57<08:03,  1.39it/s]
+ 27%|██▋       | 249/920 [03:58<08:06,  1.38it/s]
+ 27%|██▋       | 250/920 [03:58<07:56,  1.41it/s]
+ 27%|██▋       | 251/920 [03:59<08:18,  1.34it/s]
+ 27%|██▋       | 252/920 [04:00<08:14,  1.35it/s]
+ 28%|██▊       | 253/920 [04:01<08:10,  1.36it/s]
+ 28%|██▊       | 254/920 [04:01<07:56,  1.40it/s]Adaptive update: From 9 experts -> 9 experts
+
+ 28%|██▊       | 255/920 [04:02<07:48,  1.42it/s]
+ 28%|██▊       | 256/920 [04:03<07:42,  1.44it/s]
+ 28%|██▊       | 257/920 [04:03<07:37,  1.45it/s]
+ 28%|██▊       | 258/920 [04:04<07:52,  1.40it/s]
+ 28%|██▊       | 259/920 [04:05<07:55,  1.39it/s]
+ 28%|██▊       | 260/920 [04:06<07:45,  1.42it/s]
+ 28%|██▊       | 261/920 [04:06<07:38,  1.44it/s]
+ 28%|██▊       | 262/920 [04:07<08:01,  1.37it/s]
+ 29%|██▊       | 263/920 [04:08<08:09,  1.34it/s]
+ 29%|██▊       | 264/920 [04:09<07:54,  1.38it/s]
+ 29%|██▉       | 265/920 [04:09<07:44,  1.41it/s]
+ 29%|██▉       | 266/920 [04:10<07:38,  1.43it/s]
+ 29%|██▉       | 267/920 [04:11<07:52,  1.38it/s]
+ 29%|██▉       | 268/920 [04:11<07:54,  1.37it/s]
+ 29%|██▉       | 269/920 [04:12<08:03,  1.35it/s]
+ 29%|██▉       | 270/920 [04:13<07:48,  1.39it/s]
+ 29%|██▉       | 271/920 [04:14<07:57,  1.36it/s]
+ 30%|██▉       | 272/920 [04:14<07:55,  1.36it/s]
+ 30%|██▉       | 273/920 [04:15<07:43,  1.40it/s]
+ 30%|██▉       | 274/920 [04:16<07:44,  1.39it/s]
+ 30%|██▉       | 275/920 [04:16<07:26,  1.44it/s]
+ 30%|███       | 276/920 [04:17<07:01,  1.53it/s]/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+EPOCH_RESULT {"epoch": 3, "optimizer_step": 276, "train_examples_seen": 2934, "train_task_loss": 0.24705812209060424, "train_weighted_aux_loss": 0.32053357620749573, "train_total_loss": 0.5675917549367331, "val_task_loss": 0.4046986448180123, "active_experts": {"10": 9}, "peak_vram_gib": 14.257515907287598, "accuracy": 0.8215258855585831, "f1": 0.8636836628511967, "fold_val_selection_score": 0.8426047742048899, "holdout_split": "test", "holdout_examples": 1725, "holdout_task_loss": 0.40505749032117316, "holdout_accuracy": 0.8226086956521739, "holdout_f1": 0.8621621621621621, "router_W_norm": 127.56088083857253, "router_W_relative_change": 0.0013206850126872994, "router_grad_norm_mean": 0.002576783225769771, "epoch_seconds": 95.21071776000099}
+ROUTER_SUMMARY {"10": {"train_mean_k": 4.6762742680664005, "train_frac_k0": 0.0, "holdout_mean_k": 4.6680020883722415, "holdout_frac_k0": 0.0, "rho_median": 0.005919368232115953, "w_norm_mean": 31.89021337032318, "active": 9}}
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+
+ 30%|███       | 277/920 [04:47<1:40:56,  9.42s/it]
+ 30%|███       | 278/920 [04:48<1:13:01,  6.83s/it]
+ 30%|███       | 279/920 [04:48<53:11,  4.98s/it]  
+ 30%|███       | 280/920 [04:49<39:19,  3.69s/it]
+ 31%|███       | 281/920 [04:50<29:56,  2.81s/it]
+ 31%|███       | 282/920 [04:50<23:16,  2.19s/it]
+ 31%|███       | 283/920 [04:51<18:25,  1.73s/it]
+ 31%|███       | 284/920 [04:52<15:11,  1.43s/it]
+ 31%|███       | 285/920 [04:53<12:55,  1.22s/it]
+ 31%|███       | 286/920 [04:53<11:09,  1.06s/it]
+ 31%|███       | 287/920 [04:54<09:46,  1.08it/s]
+ 31%|███▏      | 288/920 [04:55<08:49,  1.19it/s]
+ 31%|███▏      | 289/920 [04:55<08:17,  1.27it/s]
+ 32%|███▏      | 290/920 [04:56<08:05,  1.30it/s]
+ 32%|███▏      | 291/920 [04:57<08:12,  1.28it/s]
+ 32%|███▏      | 292/920 [04:58<08:17,  1.26it/s]
+ 32%|███▏      | 293/920 [04:58<08:12,  1.27it/s]
+ 32%|███▏      | 294/920 [04:59<07:51,  1.33it/s]
+ 32%|███▏      | 295/920 [05:00<07:34,  1.37it/s]
+ 32%|███▏      | 296/920 [05:00<07:34,  1.37it/s]
+ 32%|███▏      | 297/920 [05:01<07:24,  1.40it/s]
+ 32%|███▏      | 298/920 [05:02<07:27,  1.39it/s]
+ 32%|███▎      | 299/920 [05:02<07:18,  1.42it/s]
+ 33%|███▎      | 300/920 [05:03<07:03,  1.46it/s]
+ 33%|███▎      | 301/920 [05:04<07:10,  1.44it/s]
+ 33%|███▎      | 302/920 [05:04<06:56,  1.48it/s]
+ 33%|███▎      | 303/920 [05:05<06:56,  1.48it/s]
+ 33%|███▎      | 304/920 [05:06<07:30,  1.37it/s]
+ 33%|███▎      | 305/920 [05:07<07:37,  1.35it/s]
+ 33%|███▎      | 306/920 [05:08<08:04,  1.27it/s]
+ 33%|███▎      | 307/920 [05:08<07:59,  1.28it/s]
+ 33%|███▎      | 308/920 [05:09<07:38,  1.33it/s]
+ 34%|███▎      | 309/920 [05:10<07:23,  1.38it/s]
+ 34%|███▎      | 310/920 [05:10<07:22,  1.38it/s]
+ 34%|███▍      | 311/920 [05:11<07:37,  1.33it/s]
+ 34%|███▍      | 312/920 [05:12<07:41,  1.32it/s]
+ 34%|███▍      | 313/920 [05:13<07:42,  1.31it/s]
+ 34%|███▍      | 314/920 [05:14<07:34,  1.33it/s]
+ 34%|███▍      | 315/920 [05:14<07:19,  1.38it/s]
+ 34%|███▍      | 316/920 [05:15<07:27,  1.35it/s]
+ 34%|███▍      | 317/920 [05:16<07:31,  1.33it/s]
+ 35%|███▍      | 318/920 [05:16<07:17,  1.38it/s]
+ 35%|███▍      | 319/920 [05:17<07:06,  1.41it/s]
+ 35%|███▍      | 320/920 [05:18<06:59,  1.43it/s]
+ 35%|███▍      | 321/920 [05:18<06:53,  1.45it/s]
+ 35%|███▌      | 322/920 [05:19<06:50,  1.46it/s]
+ 35%|███▌      | 323/920 [05:20<06:46,  1.47it/s]
+ 35%|███▌      | 324/920 [05:21<06:54,  1.44it/s]
+ 35%|███▌      | 325/920 [05:21<07:07,  1.39it/s]
+ 35%|███▌      | 326/920 [05:22<07:08,  1.39it/s]
+ 36%|███▌      | 327/920 [05:23<07:08,  1.38it/s]
+ 36%|███▌      | 328/920 [05:23<06:51,  1.44it/s]
+ 36%|███▌      | 329/920 [05:24<06:39,  1.48it/s]
+ 36%|███▌      | 330/920 [05:25<06:55,  1.42it/s]
+ 36%|███▌      | 331/920 [05:25<06:49,  1.44it/s]
+ 36%|███▌      | 332/920 [05:26<07:02,  1.39it/s]
+ 36%|███▌      | 333/920 [05:27<06:54,  1.42it/s]
+ 36%|███▋      | 334/920 [05:28<06:47,  1.44it/s]
+ 36%|███▋      | 335/920 [05:28<06:52,  1.42it/s]
+ 37%|███▋      | 336/920 [05:29<06:46,  1.44it/s]
+ 37%|███▋      | 337/920 [05:30<06:41,  1.45it/s]
+ 37%|███▋      | 338/920 [05:30<06:47,  1.43it/s]
+ 37%|███▋      | 339/920 [05:31<06:52,  1.41it/s]
+ 37%|███▋      | 340/920 [05:32<06:54,  1.40it/s]
+ 37%|███▋      | 341/920 [05:33<06:46,  1.42it/s]
+ 37%|███▋      | 342/920 [05:33<06:57,  1.38it/s]
+ 37%|███▋      | 343/920 [05:34<07:05,  1.36it/s]
+ 37%|███▋      | 344/920 [05:35<06:54,  1.39it/s]
+ 38%|███▊      | 345/920 [05:36<07:02,  1.36it/s]
+ 38%|███▊      | 346/920 [05:36<07:15,  1.32it/s]Adaptive update: From 9 experts -> 9 experts
+
+ 38%|███▊      | 347/920 [05:37<07:10,  1.33it/s]
+ 38%|███▊      | 348/920 [05:38<07:05,  1.34it/s]
+ 38%|███▊      | 349/920 [05:38<06:53,  1.38it/s]
+ 38%|███▊      | 350/920 [05:39<07:16,  1.30it/s]
+ 38%|███▊      | 351/920 [05:40<07:17,  1.30it/s]
+ 38%|███▊      | 352/920 [05:41<07:09,  1.32it/s]
+ 38%|███▊      | 353/920 [05:42<07:03,  1.34it/s]
+ 38%|███▊      | 354/920 [05:42<06:42,  1.40it/s]
+ 39%|███▊      | 355/920 [05:43<06:44,  1.40it/s]
+ 39%|███▊      | 356/920 [05:44<06:36,  1.42it/s]
+ 39%|███▉      | 357/920 [05:44<06:30,  1.44it/s]
+ 39%|███▉      | 358/920 [05:45<06:26,  1.45it/s]
+ 39%|███▉      | 359/920 [05:46<06:23,  1.46it/s]
+ 39%|███▉      | 360/920 [05:46<06:21,  1.47it/s]
+ 39%|███▉      | 361/920 [05:47<06:28,  1.44it/s]
+ 39%|███▉      | 362/920 [05:48<06:24,  1.45it/s]
+ 39%|███▉      | 363/920 [05:48<06:36,  1.40it/s]
+ 40%|███▉      | 364/920 [05:49<06:38,  1.39it/s]
+ 40%|███▉      | 365/920 [05:50<06:40,  1.39it/s]
+ 40%|███▉      | 366/920 [05:51<06:24,  1.44it/s]
+ 40%|███▉      | 367/920 [05:51<06:35,  1.40it/s]
+ 40%|████      | 368/920 [05:52<06:04,  1.51it/s]/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+EPOCH_RESULT {"epoch": 4, "optimizer_step": 368, "train_examples_seen": 2934, "train_task_loss": 0.11523526480349051, "train_weighted_aux_loss": 0.32020493070122, "train_total_loss": 0.4354401154833418, "val_task_loss": 0.574560535619954, "active_experts": {"10": 9}, "peak_vram_gib": 14.254834175109863, "accuracy": 0.8215258855585831, "f1": 0.874880611270296, "fold_val_selection_score": 0.8482032484144395, "holdout_split": "test", "holdout_examples": 1725, "holdout_task_loss": 0.5646735563831053, "holdout_accuracy": 0.8353623188405798, "holdout_f1": 0.8828382838283828, "router_W_norm": 127.4450977075521, "router_W_relative_change": 0.0011510582043809052, "router_grad_norm_mean": 0.00257697364509117, "epoch_seconds": 94.59157530700031}
+ROUTER_SUMMARY {"10": {"train_mean_k": 4.733627227556319, "train_frac_k0": 0.0, "holdout_mean_k": 4.761978839248612, "holdout_frac_k0": 0.0, "rho_median": 0.004509113913120961, "w_norm_mean": 31.861265778541565, "active": 9}}
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+
+ 40%|████      | 369/920 [06:22<1:26:18,  9.40s/it]
+ 40%|████      | 370/920 [06:22<1:02:25,  6.81s/it]
+ 40%|████      | 371/920 [06:23<45:36,  4.98s/it]  
+ 40%|████      | 372/920 [06:24<33:42,  3.69s/it]
+ 41%|████      | 373/920 [06:25<25:32,  2.80s/it]
+ 41%|████      | 374/920 [06:25<19:40,  2.16s/it]
+ 41%|████      | 375/920 [06:26<15:34,  1.72s/it]
+ 41%|████      | 376/920 [06:27<12:42,  1.40s/it]
+ 41%|████      | 377/920 [06:27<10:51,  1.20s/it]
+ 41%|████      | 378/920 [06:28<09:24,  1.04s/it]
+ 41%|████      | 379/920 [06:29<08:23,  1.07it/s]
+ 41%|████▏     | 380/920 [06:29<07:40,  1.17it/s]
+ 41%|████▏     | 381/920 [06:30<07:37,  1.18it/s]
+ 42%|████▏     | 382/920 [06:31<07:08,  1.26it/s]
+ 42%|████▏     | 383/920 [06:31<06:47,  1.32it/s]
+ 42%|████▏     | 384/920 [06:32<06:41,  1.33it/s]
+ 42%|████▏     | 385/920 [06:33<06:37,  1.35it/s]
+ 42%|████▏     | 386/920 [06:34<06:33,  1.36it/s]
+ 42%|████▏     | 387/920 [06:34<06:37,  1.34it/s]
+ 42%|████▏     | 388/920 [06:35<06:24,  1.38it/s]
+ 42%|████▏     | 389/920 [06:36<06:24,  1.38it/s]
+ 42%|████▏     | 390/920 [06:36<06:08,  1.44it/s]
+ 42%|████▎     | 391/920 [06:37<06:19,  1.39it/s]
+ 43%|████▎     | 392/920 [06:38<06:20,  1.39it/s]
+ 43%|████▎     | 393/920 [06:39<06:27,  1.36it/s]
+ 43%|████▎     | 394/920 [06:39<06:25,  1.37it/s]
+ 43%|████▎     | 395/920 [06:40<06:14,  1.40it/s]
+ 43%|████▎     | 396/920 [06:41<06:15,  1.39it/s]
+ 43%|████▎     | 397/920 [06:42<06:16,  1.39it/s]
+ 43%|████▎     | 398/920 [06:42<06:07,  1.42it/s]
+ 43%|████▎     | 399/920 [06:43<06:10,  1.41it/s]
+ 43%|████▎     | 400/920 [06:44<06:12,  1.40it/s]
+ 44%|████▎     | 401/920 [06:44<06:05,  1.42it/s]
+ 44%|████▎     | 402/920 [06:45<06:22,  1.36it/s]
+ 44%|████▍     | 403/920 [06:46<06:11,  1.39it/s]
+ 44%|████▍     | 404/920 [06:47<06:25,  1.34it/s]
+ 44%|████▍     | 405/920 [06:47<06:06,  1.41it/s]
+ 44%|████▍     | 406/920 [06:48<06:14,  1.37it/s]
+ 44%|████▍     | 407/920 [06:49<06:26,  1.33it/s]
+ 44%|████▍     | 408/920 [06:50<06:28,  1.32it/s]
+ 44%|████▍     | 409/920 [06:50<06:29,  1.31it/s]
+ 45%|████▍     | 410/920 [06:51<06:15,  1.36it/s]
+ 45%|████▍     | 411/920 [06:52<06:19,  1.34it/s]
+ 45%|████▍     | 412/920 [06:53<06:16,  1.35it/s]
+ 45%|████▍     | 413/920 [06:53<06:14,  1.36it/s]
+ 45%|████▌     | 414/920 [06:54<06:25,  1.31it/s]
+ 45%|████▌     | 415/920 [06:55<06:11,  1.36it/s]
+ 45%|████▌     | 416/920 [06:56<06:09,  1.36it/s]
+ 45%|████▌     | 417/920 [06:56<05:59,  1.40it/s]
+ 45%|████▌     | 418/920 [06:57<05:52,  1.42it/s]
+ 46%|████▌     | 419/920 [06:58<05:48,  1.44it/s]
+ 46%|████▌     | 420/920 [06:58<05:52,  1.42it/s]
+ 46%|████▌     | 421/920 [06:59<05:55,  1.40it/s]
+ 46%|████▌     | 422/920 [07:00<05:57,  1.39it/s]
+ 46%|████▌     | 423/920 [07:00<05:49,  1.42it/s]
+ 46%|████▌     | 424/920 [07:01<05:44,  1.44it/s]
+ 46%|████▌     | 425/920 [07:02<05:48,  1.42it/s]
+ 46%|████▋     | 426/920 [07:02<05:43,  1.44it/s]
+ 46%|████▋     | 427/920 [07:03<05:39,  1.45it/s]
+ 47%|████▋     | 428/920 [07:04<05:36,  1.46it/s]
+ 47%|████▋     | 429/920 [07:05<06:03,  1.35it/s]
+ 47%|████▋     | 430/920 [07:05<06:00,  1.36it/s]
+ 47%|████▋     | 431/920 [07:06<05:58,  1.36it/s]
+ 47%|████▋     | 432/920 [07:07<05:49,  1.40it/s]
+ 47%|████▋     | 433/920 [07:07<05:42,  1.42it/s]
+ 47%|████▋     | 434/920 [07:08<05:46,  1.40it/s]
+ 47%|████▋     | 435/920 [07:09<05:54,  1.37it/s]
+ 47%|████▋     | 436/920 [07:10<05:59,  1.35it/s]
+ 48%|████▊     | 437/920 [07:11<05:57,  1.35it/s]
+ 48%|████▊     | 438/920 [07:11<05:46,  1.39it/s]Adaptive update: From 9 experts -> 9 experts
+
+ 48%|████▊     | 439/920 [07:12<05:39,  1.42it/s]
+ 48%|████▊     | 440/920 [07:13<05:34,  1.43it/s]
+ 48%|████▊     | 441/920 [07:13<05:30,  1.45it/s]
+ 48%|████▊     | 442/920 [07:14<05:35,  1.42it/s]
+ 48%|████▊     | 443/920 [07:15<05:31,  1.44it/s]
+ 48%|████▊     | 444/920 [07:15<05:42,  1.39it/s]
+ 48%|████▊     | 445/920 [07:16<05:49,  1.36it/s]
+ 48%|████▊     | 446/920 [07:17<05:53,  1.34it/s]
+ 49%|████▊     | 447/920 [07:18<05:56,  1.33it/s]
+ 49%|████▊     | 448/920 [07:18<05:44,  1.37it/s]
+ 49%|████▉     | 449/920 [07:19<05:55,  1.32it/s]
+ 49%|████▉     | 450/920 [07:20<05:57,  1.32it/s]
+ 49%|████▉     | 451/920 [07:21<05:44,  1.36it/s]
+ 49%|████▉     | 452/920 [07:21<05:35,  1.40it/s]
+ 49%|████▉     | 453/920 [07:22<05:42,  1.36it/s]
+ 49%|████▉     | 454/920 [07:23<05:41,  1.37it/s]
+ 49%|████▉     | 455/920 [07:23<05:25,  1.43it/s]
+ 50%|████▉     | 456/920 [07:24<05:28,  1.41it/s]
+ 50%|████▉     | 457/920 [07:25<05:23,  1.43it/s]
+ 50%|████▉     | 458/920 [07:26<05:57,  1.29it/s]
+ 50%|████▉     | 459/920 [07:27<05:49,  1.32it/s]
+ 50%|█████     | 460/920 [07:27<05:21,  1.43it/s]/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+EPOCH_RESULT {"epoch": 5, "optimizer_step": 460, "train_examples_seen": 2934, "train_task_loss": 0.06713656982693925, "train_weighted_aux_loss": 0.3199227414482439, "train_total_loss": 0.3870593319966343, "val_task_loss": 0.7346313363524809, "active_experts": {"10": 9}, "peak_vram_gib": 14.25754451751709, "accuracy": 0.8174386920980926, "f1": 0.8738229755178908, "fold_val_selection_score": 0.8456308338079916, "holdout_split": "test", "holdout_examples": 1725, "holdout_task_loss": 0.7127084143265434, "holdout_accuracy": 0.8249275362318841, "holdout_f1": 0.8769356153219234, "router_W_norm": 127.34684045329708, "router_W_relative_change": 0.0009792208435295273, "router_grad_norm_mean": 0.0025769748972531213, "epoch_seconds": 95.16781837200142}
+ROUTER_SUMMARY {"10": {"train_mean_k": 4.787543119014707, "train_frac_k0": 0.0, "holdout_mean_k": 4.764610614471567, "holdout_frac_k0": 0.0, "rho_median": 0.003031478444320255, "w_norm_mean": 31.836698174476624, "active": 9}}
+EARLY_STOPPING epoch=5 best_val_loss=0.404699
+
+ 50%|█████     | 460/920 [07:56<07:56,  1.04s/it]
+FOLD_FINISHED {"status": "completed", "mode": "full", "config_hash": "ec75a65a7485ceb9bb27c9a9a4c131dde951d7261b03aab407ce21af6f6c97e2", "task": "mrpc", "fold": 1, "model_seed": 0, "gate_init_seed": 0, "router_initialization": {"gate_init": "orthogonal", "gate_init_scale": 32.0, "gate_backward": "formula", "eval_k0_rule": "argmax_weight1", "model_seed": 0, "training_rng_reset_to_model_seed": true, "routers": ["bert.encoder.layer.10.mlp.gates.0.sim_matrix"], "max_column_norm_error": 1.52587890625e-05}, "variant": "C", "learning_rate": 2e-05, "weight_decay": 0.01, "precision": "fp16", "gate": {"gate_init": "orthogonal", "gate_init_scale": 32.0, "gate_backward": "formula", "eval_k0_rule": "argmax_weight1", "router_no_decay": true, "min_epochs": 5}, "min_train_task_loss": 0.06713656982693925, "train_stuck": false, "epochs_completed": 5, "selection": "validation_loss_min_delta", "best_epoch": 3, "selected_val_task_loss": 0.4046986448180123, "checkpoint": null, "checkpoint_estimated_bytes": 944183380, "fold_val_best": {"accuracy": 0.8215258855585831, "f1": 0.8636836628511967}, "fold_val_last": {"accuracy": 0.8174386920980926, "f1": 0.8738229755178908}, "holdout_split": "test", "holdout_examples": 1725, "holdout_best": {"accuracy": 0.8226086956521739, "f1": 0.8621621621621621}, "holdout_last": {"accuracy": 0.8249275362318841, "f1": 0.8769356153219234}, "total_epoch_seconds": 476.31635140000435, "wall_seconds_this_process": 483.9053860059994, "peak_vram_gib": 14.28918170928955, "run_directory": "/content/drive/MyDrive/dynmoe_project/runs/bs32_k5_fa0cfe529765/seed_0/mrpc/fold_01/s0_lr2e-05"}

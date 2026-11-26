@@ -1,0 +1,239 @@
+Using pip 26.3 from /content/dynmoe_local/env_py310/lib/python3.10/site-packages/pip (python 3.10)
+Processing /content/dynmoe_local/DynMoE/EMoE/tutel
+  Preparing metadata (pyproject.toml): started
+  Running command Preparing metadata (pyproject.toml)
+  running dist_info
+  creating /tmp/pip-modern-metadata-tjbmi00m/tutel.egg-info
+  writing /tmp/pip-modern-metadata-tjbmi00m/tutel.egg-info/PKG-INFO
+  writing dependency_links to /tmp/pip-modern-metadata-tjbmi00m/tutel.egg-info/dependency_links.txt
+  writing requirements to /tmp/pip-modern-metadata-tjbmi00m/tutel.egg-info/requires.txt
+  writing top-level names to /tmp/pip-modern-metadata-tjbmi00m/tutel.egg-info/top_level.txt
+  writing manifest file '/tmp/pip-modern-metadata-tjbmi00m/tutel.egg-info/SOURCES.txt'
+  reading manifest file '/tmp/pip-modern-metadata-tjbmi00m/tutel.egg-info/SOURCES.txt'
+  adding license file 'LICENSE'
+  writing manifest file '/tmp/pip-modern-metadata-tjbmi00m/tutel.egg-info/SOURCES.txt'
+  creating '/tmp/pip-modern-metadata-tjbmi00m/tutel-0.2.dist-info'
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: tutel
+  Building wheel for tutel (pyproject.toml): started
+  Running command Building wheel for tutel (pyproject.toml)
+  running bdist_wheel
+  running build
+  running build_py
+  creating build/lib.linux-x86_64-cpython-310/tutel
+  copying tutel/system.py -> build/lib.linux-x86_64-cpython-310/tutel
+  copying tutel/net.py -> build/lib.linux-x86_64-cpython-310/tutel
+  copying tutel/moe.py -> build/lib.linux-x86_64-cpython-310/tutel
+  copying tutel/jit.py -> build/lib.linux-x86_64-cpython-310/tutel
+  copying tutel/__init__.py -> build/lib.linux-x86_64-cpython-310/tutel
+  creating build/lib.linux-x86_64-cpython-310/tutel/impls
+  copying tutel/impls/moe_layer.py -> build/lib.linux-x86_64-cpython-310/tutel/impls
+  copying tutel/impls/losses.py -> build/lib.linux-x86_64-cpython-310/tutel/impls
+  copying tutel/impls/communicate.py -> build/lib.linux-x86_64-cpython-310/tutel/impls
+  copying tutel/impls/jit_compiler.py -> build/lib.linux-x86_64-cpython-310/tutel/impls
+  copying tutel/impls/generalized_communicate.py -> build/lib.linux-x86_64-cpython-310/tutel/impls
+  copying tutel/impls/fast_dispatch.py -> build/lib.linux-x86_64-cpython-310/tutel/impls
+  copying tutel/impls/generalized_fast_dispatch.py -> build/lib.linux-x86_64-cpython-310/tutel/impls
+  copying tutel/impls/overlap.py -> build/lib.linux-x86_64-cpython-310/tutel/impls
+  copying tutel/impls/__init__.py -> build/lib.linux-x86_64-cpython-310/tutel/impls
+  creating build/lib.linux-x86_64-cpython-310/tutel/experts
+  copying tutel/experts/ffn.py -> build/lib.linux-x86_64-cpython-310/tutel/experts
+  copying tutel/experts/__init__.py -> build/lib.linux-x86_64-cpython-310/tutel/experts
+  creating build/lib.linux-x86_64-cpython-310/tutel/gates
+  copying tutel/gates/gated_multi_gate_t.py -> build/lib.linux-x86_64-cpython-310/tutel/gates
+  copying tutel/gates/gated_multi_gate.py -> build/lib.linux-x86_64-cpython-310/tutel/gates
+  copying tutel/gates/cosine_top.py -> build/lib.linux-x86_64-cpython-310/tutel/gates
+  copying tutel/gates/top.py -> build/lib.linux-x86_64-cpython-310/tutel/gates
+  copying tutel/gates/__init__.py -> build/lib.linux-x86_64-cpython-310/tutel/gates
+  creating build/lib.linux-x86_64-cpython-310/tutel/custom
+  copying tutel/custom/__init__.py -> build/lib.linux-x86_64-cpython-310/tutel/custom
+  creating build/lib.linux-x86_64-cpython-310/tutel/examples
+  copying tutel/examples/helloworld_amp.py -> build/lib.linux-x86_64-cpython-310/tutel/examples
+  copying tutel/examples/helloworld_ddp_tutel.py -> build/lib.linux-x86_64-cpython-310/tutel/examples
+  copying tutel/examples/helloworld_deepspeed.py -> build/lib.linux-x86_64-cpython-310/tutel/examples
+  copying tutel/examples/helloworld_from_scratch.py -> build/lib.linux-x86_64-cpython-310/tutel/examples
+  copying tutel/examples/moe_mnist.py -> build/lib.linux-x86_64-cpython-310/tutel/examples
+  copying tutel/examples/helloworld_switch.py -> build/lib.linux-x86_64-cpython-310/tutel/examples
+  copying tutel/examples/helloworld_gamoe.py -> build/lib.linux-x86_64-cpython-310/tutel/examples
+  copying tutel/examples/helloworld.py -> build/lib.linux-x86_64-cpython-310/tutel/examples
+  copying tutel/examples/helloworld_ddp.py -> build/lib.linux-x86_64-cpython-310/tutel/examples
+  copying tutel/examples/moe_cifar10.py -> build/lib.linux-x86_64-cpython-310/tutel/examples
+  copying tutel/examples/__init__.py -> build/lib.linux-x86_64-cpython-310/tutel/examples
+  creating build/lib.linux-x86_64-cpython-310/tutel/parted
+  copying tutel/parted/spmdx.py -> build/lib.linux-x86_64-cpython-310/tutel/parted
+  copying tutel/parted/patterns.py -> build/lib.linux-x86_64-cpython-310/tutel/parted
+  copying tutel/parted/__init__.py -> build/lib.linux-x86_64-cpython-310/tutel/parted
+  copying tutel/parted/solver.py -> build/lib.linux-x86_64-cpython-310/tutel/parted
+  creating build/lib.linux-x86_64-cpython-310/tutel/checkpoint
+  copying tutel/checkpoint/gather.py -> build/lib.linux-x86_64-cpython-310/tutel/checkpoint
+  copying tutel/checkpoint/scatter.py -> build/lib.linux-x86_64-cpython-310/tutel/checkpoint
+  copying tutel/checkpoint/__init__.py -> build/lib.linux-x86_64-cpython-310/tutel/checkpoint
+  creating build/lib.linux-x86_64-cpython-310/tutel/jit_kernels
+  copying tutel/jit_kernels/gating.py -> build/lib.linux-x86_64-cpython-310/tutel/jit_kernels
+  copying tutel/jit_kernels/sparse.py -> build/lib.linux-x86_64-cpython-310/tutel/jit_kernels
+  copying tutel/jit_kernels/__init__.py -> build/lib.linux-x86_64-cpython-310/tutel/jit_kernels
+  creating build/lib.linux-x86_64-cpython-310/tutel/launcher
+  copying tutel/launcher/execl.py -> build/lib.linux-x86_64-cpython-310/tutel/launcher
+  copying tutel/launcher/run.py -> build/lib.linux-x86_64-cpython-310/tutel/launcher
+  copying tutel/launcher/__init__.py -> build/lib.linux-x86_64-cpython-310/tutel/launcher
+  creating build/lib.linux-x86_64-cpython-310/tutel/parted/backend
+  copying tutel/parted/backend/__init__.py -> build/lib.linux-x86_64-cpython-310/tutel/parted/backend
+  creating build/lib.linux-x86_64-cpython-310/tutel/parted/backend/torch
+  copying tutel/parted/backend/torch/executor.py -> build/lib.linux-x86_64-cpython-310/tutel/parted/backend/torch
+  copying tutel/parted/backend/torch/config.py -> build/lib.linux-x86_64-cpython-310/tutel/parted/backend/torch
+  copying tutel/parted/backend/torch/__init__.py -> build/lib.linux-x86_64-cpython-310/tutel/parted/backend/torch
+  running build_ext
+  building 'tutel_custom_kernel' extension
+  creating /content/dynmoe_local/DynMoE/EMoE/tutel/build/temp.linux-x86_64-cpython-310/tutel/custom
+  [1/1] c++ -MMD -MF /content/dynmoe_local/DynMoE/EMoE/tutel/build/temp.linux-x86_64-cpython-310/tutel/custom/custom_kernel.o.d -pthread -Wno-unused-result -Wsign-compare -Wunreachable-code -DNDEBUG -g -fwrapv -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -fPIC -I/content/dynmoe_local/env_py310/lib/python3.10/site-packages/torch/include -I/content/dynmoe_local/env_py310/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -I/usr/local/cuda-13.0/include -I/content/dynmoe_local/env_py310/include -I/root/.local/share/uv/python/cpython-3.10.22-linux-x86_64-gnu/include/python3.10 -c -c /content/dynmoe_local/DynMoE/EMoE/tutel/tutel/custom/custom_kernel.cpp -o /content/dynmoe_local/DynMoE/EMoE/tutel/build/temp.linux-x86_64-cpython-310/tutel/custom/custom_kernel.o -Wno-sign-compare -Wno-unused-but-set-variable -Wno-terminate -Wno-unused-function -Wno-strict-aliasing -DUSE_GPU -DUSE_NCCL -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=tutel_custom_kernel -std=c++17
+  c++ -pthread -Wno-unused-result -Wsign-compare -Wunreachable-code -DNDEBUG -g -fwrapv -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -pthread -shared /content/dynmoe_local/DynMoE/EMoE/tutel/build/temp.linux-x86_64-cpython-310/./tutel/custom/custom_kernel.o -L/usr/local/cuda/lib64/stubs -L/content/dynmoe_local/env_py310/lib/python3.10/site-packages/torch/lib -L/usr/local/cuda-13.0/lib64 -L/root/.local/share/uv/python/cpython-3.10.22-linux-x86_64-gnu/lib -lcuda -lnvrtc -lnccl -lc10 -ltorch -ltorch_cpu -ltorch_python -lcudart -lc10_cuda -ltorch_cuda -o build/lib.linux-x86_64-cpython-310/tutel_custom_kernel.cpython-310-x86_64-linux-gnu.so
+  installing to build/bdist.linux-x86_64/wheel
+  running install
+  running install_lib
+  creating build/bdist.linux-x86_64/wheel
+  copying build/lib.linux-x86_64-cpython-310/tutel_custom_kernel.cpython-310-x86_64-linux-gnu.so -> build/bdist.linux-x86_64/wheel/.
+  creating build/bdist.linux-x86_64/wheel/tutel
+  creating build/bdist.linux-x86_64/wheel/tutel/impls
+  copying build/lib.linux-x86_64-cpython-310/tutel/impls/moe_layer.py -> build/bdist.linux-x86_64/wheel/./tutel/impls
+  copying build/lib.linux-x86_64-cpython-310/tutel/impls/losses.py -> build/bdist.linux-x86_64/wheel/./tutel/impls
+  copying build/lib.linux-x86_64-cpython-310/tutel/impls/communicate.py -> build/bdist.linux-x86_64/wheel/./tutel/impls
+  copying build/lib.linux-x86_64-cpython-310/tutel/impls/jit_compiler.py -> build/bdist.linux-x86_64/wheel/./tutel/impls
+  copying build/lib.linux-x86_64-cpython-310/tutel/impls/generalized_communicate.py -> build/bdist.linux-x86_64/wheel/./tutel/impls
+  copying build/lib.linux-x86_64-cpython-310/tutel/impls/fast_dispatch.py -> build/bdist.linux-x86_64/wheel/./tutel/impls
+  copying build/lib.linux-x86_64-cpython-310/tutel/impls/generalized_fast_dispatch.py -> build/bdist.linux-x86_64/wheel/./tutel/impls
+  copying build/lib.linux-x86_64-cpython-310/tutel/impls/overlap.py -> build/bdist.linux-x86_64/wheel/./tutel/impls
+  copying build/lib.linux-x86_64-cpython-310/tutel/impls/__init__.py -> build/bdist.linux-x86_64/wheel/./tutel/impls
+  creating build/bdist.linux-x86_64/wheel/tutel/experts
+  copying build/lib.linux-x86_64-cpython-310/tutel/experts/ffn.py -> build/bdist.linux-x86_64/wheel/./tutel/experts
+  copying build/lib.linux-x86_64-cpython-310/tutel/experts/__init__.py -> build/bdist.linux-x86_64/wheel/./tutel/experts
+  copying build/lib.linux-x86_64-cpython-310/tutel/system.py -> build/bdist.linux-x86_64/wheel/./tutel
+  copying build/lib.linux-x86_64-cpython-310/tutel/net.py -> build/bdist.linux-x86_64/wheel/./tutel
+  creating build/bdist.linux-x86_64/wheel/tutel/gates
+  copying build/lib.linux-x86_64-cpython-310/tutel/gates/gated_multi_gate_t.py -> build/bdist.linux-x86_64/wheel/./tutel/gates
+  copying build/lib.linux-x86_64-cpython-310/tutel/gates/gated_multi_gate.py -> build/bdist.linux-x86_64/wheel/./tutel/gates
+  copying build/lib.linux-x86_64-cpython-310/tutel/gates/cosine_top.py -> build/bdist.linux-x86_64/wheel/./tutel/gates
+  copying build/lib.linux-x86_64-cpython-310/tutel/gates/top.py -> build/bdist.linux-x86_64/wheel/./tutel/gates
+  copying build/lib.linux-x86_64-cpython-310/tutel/gates/__init__.py -> build/bdist.linux-x86_64/wheel/./tutel/gates
+  creating build/bdist.linux-x86_64/wheel/tutel/custom
+  copying build/lib.linux-x86_64-cpython-310/tutel/custom/__init__.py -> build/bdist.linux-x86_64/wheel/./tutel/custom
+  creating build/bdist.linux-x86_64/wheel/tutel/examples
+  copying build/lib.linux-x86_64-cpython-310/tutel/examples/helloworld_amp.py -> build/bdist.linux-x86_64/wheel/./tutel/examples
+  copying build/lib.linux-x86_64-cpython-310/tutel/examples/helloworld_ddp_tutel.py -> build/bdist.linux-x86_64/wheel/./tutel/examples
+  copying build/lib.linux-x86_64-cpython-310/tutel/examples/helloworld_deepspeed.py -> build/bdist.linux-x86_64/wheel/./tutel/examples
+  copying build/lib.linux-x86_64-cpython-310/tutel/examples/helloworld_from_scratch.py -> build/bdist.linux-x86_64/wheel/./tutel/examples
+  copying build/lib.linux-x86_64-cpython-310/tutel/examples/moe_mnist.py -> build/bdist.linux-x86_64/wheel/./tutel/examples
+  copying build/lib.linux-x86_64-cpython-310/tutel/examples/helloworld_switch.py -> build/bdist.linux-x86_64/wheel/./tutel/examples
+  copying build/lib.linux-x86_64-cpython-310/tutel/examples/helloworld_gamoe.py -> build/bdist.linux-x86_64/wheel/./tutel/examples
+  copying build/lib.linux-x86_64-cpython-310/tutel/examples/helloworld.py -> build/bdist.linux-x86_64/wheel/./tutel/examples
+  copying build/lib.linux-x86_64-cpython-310/tutel/examples/helloworld_ddp.py -> build/bdist.linux-x86_64/wheel/./tutel/examples
+  copying build/lib.linux-x86_64-cpython-310/tutel/examples/moe_cifar10.py -> build/bdist.linux-x86_64/wheel/./tutel/examples
+  copying build/lib.linux-x86_64-cpython-310/tutel/examples/__init__.py -> build/bdist.linux-x86_64/wheel/./tutel/examples
+  creating build/bdist.linux-x86_64/wheel/tutel/parted
+  copying build/lib.linux-x86_64-cpython-310/tutel/parted/spmdx.py -> build/bdist.linux-x86_64/wheel/./tutel/parted
+  copying build/lib.linux-x86_64-cpython-310/tutel/parted/patterns.py -> build/bdist.linux-x86_64/wheel/./tutel/parted
+  creating build/bdist.linux-x86_64/wheel/tutel/parted/backend
+  creating build/bdist.linux-x86_64/wheel/tutel/parted/backend/torch
+  copying build/lib.linux-x86_64-cpython-310/tutel/parted/backend/torch/executor.py -> build/bdist.linux-x86_64/wheel/./tutel/parted/backend/torch
+  copying build/lib.linux-x86_64-cpython-310/tutel/parted/backend/torch/config.py -> build/bdist.linux-x86_64/wheel/./tutel/parted/backend/torch
+  copying build/lib.linux-x86_64-cpython-310/tutel/parted/backend/torch/__init__.py -> build/bdist.linux-x86_64/wheel/./tutel/parted/backend/torch
+  copying build/lib.linux-x86_64-cpython-310/tutel/parted/backend/__init__.py -> build/bdist.linux-x86_64/wheel/./tutel/parted/backend
+  copying build/lib.linux-x86_64-cpython-310/tutel/parted/__init__.py -> build/bdist.linux-x86_64/wheel/./tutel/parted
+  copying build/lib.linux-x86_64-cpython-310/tutel/parted/solver.py -> build/bdist.linux-x86_64/wheel/./tutel/parted
+  creating build/bdist.linux-x86_64/wheel/tutel/checkpoint
+  copying build/lib.linux-x86_64-cpython-310/tutel/checkpoint/gather.py -> build/bdist.linux-x86_64/wheel/./tutel/checkpoint
+  copying build/lib.linux-x86_64-cpython-310/tutel/checkpoint/scatter.py -> build/bdist.linux-x86_64/wheel/./tutel/checkpoint
+  copying build/lib.linux-x86_64-cpython-310/tutel/checkpoint/__init__.py -> build/bdist.linux-x86_64/wheel/./tutel/checkpoint
+  creating build/bdist.linux-x86_64/wheel/tutel/jit_kernels
+  copying build/lib.linux-x86_64-cpython-310/tutel/jit_kernels/gating.py -> build/bdist.linux-x86_64/wheel/./tutel/jit_kernels
+  copying build/lib.linux-x86_64-cpython-310/tutel/jit_kernels/sparse.py -> build/bdist.linux-x86_64/wheel/./tutel/jit_kernels
+  copying build/lib.linux-x86_64-cpython-310/tutel/jit_kernels/__init__.py -> build/bdist.linux-x86_64/wheel/./tutel/jit_kernels
+  copying build/lib.linux-x86_64-cpython-310/tutel/moe.py -> build/bdist.linux-x86_64/wheel/./tutel
+  copying build/lib.linux-x86_64-cpython-310/tutel/jit.py -> build/bdist.linux-x86_64/wheel/./tutel
+  copying build/lib.linux-x86_64-cpython-310/tutel/__init__.py -> build/bdist.linux-x86_64/wheel/./tutel
+  creating build/bdist.linux-x86_64/wheel/tutel/launcher
+  copying build/lib.linux-x86_64-cpython-310/tutel/launcher/execl.py -> build/bdist.linux-x86_64/wheel/./tutel/launcher
+  copying build/lib.linux-x86_64-cpython-310/tutel/launcher/run.py -> build/bdist.linux-x86_64/wheel/./tutel/launcher
+  copying build/lib.linux-x86_64-cpython-310/tutel/launcher/__init__.py -> build/bdist.linux-x86_64/wheel/./tutel/launcher
+  running install_egg_info
+  running egg_info
+  writing tutel.egg-info/PKG-INFO
+  writing dependency_links to tutel.egg-info/dependency_links.txt
+  writing requirements to tutel.egg-info/requires.txt
+  writing top-level names to tutel.egg-info/top_level.txt
+  reading manifest file 'tutel.egg-info/SOURCES.txt'
+  adding license file 'LICENSE'
+  writing manifest file 'tutel.egg-info/SOURCES.txt'
+  Copying tutel.egg-info to build/bdist.linux-x86_64/wheel/./tutel-0.2-py3.10.egg-info
+  running install_scripts
+  creating build/bdist.linux-x86_64/wheel/tutel-0.2.dist-info/WHEEL
+  creating '/tmp/pip-ephem-wheel-cache-ouib7zu3/wheels/11/74/2a/b25459eb427c710a36eac0067a09305a7e4481aee1efa4c1d5/tmp8pwvxcw9/.tmp-h6um2ihp/tutel-0.2-cp310-cp310-linux_x86_64.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+  adding 'tutel_custom_kernel.cpython-310-x86_64-linux-gnu.so'
+  adding 'tutel/__init__.py'
+  adding 'tutel/jit.py'
+  adding 'tutel/moe.py'
+  adding 'tutel/net.py'
+  adding 'tutel/system.py'
+  adding 'tutel/checkpoint/__init__.py'
+  adding 'tutel/checkpoint/gather.py'
+  adding 'tutel/checkpoint/scatter.py'
+  adding 'tutel/custom/__init__.py'
+  adding 'tutel/examples/__init__.py'
+  adding 'tutel/examples/helloworld.py'
+  adding 'tutel/examples/helloworld_amp.py'
+  adding 'tutel/examples/helloworld_ddp.py'
+  adding 'tutel/examples/helloworld_ddp_tutel.py'
+  adding 'tutel/examples/helloworld_deepspeed.py'
+  adding 'tutel/examples/helloworld_from_scratch.py'
+  adding 'tutel/examples/helloworld_gamoe.py'
+  adding 'tutel/examples/helloworld_switch.py'
+  adding 'tutel/examples/moe_cifar10.py'
+  adding 'tutel/examples/moe_mnist.py'
+  adding 'tutel/experts/__init__.py'
+  adding 'tutel/experts/ffn.py'
+  adding 'tutel/gates/__init__.py'
+  adding 'tutel/gates/cosine_top.py'
+  adding 'tutel/gates/gated_multi_gate.py'
+  adding 'tutel/gates/gated_multi_gate_t.py'
+  adding 'tutel/gates/top.py'
+  adding 'tutel/impls/__init__.py'
+  adding 'tutel/impls/communicate.py'
+  adding 'tutel/impls/fast_dispatch.py'
+  adding 'tutel/impls/generalized_communicate.py'
+  adding 'tutel/impls/generalized_fast_dispatch.py'
+  adding 'tutel/impls/jit_compiler.py'
+  adding 'tutel/impls/losses.py'
+  adding 'tutel/impls/moe_layer.py'
+  adding 'tutel/impls/overlap.py'
+  adding 'tutel/jit_kernels/__init__.py'
+  adding 'tutel/jit_kernels/gating.py'
+  adding 'tutel/jit_kernels/sparse.py'
+  adding 'tutel/launcher/__init__.py'
+  adding 'tutel/launcher/execl.py'
+  adding 'tutel/launcher/run.py'
+  adding 'tutel/parted/__init__.py'
+  adding 'tutel/parted/patterns.py'
+  adding 'tutel/parted/solver.py'
+  adding 'tutel/parted/spmdx.py'
+  adding 'tutel/parted/backend/__init__.py'
+  adding 'tutel/parted/backend/torch/__init__.py'
+  adding 'tutel/parted/backend/torch/config.py'
+  adding 'tutel/parted/backend/torch/executor.py'
+  adding 'tutel-0.2.dist-info/LICENSE'
+  adding 'tutel-0.2.dist-info/METADATA'
+  adding 'tutel-0.2.dist-info/WHEEL'
+  adding 'tutel-0.2.dist-info/top_level.txt'
+  adding 'tutel-0.2.dist-info/RECORD'
+  removing build/bdist.linux-x86_64/wheel
+  Building wheel for tutel (pyproject.toml): finished with status 'done'
+  Created wheel for tutel: filename=tutel-0.2-cp310-cp310-linux_x86_64.whl size=4358426 sha256=4577340a3e3e682ff513e5c36e31f20a614dd7a630cc177f66a3b6223c531f34
+  Stored in directory: /tmp/pip-ephem-wheel-cache-ouib7zu3/wheels/11/74/2a/b25459eb427c710a36eac0067a09305a7e4481aee1efa4c1d5
+Successfully built tutel
+Installing collected packages: tutel
+  Attempting uninstall: tutel
+    Found existing installation: tutel 0.2
+    Uninstalling tutel-0.2:
+      Removing file or directory /content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel-0.2.dist-info/
+      Removing file or directory /content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/
+      Removing file or directory /content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel_custom_kernel.cpython-310-x86_64-linux-gnu.so
+      Successfully uninstalled tutel-0.2
+Successfully installed tutel-0.2

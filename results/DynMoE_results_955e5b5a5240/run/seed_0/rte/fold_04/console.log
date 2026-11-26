@@ -1,0 +1,2411 @@
+/content/drive/MyDrive/dynmoe_project/runs/bs32_k5_955e5b5a5240/seed_0/rte/fold_04/s0_lr3e-05
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/accelerate/accelerator.py:427: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  self.scaler = torch.cuda.amp.GradScaler(**kwargs)
+FOLD 4: train=1992, val=498, holdout[validation]=277
+loading configuration file /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65/config.json
+Model config BertConfig {
+  "_name_or_path": "/content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65",
+  "architectures": [
+    "BertForMaskedLM"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "classifier_dropout": null,
+  "directionality": "bidi",
+  "finetuning_task": "rte",
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 4096,
+  "layer_norm_eps": 1e-12,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 24,
+  "pad_token_id": 0,
+  "pooler_fc_size": 768,
+  "pooler_num_attention_heads": 12,
+  "pooler_num_fc_layers": 3,
+  "pooler_size_per_head": 128,
+  "pooler_type": "first_token_transform",
+  "position_embedding_type": "absolute",
+  "transformers_version": "4.31.0",
+  "type_vocab_size": 2,
+  "use_cache": true,
+  "vocab_size": 28996
+}
+
+loading configuration file /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65/config.json
+Model config BertConfig {
+  "_name_or_path": "/content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65",
+  "architectures": [
+    "BertForMaskedLM"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "classifier_dropout": null,
+  "directionality": "bidi",
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 4096,
+  "layer_norm_eps": 1e-12,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 24,
+  "pad_token_id": 0,
+  "pooler_fc_size": 768,
+  "pooler_num_attention_heads": 12,
+  "pooler_num_fc_layers": 3,
+  "pooler_size_per_head": 128,
+  "pooler_type": "first_token_transform",
+  "position_embedding_type": "absolute",
+  "transformers_version": "4.31.0",
+  "type_vocab_size": 2,
+  "use_cache": true,
+  "vocab_size": 28996
+}
+
+loading file vocab.txt
+loading file tokenizer.json
+loading file added_tokens.json
+loading file special_tokens_map.json
+loading file tokenizer_config.json
+loading configuration file /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65/config.json
+Model config BertConfig {
+  "_name_or_path": "/content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65",
+  "architectures": [
+    "BertForMaskedLM"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "classifier_dropout": null,
+  "directionality": "bidi",
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 4096,
+  "layer_norm_eps": 1e-12,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 24,
+  "pad_token_id": 0,
+  "pooler_fc_size": 768,
+  "pooler_num_attention_heads": 12,
+  "pooler_num_fc_layers": 3,
+  "pooler_size_per_head": 128,
+  "pooler_type": "first_token_transform",
+  "position_embedding_type": "absolute",
+  "transformers_version": "4.31.0",
+  "type_vocab_size": 2,
+  "use_cache": true,
+  "vocab_size": 28996
+}
+
+loading weights file /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65/model.safetensors
+Some weights of the model checkpoint at /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65 were not used when initializing BertForSequenceClassification: ['cls.predictions.transform.dense.bias', 'cls.seq_relationship.weight', 'cls.predictions.bias', 'cls.predictions.transform.dense.weight', 'cls.predictions.transform.LayerNorm.weight', 'cls.predictions.transform.LayerNorm.bias', 'cls.seq_relationship.bias']
+- This IS expected if you are initializing BertForSequenceClassification from the checkpoint of a model trained on another task or with another architecture (e.g. initializing a BertForSequenceClassification model from a BertForPreTraining model).
+- This IS NOT expected if you are initializing BertForSequenceClassification from the checkpoint of a model that you expect to be exactly identical (initializing a BertForSequenceClassification model from a BertForSequenceClassification model).
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65 and are newly initialized: ['classifier.weight', 'classifier.bias']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+all layers:  24
+layer 10, weight_0 torch.Size([4096, 1024]), weight_1 torch.Size([1024, 4096]), bias_1 torch.Size([1024])
+begin constructing MoEs...
+weight_0.shape[0] {} 4096
+==dynamic moe==
+Random cluster!
+/content/dynmoe_local/DynMoE/EMoE/Language/moe_utils.py:105: UserWarning: torch.range is deprecated and will be removed in a future release because its behavior is inconsistent with Python's range builtin. Instead, use torch.arange, which produces values in [start, end).
+  expert_ids = torch.range(0, args.max_expert_num-1).unsqueeze(1).repeat(1, expert_size).view(-1).to(weight_0.device)
+Repeat experts 16 times, each expert size 4096
+Gate types:  ['GAMoEGate']
+16
+Random init gate
+turn FFN to MoE
+
+Running tokenizer on dataset:   0%|          | 0/1992 [00:00<?, ? examples/s]
+Running tokenizer on dataset:  50%|█████     | 1000/1992 [00:00<00:00, 2579.88 examples/s]
+Running tokenizer on dataset: 100%|██████████| 1992/1992 [00:00<00:00, 3282.91 examples/s]
+Running tokenizer on dataset: 100%|██████████| 1992/1992 [00:00<00:00, 3098.61 examples/s]
+
+Running tokenizer on dataset:   0%|          | 0/498 [00:00<?, ? examples/s]
+Running tokenizer on dataset: 100%|██████████| 498/498 [00:00<00:00, 3794.16 examples/s]
+Running tokenizer on dataset: 100%|██████████| 498/498 [00:00<00:00, 3553.90 examples/s]
+
+Running tokenizer on dataset:   0%|          | 0/277 [00:00<?, ? examples/s]
+Running tokenizer on dataset: 100%|██████████| 277/277 [00:00<00:00, 3438.35 examples/s]
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/accelerate/accelerator.py:510: FutureWarning: The `use_fp16` property is deprecated and will be removed in version 1.0 of Accelerate use `Accelerator.mixed_precision == 'fp16'` instead.
+  warnings.warn(
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/accelerate/accelerator.py:1301: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  new_forward = torch.cuda.amp.autocast(dtype=torch.float16)(model_forward_func)
+
+  0%|          | 0/630 [00:00<?, ?it/s]You're using a BertTokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+Average Top K is 3.980712890625, max is 8
+
+  0%|          | 1/630 [00:03<38:42,  3.69s/it]Average Top K is 3.93896484375, max is 8
+
+  0%|          | 2/630 [00:04<22:26,  2.14s/it]Average Top K is 4.016357421875, max is 8
+
+  0%|          | 3/630 [00:05<17:16,  1.65s/it]Average Top K is 3.95361328125, max is 8
+
+  1%|          | 4/630 [00:06<14:48,  1.42s/it]Average Top K is 3.97216796875, max is 8
+
+  1%|          | 5/630 [00:07<13:26,  1.29s/it]Average Top K is 4.06103515625, max is 7
+
+  1%|          | 6/630 [00:09<12:35,  1.21s/it]Average Top K is 4.05810546875, max is 8
+
+  1%|          | 7/630 [00:10<12:04,  1.16s/it]Average Top K is 3.978515625, max is 8
+
+  1%|▏         | 8/630 [00:11<11:41,  1.13s/it]Average Top K is 3.976318359375, max is 8
+
+  1%|▏         | 9/630 [00:12<11:27,  1.11s/it]Average Top K is 4.0302734375, max is 8
+
+  2%|▏         | 10/630 [00:13<11:17,  1.09s/it]Average Top K is 3.97705078125, max is 8
+
+  2%|▏         | 11/630 [00:14<11:09,  1.08s/it]Average Top K is 3.986572265625, max is 8
+
+  2%|▏         | 12/630 [00:15<11:04,  1.08s/it]Average Top K is 4.056396484375, max is 8
+
+  2%|▏         | 13/630 [00:16<11:02,  1.07s/it]Average Top K is 4.0498046875, max is 8
+
+  2%|▏         | 14/630 [00:17<10:59,  1.07s/it]Average Top K is 4.04541015625, max is 8
+
+  2%|▏         | 15/630 [00:18<10:57,  1.07s/it]Average Top K is 4.0146484375, max is 8
+
+  3%|▎         | 16/630 [00:19<10:55,  1.07s/it]Average Top K is 4.00830078125, max is 8
+
+  3%|▎         | 17/630 [00:20<10:53,  1.07s/it]Average Top K is 4.089111328125, max is 8
+
+  3%|▎         | 18/630 [00:21<10:50,  1.06s/it]Average Top K is 4.01025390625, max is 8
+
+  3%|▎         | 19/630 [00:22<10:49,  1.06s/it]Average Top K is 4.022216796875, max is 8
+
+  3%|▎         | 20/630 [00:23<10:48,  1.06s/it]Average Top K is 4.095947265625, max is 8
+
+  3%|▎         | 21/630 [00:24<10:46,  1.06s/it]Average Top K is 4.047119140625, max is 8
+
+  3%|▎         | 22/630 [00:25<10:45,  1.06s/it]Average Top K is 4.03173828125, max is 8
+
+  4%|▎         | 23/630 [00:27<11:13,  1.11s/it]Average Top K is 4.02880859375, max is 7
+
+  4%|▍         | 24/630 [00:28<11:04,  1.10s/it]Average Top K is 4.068359375, max is 8
+
+  4%|▍         | 25/630 [00:29<10:59,  1.09s/it]Average Top K is 4.035888671875, max is 7
+
+  4%|▍         | 26/630 [00:30<10:54,  1.08s/it]Average Top K is 4.011474609375, max is 8
+
+  4%|▍         | 27/630 [00:31<10:51,  1.08s/it]Average Top K is 4.07666015625, max is 8
+
+  4%|▍         | 28/630 [00:32<10:47,  1.08s/it]Average Top K is 4.0947265625, max is 8
+
+  5%|▍         | 29/630 [00:33<10:45,  1.07s/it]Average Top K is 4.012939453125, max is 8
+
+  5%|▍         | 30/630 [00:34<10:42,  1.07s/it]Average Top K is 4.07861328125, max is 8
+
+  5%|▍         | 31/630 [00:35<10:41,  1.07s/it]Average Top K is 3.99072265625, max is 8
+
+  5%|▌         | 32/630 [00:36<10:40,  1.07s/it]Average Top K is 4.01513671875, max is 8
+
+  5%|▌         | 33/630 [00:37<10:38,  1.07s/it]Average Top K is 4.02099609375, max is 8
+
+  5%|▌         | 34/630 [00:38<10:37,  1.07s/it]Average Top K is 4.107421875, max is 8
+
+  6%|▌         | 35/630 [00:40<10:36,  1.07s/it]Average Top K is 3.9619140625, max is 7
+
+  6%|▌         | 36/630 [00:41<10:35,  1.07s/it]Average Top K is 4.067626953125, max is 8
+
+  6%|▌         | 37/630 [00:42<10:34,  1.07s/it]Average Top K is 4.100830078125, max is 8
+
+  6%|▌         | 38/630 [00:43<10:33,  1.07s/it]Average Top K is 4.00537109375, max is 8
+
+  6%|▌         | 39/630 [00:44<10:33,  1.07s/it]Average Top K is 4.02880859375, max is 8
+
+  6%|▋         | 40/630 [00:45<10:31,  1.07s/it]Average Top K is 4.060302734375, max is 8
+
+  7%|▋         | 41/630 [00:46<10:29,  1.07s/it]Average Top K is 4.0751953125, max is 8
+
+  7%|▋         | 42/630 [00:47<10:28,  1.07s/it]Average Top K is 4.061767578125, max is 7
+
+  7%|▋         | 43/630 [00:48<10:26,  1.07s/it]Average Top K is 4.076416015625, max is 8
+
+  7%|▋         | 44/630 [00:49<10:56,  1.12s/it]Average Top K is 4.026611328125, max is 8
+
+  7%|▋         | 45/630 [00:50<10:46,  1.11s/it]Average Top K is 4.008544921875, max is 8
+
+  7%|▋         | 46/630 [00:51<10:39,  1.09s/it]Average Top K is 4.058349609375, max is 8
+
+  7%|▋         | 47/630 [00:53<10:59,  1.13s/it]Average Top K is 3.994384765625, max is 8
+
+  8%|▊         | 48/630 [00:54<10:46,  1.11s/it]Adaptive update: From 8 experts -> 9 experts
+Average Top K is 5.03271484375, max is 9
+
+  8%|▊         | 49/630 [00:55<10:39,  1.10s/it]Average Top K is 5.063232421875, max is 9
+
+  8%|▊         | 50/630 [00:56<10:35,  1.10s/it]Average Top K is 5.029541015625, max is 8
+
+  8%|▊         | 51/630 [00:57<10:31,  1.09s/it]Average Top K is 4.9912109375, max is 8
+
+  8%|▊         | 52/630 [00:58<10:27,  1.09s/it]Average Top K is 5.034912109375, max is 9
+
+  8%|▊         | 53/630 [00:59<10:23,  1.08s/it]Average Top K is 5.05126953125, max is 8
+
+  9%|▊         | 54/630 [01:00<10:20,  1.08s/it]Average Top K is 5.064208984375, max is 9
+
+  9%|▊         | 55/630 [01:01<10:18,  1.08s/it]Average Top K is 5.035400390625, max is 8
+
+  9%|▉         | 56/630 [01:02<10:16,  1.07s/it]Average Top K is 5.077392578125, max is 9
+
+  9%|▉         | 57/630 [01:03<10:15,  1.07s/it]Average Top K is 5.0263671875, max is 9
+
+  9%|▉         | 58/630 [01:04<09:49,  1.03s/it]Average Top K is 5.02294921875, max is 9
+
+  9%|▉         | 59/630 [01:05<09:55,  1.04s/it]Average Top K is 5.005859375, max is 9
+
+ 10%|▉         | 60/630 [01:06<09:58,  1.05s/it]Average Top K is 5.083251953125, max is 9
+
+ 10%|▉         | 61/630 [01:08<10:01,  1.06s/it]Average Top K is 5.10986328125, max is 8
+
+ 10%|▉         | 62/630 [01:09<10:01,  1.06s/it]Average Top K is 5.173828125, max is 8
+
+ 10%|█         | 63/630 [01:09<08:19,  1.14it/s]Average Top K is 5.001953125, max is 8
+Average Top K is 5.1357421875, max is 9
+Average Top K is 5.2158203125, max is 8
+Average Top K is 5.107421875, max is 9
+Average Top K is 5.052734375, max is 8
+Average Top K is 5.1796875, max is 9
+Average Top K is 5.05859375, max is 8
+Average Top K is 5.15234375, max is 8
+Average Top K is 5.03515625, max is 8
+Average Top K is 5.12890625, max is 9
+Average Top K is 4.95703125, max is 8
+Average Top K is 5.119140625, max is 8
+Average Top K is 5.0634765625, max is 8
+Average Top K is 5.083984375, max is 8
+Average Top K is 5.020833492279053, max is 8
+Average Top K is 5.126953125, max is 8
+Average Top K is 5.025390625, max is 8
+Average Top K is 5.0615234375, max is 8
+Average Top K is 5.076171875, max is 8
+Average Top K is 4.96875, max is 8
+Average Top K is 5.1513671875, max is 9
+Average Top K is 5.143750190734863, max is 8
+Average Top K is 5.0302734375, max is 8
+Average Top K is 4.97265625, max is 8
+Average Top K is 5.1513671875, max is 8
+Average Top K is 5.06640625, max is 9
+Average Top K is 5.076171875, max is 9
+Average Top K is 5.1064453125, max is 8
+Average Top K is 5.201171875, max is 9
+Average Top K is 5.0986328125, max is 8
+Average Top K is 5.0849609375, max is 8
+Average Top K is 5.017578125, max is 8
+Average Top K is 5.0966796875, max is 8
+Average Top K is 5.0673828125, max is 9
+Average Top K is 4.9951171875, max is 9
+Average Top K is 5.099609375, max is 8
+Average Top K is 4.998798370361328, max is 8
+Average Top K is 5.1005859375, max is 8
+Average Top K is 5.15625, max is 8
+Average Top K is 5.28125, max is 8
+Average Top K is 5.095703125, max is 8
+Average Top K is 5.0859375, max is 8
+Average Top K is 5.0182294845581055, max is 9
+Average Top K is 5.08984375, max is 8
+Average Top K is 5.133680820465088, max is 8
+Average Top K is 5.146874904632568, max is 8
+Average Top K is 5.113839626312256, max is 8
+Average Top K is 4.9921875, max is 8
+Average Top K is 5.099609375, max is 8
+Average Top K is 5.1552734375, max is 9
+Average Top K is 5.015625, max is 8
+Average Top K is 5.0595703125, max is 8
+Average Top K is 5.01953125, max is 8
+Average Top K is 5.0, max is 9
+Average Top K is 5.0185546875, max is 8
+Average Top K is 5.013671875, max is 8
+Average Top K is 5.0078125, max is 8
+Average Top K is 5.1513671875, max is 8
+Average Top K is 4.9462890625, max is 8
+Average Top K is 5.042708396911621, max is 8
+Average Top K is 5.033203125, max is 8
+Average Top K is 5.078125, max is 8
+Average Top K is 5.28125, max is 8
+Average Top K is 5.1533203125, max is 9
+Average Top K is 5.096590995788574, max is 8
+Average Top K is 5.173828125, max is 8
+Average Top K is 5.1396484375, max is 8
+Average Top K is 5.1591796875, max is 9
+Average Top K is 5.1640625, max is 9
+Average Top K is 5.0048828125, max is 9
+Average Top K is 5.05078125, max is 9
+Average Top K is 5.08984375, max is 8
+Average Top K is 5.1474609375, max is 8
+Average Top K is 5.198660850524902, max is 9
+Average Top K is 5.1435546875, max is 9
+Average Top K is 5.140625, max is 9
+Average Top K is 5.1220703125, max is 8
+Average Top K is 5.1494140625, max is 8
+Average Top K is 5.2216796875, max is 9
+Average Top K is 5.112215995788574, max is 9
+Average Top K is 5.0380859375, max is 8
+Average Top K is 5.098557949066162, max is 8
+Average Top K is 5.18359375, max is 8
+Average Top K is 5.208333492279053, max is 9
+Average Top K is 5.0908203125, max is 9
+Average Top K is 5.0439453125, max is 8
+Average Top K is 5.090402126312256, max is 8
+Average Top K is 5.0283203125, max is 8
+Average Top K is 5.060546875, max is 8
+Average Top K is 5.15625, max is 8
+Average Top K is 5.0447916984558105, max is 8
+Average Top K is 5.1279296875, max is 8
+Average Top K is 4.9794921875, max is 8
+Average Top K is 5.015625, max is 8
+Average Top K is 5.09375, max is 8
+Average Top K is 5.1005859375, max is 9
+Average Top K is 5.189453125, max is 8
+Average Top K is 5.104687690734863, max is 9
+EPOCH_RESULT {"epoch": 1, "optimizer_step": 63, "train_examples_seen": 1992, "train_task_loss": 0.7036718651951557, "train_weighted_aux_loss": 0.011483323621941379, "train_total_loss": 0.7151552989300953, "val_task_loss": 0.6373952842620482, "active_experts": {"10": 9}, "peak_vram_gib": 15.395761489868164, "accuracy": 0.6485943775100401, "fold_val_selection_score": 0.6485943775100401, "holdout_split": "validation", "holdout_examples": 277, "holdout_task_loss": 0.638111320858828, "holdout_accuracy": 0.6678700361010831, "router_W_norm": 3.9104686692278583, "router_W_relative_change": 0.3446316899191472, "router_grad_norm_mean": 0.020411927729076344, "epoch_seconds": 85.92195834799895}
+Average Top K is 5.058349609375, max is 9
+
+ 10%|█         | 64/630 [01:27<55:08,  5.85s/it]Average Top K is 5.095458984375, max is 9
+
+ 10%|█         | 65/630 [01:28<41:32,  4.41s/it]Average Top K is 5.12353515625, max is 9
+
+ 10%|█         | 66/630 [01:29<32:02,  3.41s/it]Average Top K is 5.14794921875, max is 9
+
+ 11%|█         | 67/630 [01:30<25:23,  2.71s/it]Average Top K is 5.190673828125, max is 9
+
+ 11%|█         | 68/630 [01:31<20:44,  2.21s/it]Average Top K is 5.142578125, max is 8
+
+ 11%|█         | 69/630 [01:32<17:54,  1.91s/it]Average Top K is 5.203369140625, max is 9
+
+ 11%|█         | 70/630 [01:33<15:30,  1.66s/it]Average Top K is 5.157470703125, max is 9
+
+ 11%|█▏        | 71/630 [01:34<13:49,  1.48s/it]Average Top K is 5.228271484375, max is 9
+
+ 11%|█▏        | 72/630 [01:35<12:39,  1.36s/it]Average Top K is 5.218017578125, max is 9
+
+ 12%|█▏        | 73/630 [01:36<11:48,  1.27s/it]Average Top K is 5.22119140625, max is 9
+
+ 12%|█▏        | 74/630 [01:37<11:13,  1.21s/it]Average Top K is 5.19873046875, max is 9
+
+ 12%|█▏        | 75/630 [01:38<10:49,  1.17s/it]Average Top K is 5.187744140625, max is 9
+
+ 12%|█▏        | 76/630 [01:39<10:31,  1.14s/it]Average Top K is 5.188720703125, max is 9
+
+ 12%|█▏        | 77/630 [01:41<10:18,  1.12s/it]Average Top K is 5.26220703125, max is 9
+
+ 12%|█▏        | 78/630 [01:42<10:09,  1.10s/it]Average Top K is 5.25927734375, max is 9
+
+ 13%|█▎        | 79/630 [01:43<10:01,  1.09s/it]Average Top K is 5.23876953125, max is 9
+
+ 13%|█▎        | 80/630 [01:44<09:56,  1.08s/it]Average Top K is 5.3388671875, max is 9
+
+ 13%|█▎        | 81/630 [01:45<09:52,  1.08s/it]Average Top K is 5.341796875, max is 9
+
+ 13%|█▎        | 82/630 [01:46<09:51,  1.08s/it]Average Top K is 5.237060546875, max is 9
+
+ 13%|█▎        | 83/630 [01:47<09:49,  1.08s/it]Average Top K is 5.3291015625, max is 9
+
+ 13%|█▎        | 84/630 [01:48<09:47,  1.08s/it]Average Top K is 5.271240234375, max is 9
+
+ 13%|█▎        | 85/630 [01:49<09:23,  1.03s/it]Average Top K is 5.2958984375, max is 9
+
+ 14%|█▎        | 86/630 [01:50<09:28,  1.05s/it]Average Top K is 5.354248046875, max is 9
+
+ 14%|█▍        | 87/630 [01:51<09:31,  1.05s/it]Average Top K is 5.302490234375, max is 9
+
+ 14%|█▍        | 88/630 [01:52<09:32,  1.06s/it]Average Top K is 5.309814453125, max is 9
+
+ 14%|█▍        | 89/630 [01:53<09:34,  1.06s/it]Average Top K is 5.316650390625, max is 9
+
+ 14%|█▍        | 90/630 [01:54<09:34,  1.06s/it]Average Top K is 5.323486328125, max is 9
+
+ 14%|█▍        | 91/630 [01:55<09:34,  1.07s/it]Average Top K is 5.3193359375, max is 9
+
+ 15%|█▍        | 92/630 [01:56<09:34,  1.07s/it]Average Top K is 5.355224609375, max is 9
+
+ 15%|█▍        | 93/630 [01:58<09:33,  1.07s/it]Average Top K is 5.328369140625, max is 9
+
+ 15%|█▍        | 94/630 [01:59<09:34,  1.07s/it]Average Top K is 5.400146484375, max is 9
+
+ 15%|█▌        | 95/630 [02:00<09:37,  1.08s/it]Average Top K is 5.384765625, max is 9
+
+ 15%|█▌        | 96/630 [02:01<09:36,  1.08s/it]Average Top K is 5.3359375, max is 9
+
+ 15%|█▌        | 97/630 [02:02<10:01,  1.13s/it]Average Top K is 5.382568359375, max is 9
+
+ 16%|█▌        | 98/630 [02:03<09:51,  1.11s/it]Average Top K is 5.352783203125, max is 9
+
+ 16%|█▌        | 99/630 [02:04<09:46,  1.11s/it]Average Top K is 5.35791015625, max is 9
+
+ 16%|█▌        | 100/630 [02:05<09:40,  1.09s/it]Average Top K is 5.35986328125, max is 9
+
+ 16%|█▌        | 101/630 [02:06<09:35,  1.09s/it]Average Top K is 5.322265625, max is 9
+
+ 16%|█▌        | 102/630 [02:07<09:31,  1.08s/it]Average Top K is 5.362060546875, max is 9
+
+ 16%|█▋        | 103/630 [02:09<09:29,  1.08s/it]Average Top K is 5.344482421875, max is 9
+
+ 17%|█▋        | 104/630 [02:10<09:28,  1.08s/it]Average Top K is 5.33642578125, max is 8
+
+ 17%|█▋        | 105/630 [02:11<09:26,  1.08s/it]Average Top K is 5.438232421875, max is 9
+
+ 17%|█▋        | 106/630 [02:12<09:25,  1.08s/it]Average Top K is 5.360107421875, max is 9
+
+ 17%|█▋        | 107/630 [02:13<09:24,  1.08s/it]Average Top K is 5.361328125, max is 9
+
+ 17%|█▋        | 108/630 [02:14<09:22,  1.08s/it]Average Top K is 5.392822265625, max is 9
+
+ 17%|█▋        | 109/630 [02:15<09:21,  1.08s/it]Average Top K is 5.41748046875, max is 9
+
+ 17%|█▋        | 110/630 [02:16<09:19,  1.08s/it]Average Top K is 5.3779296875, max is 9
+
+ 18%|█▊        | 111/630 [02:17<09:18,  1.08s/it]Adaptive update: From 9 experts -> 9 experts
+Average Top K is 5.391357421875, max is 9
+
+ 18%|█▊        | 112/630 [02:18<09:18,  1.08s/it]Average Top K is 5.354248046875, max is 9
+
+ 18%|█▊        | 113/630 [02:19<09:16,  1.08s/it]Average Top K is 5.385986328125, max is 9
+
+ 18%|█▊        | 114/630 [02:20<09:14,  1.08s/it]Average Top K is 5.375732421875, max is 9
+
+ 18%|█▊        | 115/630 [02:21<09:13,  1.07s/it]Average Top K is 5.35791015625, max is 9
+
+ 18%|█▊        | 116/630 [02:22<09:11,  1.07s/it]Average Top K is 5.333251953125, max is 9
+
+ 19%|█▊        | 117/630 [02:24<09:12,  1.08s/it]Average Top K is 5.40185546875, max is 9
+
+ 19%|█▊        | 118/630 [02:25<09:12,  1.08s/it]Average Top K is 5.29541015625, max is 9
+
+ 19%|█▉        | 119/630 [02:26<09:11,  1.08s/it]Average Top K is 5.28662109375, max is 9
+
+ 19%|█▉        | 120/630 [02:27<09:09,  1.08s/it]Average Top K is 5.339599609375, max is 9
+
+ 19%|█▉        | 121/630 [02:28<09:07,  1.08s/it]Average Top K is 5.26513671875, max is 9
+
+ 19%|█▉        | 122/630 [02:29<09:06,  1.08s/it]Average Top K is 5.28662109375, max is 9
+
+ 20%|█▉        | 123/630 [02:30<09:28,  1.12s/it]Average Top K is 5.246337890625, max is 9
+
+ 20%|█▉        | 124/630 [02:31<09:20,  1.11s/it]Average Top K is 5.333251953125, max is 9
+
+ 20%|█▉        | 125/630 [02:32<09:13,  1.10s/it]Average Top K is 5.2354912757873535, max is 8
+
+ 20%|██        | 126/630 [02:33<07:28,  1.12it/s]Average Top K is 5.197265625, max is 9
+Average Top K is 5.2841796875, max is 9
+Average Top K is 5.4111328125, max is 8
+Average Top K is 5.244140625, max is 9
+Average Top K is 5.2607421875, max is 8
+Average Top K is 5.34765625, max is 9
+Average Top K is 5.2626953125, max is 9
+Average Top K is 5.376953125, max is 9
+Average Top K is 5.185546875, max is 8
+Average Top K is 5.3203125, max is 9
+Average Top K is 5.1630859375, max is 9
+Average Top K is 5.3388671875, max is 9
+Average Top K is 5.2021484375, max is 8
+Average Top K is 5.228515625, max is 8
+Average Top K is 5.177083492279053, max is 8
+Average Top K is 5.3251953125, max is 8
+Average Top K is 5.2001953125, max is 8
+Average Top K is 5.2216796875, max is 8
+Average Top K is 5.2919921875, max is 9
+Average Top K is 5.140625, max is 8
+Average Top K is 5.3671875, max is 9
+Average Top K is 5.325000286102295, max is 8
+Average Top K is 5.169921875, max is 9
+Average Top K is 5.1025390625, max is 8
+Average Top K is 5.345703125, max is 8
+Average Top K is 5.1806640625, max is 9
+Average Top K is 5.208984375, max is 9
+Average Top K is 5.2802734375, max is 8
+Average Top K is 5.353515625, max is 9
+Average Top K is 5.2529296875, max is 8
+Average Top K is 5.2265625, max is 9
+Average Top K is 5.25, max is 9
+Average Top K is 5.314453125, max is 9
+Average Top K is 5.19140625, max is 9
+Average Top K is 5.12890625, max is 9
+Average Top K is 5.2939453125, max is 8
+Average Top K is 5.109375, max is 8
+Average Top K is 5.2470703125, max is 8
+Average Top K is 5.292613983154297, max is 8
+Average Top K is 5.419921875, max is 9
+Average Top K is 5.2470703125, max is 9
+Average Top K is 5.26171875, max is 8
+Average Top K is 5.1875, max is 9
+Average Top K is 5.2734375, max is 8
+Average Top K is 5.293402671813965, max is 8
+Average Top K is 5.317187786102295, max is 8
+Average Top K is 5.263392925262451, max is 8
+Average Top K is 5.1552734375, max is 8
+Average Top K is 5.3125, max is 8
+Average Top K is 5.30859375, max is 9
+Average Top K is 5.2021484375, max is 9
+Average Top K is 5.1806640625, max is 8
+Average Top K is 5.1591796875, max is 9
+Average Top K is 5.162109375, max is 9
+Average Top K is 5.169921875, max is 9
+Average Top K is 5.15625, max is 8
+Average Top K is 5.1650390625, max is 9
+Average Top K is 5.341796875, max is 9
+Average Top K is 5.1494140625, max is 8
+Average Top K is 5.225000381469727, max is 9
+Average Top K is 5.2255859375, max is 9
+Average Top K is 5.2822265625, max is 8
+Average Top K is 5.40625, max is 8
+Average Top K is 5.3115234375, max is 9
+Average Top K is 5.220170497894287, max is 9
+Average Top K is 5.330078125, max is 8
+Average Top K is 5.306640625, max is 8
+Average Top K is 5.3369140625, max is 8
+Average Top K is 5.30859375, max is 9
+Average Top K is 5.171875, max is 9
+Average Top K is 5.2021484375, max is 9
+Average Top K is 5.2822265625, max is 9
+Average Top K is 5.296875, max is 8
+Average Top K is 5.3839287757873535, max is 9
+Average Top K is 5.34765625, max is 9
+Average Top K is 5.267578125, max is 9
+Average Top K is 5.236328125, max is 9
+Average Top K is 5.33203125, max is 9
+Average Top K is 5.37109375, max is 8
+Average Top K is 5.205965995788574, max is 9
+Average Top K is 5.1923828125, max is 9
+Average Top K is 5.25240421295166, max is 8
+Average Top K is 5.3701171875, max is 9
+Average Top K is 5.420138835906982, max is 9
+Average Top K is 5.2236328125, max is 9
+Average Top K is 5.255859375, max is 9
+Average Top K is 5.203125, max is 8
+Average Top K is 5.2158203125, max is 8
+Average Top K is 5.2255859375, max is 9
+Average Top K is 5.3193359375, max is 8
+Average Top K is 5.203125476837158, max is 8
+Average Top K is 5.2900390625, max is 9
+Average Top K is 5.173828125, max is 9
+Average Top K is 5.2216796875, max is 9
+Average Top K is 5.233173370361328, max is 9
+Average Top K is 5.224609375, max is 8
+Average Top K is 5.3251953125, max is 8
+Average Top K is 5.25, max is 9
+EPOCH_RESULT {"epoch": 2, "optimizer_step": 126, "train_examples_seen": 1992, "train_task_loss": 0.5356515325216883, "train_weighted_aux_loss": 0.009813807814954275, "train_total_loss": 0.5454654310601782, "val_task_loss": 0.5935637692371046, "active_experts": {"10": 9}, "peak_vram_gib": 15.39577865600586, "accuracy": 0.6827309236947792, "fold_val_selection_score": 0.6827309236947792, "holdout_split": "validation", "holdout_examples": 277, "holdout_task_loss": 0.6298775242554152, "holdout_accuracy": 0.7003610108303249, "router_W_norm": 3.822353200245466, "router_W_relative_change": 0.03556642840880483, "router_grad_norm_mean": 0.02029222936879211, "epoch_seconds": 83.64101263500015}
+Average Top K is 5.27978515625, max is 9
+
+ 20%|██        | 127/630 [02:50<49:07,  5.86s/it]Average Top K is 5.216064453125, max is 9
+
+ 20%|██        | 128/630 [02:51<37:01,  4.43s/it]Average Top K is 5.266845703125, max is 9
+
+ 20%|██        | 129/630 [02:52<28:33,  3.42s/it]Average Top K is 5.231689453125, max is 9
+
+ 21%|██        | 130/630 [02:53<22:37,  2.71s/it]Average Top K is 5.1982421875, max is 9
+
+ 21%|██        | 131/630 [02:54<18:27,  2.22s/it]Average Top K is 5.256591796875, max is 9
+
+ 21%|██        | 132/630 [02:56<15:34,  1.88s/it]Average Top K is 5.233642578125, max is 9
+
+ 21%|██        | 133/630 [02:57<13:31,  1.63s/it]Average Top K is 5.27099609375, max is 9
+
+ 21%|██▏       | 134/630 [02:58<12:06,  1.46s/it]Average Top K is 5.298095703125, max is 9
+
+ 21%|██▏       | 135/630 [02:59<11:06,  1.35s/it]Average Top K is 5.25537109375, max is 9
+
+ 22%|██▏       | 136/630 [03:00<10:25,  1.27s/it]Average Top K is 5.2509765625, max is 9
+
+ 22%|██▏       | 137/630 [03:01<09:55,  1.21s/it]Average Top K is 5.22998046875, max is 9
+
+ 22%|██▏       | 138/630 [03:02<09:35,  1.17s/it]Average Top K is 5.260009765625, max is 9
+
+ 22%|██▏       | 139/630 [03:03<09:20,  1.14s/it]Average Top K is 5.26025390625, max is 9
+
+ 22%|██▏       | 140/630 [03:04<09:10,  1.12s/it]Average Top K is 5.192138671875, max is 9
+
+ 22%|██▏       | 141/630 [03:05<09:02,  1.11s/it]Average Top K is 5.231689453125, max is 9
+
+ 23%|██▎       | 142/630 [03:06<09:15,  1.14s/it]Average Top K is 5.259033203125, max is 9
+
+ 23%|██▎       | 143/630 [03:08<09:05,  1.12s/it]Average Top K is 5.24560546875, max is 9
+
+ 23%|██▎       | 144/630 [03:09<08:57,  1.11s/it]Average Top K is 5.295166015625, max is 9
+
+ 23%|██▎       | 145/630 [03:10<08:50,  1.09s/it]Average Top K is 5.197021484375, max is 9
+
+ 23%|██▎       | 146/630 [03:11<08:46,  1.09s/it]Average Top K is 5.291748046875, max is 9
+
+ 23%|██▎       | 147/630 [03:12<08:43,  1.08s/it]Average Top K is 5.183837890625, max is 9
+
+ 23%|██▎       | 148/630 [03:13<08:40,  1.08s/it]Average Top K is 5.195068359375, max is 9
+
+ 24%|██▎       | 149/630 [03:14<08:37,  1.08s/it]Average Top K is 5.245361328125, max is 9
+
+ 24%|██▍       | 150/630 [03:15<08:36,  1.08s/it]Average Top K is 5.2119140625, max is 9
+
+ 24%|██▍       | 151/630 [03:16<08:35,  1.08s/it]Average Top K is 5.1533203125, max is 8
+
+ 24%|██▍       | 152/630 [03:17<08:37,  1.08s/it]Average Top K is 5.184814453125, max is 9
+
+ 24%|██▍       | 153/630 [03:18<08:35,  1.08s/it]Average Top K is 5.25390625, max is 9
+
+ 24%|██▍       | 154/630 [03:19<08:33,  1.08s/it]Average Top K is 5.2177734375, max is 9
+
+ 25%|██▍       | 155/630 [03:20<08:31,  1.08s/it]Average Top K is 5.258056640625, max is 9
+
+ 25%|██▍       | 156/630 [03:21<08:29,  1.08s/it]Average Top K is 5.276611328125, max is 9
+
+ 25%|██▍       | 157/630 [03:23<08:28,  1.08s/it]Average Top K is 5.25732421875, max is 9
+
+ 25%|██▌       | 158/630 [03:24<08:28,  1.08s/it]Average Top K is 5.248291015625, max is 9
+
+ 25%|██▌       | 159/630 [03:25<08:27,  1.08s/it]Average Top K is 5.279296875, max is 9
+
+ 25%|██▌       | 160/630 [03:26<08:26,  1.08s/it]Average Top K is 5.294677734375, max is 9
+
+ 26%|██▌       | 161/630 [03:27<08:24,  1.08s/it]Average Top K is 5.257568359375, max is 9
+
+ 26%|██▌       | 162/630 [03:28<08:24,  1.08s/it]Average Top K is 5.299072265625, max is 9
+
+ 26%|██▌       | 163/630 [03:29<08:24,  1.08s/it]Average Top K is 5.281982421875, max is 9
+
+ 26%|██▌       | 164/630 [03:30<08:23,  1.08s/it]Average Top K is 5.240478515625, max is 9
+
+ 26%|██▌       | 165/630 [03:31<08:21,  1.08s/it]Average Top K is 5.27734375, max is 9
+
+ 26%|██▋       | 166/630 [03:32<08:20,  1.08s/it]Average Top K is 5.253173828125, max is 9
+
+ 27%|██▋       | 167/630 [03:33<08:19,  1.08s/it]Average Top K is 5.283935546875, max is 9
+
+ 27%|██▋       | 168/630 [03:34<08:18,  1.08s/it]Average Top K is 5.249267578125, max is 9
+
+ 27%|██▋       | 169/630 [03:35<08:16,  1.08s/it]Average Top K is 5.21630859375, max is 9
+
+ 27%|██▋       | 170/630 [03:37<08:35,  1.12s/it]Average Top K is 5.298583984375, max is 9
+
+ 27%|██▋       | 171/630 [03:38<08:27,  1.10s/it]Average Top K is 5.28662109375, max is 9
+
+ 27%|██▋       | 172/630 [03:39<08:21,  1.10s/it]Average Top K is 5.26708984375, max is 9
+
+ 27%|██▋       | 173/630 [03:40<08:18,  1.09s/it]Average Top K is 5.197021484375, max is 9
+
+ 28%|██▊       | 174/630 [03:41<08:15,  1.09s/it]Adaptive update: From 9 experts -> 9 experts
+Average Top K is 5.315185546875, max is 9
+
+ 28%|██▊       | 175/630 [03:42<08:13,  1.08s/it]Average Top K is 5.23779296875, max is 9
+
+ 28%|██▊       | 176/630 [03:43<08:11,  1.08s/it]Average Top K is 5.30419921875, max is 9
+
+ 28%|██▊       | 177/630 [03:44<08:09,  1.08s/it]Average Top K is 5.246826171875, max is 9
+
+ 28%|██▊       | 178/630 [03:45<08:07,  1.08s/it]Average Top K is 5.273681640625, max is 9
+
+ 28%|██▊       | 179/630 [03:46<08:05,  1.08s/it]Average Top K is 5.303466796875, max is 9
+
+ 29%|██▊       | 180/630 [03:47<08:04,  1.08s/it]Average Top K is 5.1943359375, max is 9
+
+ 29%|██▊       | 181/630 [03:49<08:03,  1.08s/it]Average Top K is 5.27099609375, max is 9
+
+ 29%|██▉       | 182/630 [03:50<08:01,  1.08s/it]Average Top K is 5.310302734375, max is 9
+
+ 29%|██▉       | 183/630 [03:51<08:00,  1.07s/it]Average Top K is 5.294677734375, max is 9
+
+ 29%|██▉       | 184/630 [03:52<07:59,  1.07s/it]Average Top K is 5.25732421875, max is 9
+
+ 29%|██▉       | 185/630 [03:53<07:57,  1.07s/it]Average Top K is 5.27783203125, max is 9
+
+ 30%|██▉       | 186/630 [03:54<07:56,  1.07s/it]Average Top K is 5.18994140625, max is 9
+
+ 30%|██▉       | 187/630 [03:55<07:56,  1.07s/it]Average Top K is 5.249755859375, max is 9
+
+ 30%|██▉       | 188/630 [03:56<07:54,  1.07s/it]Average Top K is 5.33203125, max is 9
+
+ 30%|███       | 189/630 [03:56<06:28,  1.14it/s]Average Top K is 5.0791015625, max is 9
+Average Top K is 5.2548828125, max is 9
+Average Top K is 5.38671875, max is 8
+Average Top K is 5.228515625, max is 9
+Average Top K is 5.2001953125, max is 8
+Average Top K is 5.3037109375, max is 9
+Average Top K is 5.2314453125, max is 9
+Average Top K is 5.361328125, max is 9
+Average Top K is 5.16015625, max is 8
+Average Top K is 5.2978515625, max is 9
+Average Top K is 5.1337890625, max is 9
+Average Top K is 5.302734375, max is 8
+Average Top K is 5.1640625, max is 8
+Average Top K is 5.197265625, max is 8
+Average Top K is 5.110416889190674, max is 8
+Average Top K is 5.2880859375, max is 8
+Average Top K is 5.18359375, max is 8
+Average Top K is 5.185546875, max is 8
+Average Top K is 5.2197265625, max is 9
+Average Top K is 5.140625, max is 9
+Average Top K is 5.3212890625, max is 9
+Average Top K is 5.321875095367432, max is 8
+Average Top K is 5.1728515625, max is 8
+Average Top K is 5.0693359375, max is 8
+Average Top K is 5.3330078125, max is 8
+Average Top K is 5.2080078125, max is 9
+Average Top K is 5.2294921875, max is 8
+Average Top K is 5.2880859375, max is 9
+Average Top K is 5.291015625, max is 9
+Average Top K is 5.2294921875, max is 8
+Average Top K is 5.265625, max is 9
+Average Top K is 5.2265625, max is 9
+Average Top K is 5.314453125, max is 9
+Average Top K is 5.220703125, max is 9
+Average Top K is 5.119140625, max is 9
+Average Top K is 5.2373046875, max is 9
+Average Top K is 5.092548370361328, max is 8
+Average Top K is 5.2041015625, max is 9
+Average Top K is 5.3125, max is 9
+Average Top K is 5.4072265625, max is 8
+Average Top K is 5.248046875, max is 9
+Average Top K is 5.248046875, max is 8
+Average Top K is 5.192708492279053, max is 9
+Average Top K is 5.248046875, max is 9
+Average Top K is 5.284722328186035, max is 8
+Average Top K is 5.339062690734863, max is 8
+Average Top K is 5.286830425262451, max is 9
+Average Top K is 5.1416015625, max is 9
+Average Top K is 5.306640625, max is 9
+Average Top K is 5.294921875, max is 9
+Average Top K is 5.146484375, max is 9
+Average Top K is 5.11328125, max is 9
+Average Top K is 5.1552734375, max is 8
+Average Top K is 5.142578125, max is 9
+Average Top K is 5.16015625, max is 9
+Average Top K is 5.1484375, max is 8
+Average Top K is 5.1435546875, max is 8
+Average Top K is 5.3251953125, max is 9
+Average Top K is 5.12109375, max is 9
+Average Top K is 5.210416793823242, max is 8
+Average Top K is 5.20703125, max is 9
+Average Top K is 5.2177734375, max is 8
+Average Top K is 5.453125, max is 8
+Average Top K is 5.28125, max is 9
+Average Top K is 5.196022987365723, max is 9
+Average Top K is 5.3583984375, max is 9
+Average Top K is 5.26953125, max is 8
+Average Top K is 5.28125, max is 9
+Average Top K is 5.2587890625, max is 9
+Average Top K is 5.150390625, max is 9
+Average Top K is 5.2373046875, max is 9
+Average Top K is 5.265625, max is 8
+Average Top K is 5.310546875, max is 9
+Average Top K is 5.377232551574707, max is 9
+Average Top K is 5.3203125, max is 9
+Average Top K is 5.234375, max is 9
+Average Top K is 5.26171875, max is 9
+Average Top K is 5.3134765625, max is 9
+Average Top K is 5.3427734375, max is 9
+Average Top K is 5.173295497894287, max is 9
+Average Top K is 5.1865234375, max is 9
+Average Top K is 5.230769634246826, max is 9
+Average Top K is 5.333984375, max is 8
+Average Top K is 5.41319465637207, max is 9
+Average Top K is 5.181640625, max is 9
+Average Top K is 5.193359375, max is 9
+Average Top K is 5.183035850524902, max is 8
+Average Top K is 5.197265625, max is 9
+Average Top K is 5.173828125, max is 8
+Average Top K is 5.330078125, max is 9
+Average Top K is 5.130208492279053, max is 9
+Average Top K is 5.2236328125, max is 9
+Average Top K is 5.1318359375, max is 9
+Average Top K is 5.19140625, max is 9
+Average Top K is 5.233173370361328, max is 9
+Average Top K is 5.232421875, max is 8
+Average Top K is 5.302734375, max is 8
+Average Top K is 5.220312595367432, max is 9
+EPOCH_RESULT {"epoch": 3, "optimizer_step": 189, "train_examples_seen": 1992, "train_task_loss": 0.23303384282981535, "train_weighted_aux_loss": 0.009457665993027898, "train_total_loss": 0.24249154209611884, "val_task_loss": 0.6714882908097233, "active_experts": {"10": 9}, "peak_vram_gib": 15.395755767822266, "accuracy": 0.7389558232931727, "fold_val_selection_score": 0.7389558232931727, "holdout_split": "validation", "holdout_examples": 277, "holdout_task_loss": 0.7627795387046001, "holdout_accuracy": 0.7220216606498195, "router_W_norm": 3.7491834387256056, "router_W_relative_change": 0.028684748724440216, "router_grad_norm_mean": 0.020567878815424188, "epoch_seconds": 83.88670815200021}
+Average Top K is 5.279296875, max is 9
+
+ 30%|███       | 190/630 [04:14<43:34,  5.94s/it]Average Top K is 5.251220703125, max is 9
+
+ 30%|███       | 191/630 [04:15<32:48,  4.48s/it]Average Top K is 5.2861328125, max is 9
+
+ 30%|███       | 192/630 [04:16<25:15,  3.46s/it]Average Top K is 5.3056640625, max is 9
+
+ 31%|███       | 193/630 [04:17<19:59,  2.75s/it]Average Top K is 5.2451171875, max is 9
+
+ 31%|███       | 194/630 [04:19<16:19,  2.25s/it]Average Top K is 5.19580078125, max is 9
+
+ 31%|███       | 195/630 [04:20<13:45,  1.90s/it]Average Top K is 5.205078125, max is 9
+
+ 31%|███       | 196/630 [04:21<11:57,  1.65s/it]Average Top K is 5.26513671875, max is 9
+
+ 31%|███▏      | 197/630 [04:22<10:41,  1.48s/it]Average Top K is 5.271728515625, max is 9
+
+ 31%|███▏      | 198/630 [04:23<09:47,  1.36s/it]Average Top K is 5.270751953125, max is 9
+
+ 32%|███▏      | 199/630 [04:24<09:08,  1.27s/it]Average Top K is 5.161376953125, max is 9
+
+ 32%|███▏      | 200/630 [04:25<08:41,  1.21s/it]Average Top K is 5.221923828125, max is 9
+
+ 32%|███▏      | 201/630 [04:26<08:22,  1.17s/it]Average Top K is 5.3125, max is 9
+
+ 32%|███▏      | 202/630 [04:27<08:08,  1.14s/it]Average Top K is 5.34326171875, max is 9
+
+ 32%|███▏      | 203/630 [04:28<07:59,  1.12s/it]Average Top K is 5.146484375, max is 8
+
+ 32%|███▏      | 204/630 [04:29<07:51,  1.11s/it]Average Top K is 5.293701171875, max is 9
+
+ 33%|███▎      | 205/630 [04:30<07:46,  1.10s/it]Average Top K is 5.3173828125, max is 9
+
+ 33%|███▎      | 206/630 [04:31<07:43,  1.09s/it]Average Top K is 5.2744140625, max is 9
+
+ 33%|███▎      | 207/630 [04:33<07:40,  1.09s/it]Average Top K is 5.25830078125, max is 9
+
+ 33%|███▎      | 208/630 [04:34<07:40,  1.09s/it]Average Top K is 5.21044921875, max is 9
+
+ 33%|███▎      | 209/630 [04:35<07:38,  1.09s/it]Average Top K is 5.170654296875, max is 9
+
+ 33%|███▎      | 210/630 [04:36<07:35,  1.08s/it]Average Top K is 5.26513671875, max is 9
+
+ 33%|███▎      | 211/630 [04:37<07:33,  1.08s/it]Average Top K is 5.236572265625, max is 9
+
+ 34%|███▎      | 212/630 [04:38<07:31,  1.08s/it]Average Top K is 5.218505859375, max is 9
+
+ 34%|███▍      | 213/630 [04:39<07:30,  1.08s/it]Average Top K is 5.237060546875, max is 9
+
+ 34%|███▍      | 214/630 [04:40<07:48,  1.13s/it]Average Top K is 5.263671875, max is 9
+
+ 34%|███▍      | 215/630 [04:41<07:41,  1.11s/it]Average Top K is 5.252685546875, max is 9
+
+ 34%|███▍      | 216/630 [04:42<07:36,  1.10s/it]Average Top K is 5.25146484375, max is 9
+
+ 34%|███▍      | 217/630 [04:44<07:32,  1.10s/it]Average Top K is 5.25048828125, max is 9
+
+ 35%|███▍      | 218/630 [04:45<07:29,  1.09s/it]Average Top K is 5.236083984375, max is 9
+
+ 35%|███▍      | 219/630 [04:46<07:27,  1.09s/it]Average Top K is 5.23388671875, max is 9
+
+ 35%|███▍      | 220/630 [04:47<07:26,  1.09s/it]Average Top K is 5.221923828125, max is 9
+
+ 35%|███▌      | 221/630 [04:48<07:23,  1.09s/it]Average Top K is 5.187255859375, max is 9
+
+ 35%|███▌      | 222/630 [04:49<07:21,  1.08s/it]Average Top K is 5.244140625, max is 9
+
+ 35%|███▌      | 223/630 [04:50<07:19,  1.08s/it]Average Top K is 5.176025390625, max is 9
+
+ 36%|███▌      | 224/630 [04:51<07:18,  1.08s/it]Average Top K is 5.288330078125, max is 9
+
+ 36%|███▌      | 225/630 [04:52<07:15,  1.08s/it]Average Top K is 5.242431640625, max is 9
+
+ 36%|███▌      | 226/630 [04:53<07:14,  1.08s/it]Average Top K is 5.175537109375, max is 9
+
+ 36%|███▌      | 227/630 [04:54<07:13,  1.08s/it]Average Top K is 5.29931640625, max is 9
+
+ 36%|███▌      | 228/630 [04:55<07:12,  1.08s/it]Average Top K is 5.2470703125, max is 9
+
+ 36%|███▋      | 229/630 [04:56<07:10,  1.07s/it]Average Top K is 5.215576171875, max is 9
+
+ 37%|███▋      | 230/630 [04:58<07:10,  1.08s/it]Average Top K is 5.249755859375, max is 9
+
+ 37%|███▋      | 231/630 [04:59<07:09,  1.08s/it]Average Top K is 5.23388671875, max is 9
+
+ 37%|███▋      | 232/630 [05:00<07:12,  1.09s/it]Average Top K is 5.26220703125, max is 9
+
+ 37%|███▋      | 233/630 [05:01<07:10,  1.08s/it]Average Top K is 5.235595703125, max is 9
+
+ 37%|███▋      | 234/630 [05:02<07:08,  1.08s/it]Average Top K is 5.2861328125, max is 9
+
+ 37%|███▋      | 235/630 [05:03<07:06,  1.08s/it]Average Top K is 5.296142578125, max is 9
+
+ 37%|███▋      | 236/630 [05:04<07:04,  1.08s/it]Average Top K is 5.319091796875, max is 9
+
+ 38%|███▊      | 237/630 [05:05<07:03,  1.08s/it]Adaptive update: From 9 experts -> 9 experts
+Average Top K is 5.2841796875, max is 9
+
+ 38%|███▊      | 238/630 [05:06<07:01,  1.08s/it]Average Top K is 5.202392578125, max is 8
+
+ 38%|███▊      | 239/630 [05:07<07:00,  1.07s/it]Average Top K is 5.194580078125, max is 9
+
+ 38%|███▊      | 240/630 [05:08<06:59,  1.07s/it]Average Top K is 5.284423828125, max is 9
+
+ 38%|███▊      | 241/630 [05:09<06:58,  1.08s/it]Average Top K is 5.291015625, max is 9
+
+ 38%|███▊      | 242/630 [05:11<07:16,  1.13s/it]Average Top K is 5.28173828125, max is 9
+
+ 39%|███▊      | 243/630 [05:12<07:10,  1.11s/it]Average Top K is 5.27880859375, max is 9
+
+ 39%|███▊      | 244/630 [05:13<07:05,  1.10s/it]Average Top K is 5.298095703125, max is 9
+
+ 39%|███▉      | 245/630 [05:14<07:02,  1.10s/it]Average Top K is 5.330810546875, max is 9
+
+ 39%|███▉      | 246/630 [05:15<06:59,  1.09s/it]Average Top K is 5.259765625, max is 9
+
+ 39%|███▉      | 247/630 [05:16<06:56,  1.09s/it]Average Top K is 5.268798828125, max is 9
+
+ 39%|███▉      | 248/630 [05:17<06:54,  1.09s/it]Average Top K is 5.27880859375, max is 9
+
+ 40%|███▉      | 249/630 [05:18<06:52,  1.08s/it]Average Top K is 5.27734375, max is 9
+
+ 40%|███▉      | 250/630 [05:19<06:50,  1.08s/it]Average Top K is 5.3505859375, max is 9
+
+ 40%|███▉      | 251/630 [05:20<06:49,  1.08s/it]Average Top K is 5.095703125, max is 8
+
+ 40%|████      | 252/630 [05:21<05:35,  1.13it/s]Average Top K is 5.16796875, max is 9
+Average Top K is 5.318359375, max is 8
+Average Top K is 5.4453125, max is 8
+Average Top K is 5.2890625, max is 9
+Average Top K is 5.2900390625, max is 8
+Average Top K is 5.3525390625, max is 9
+Average Top K is 5.2841796875, max is 9
+Average Top K is 5.427734375, max is 8
+Average Top K is 5.212890625, max is 8
+Average Top K is 5.306640625, max is 9
+Average Top K is 5.205078125, max is 9
+Average Top K is 5.326171875, max is 9
+Average Top K is 5.2138671875, max is 8
+Average Top K is 5.2451171875, max is 8
+Average Top K is 5.191667079925537, max is 8
+Average Top K is 5.3369140625, max is 8
+Average Top K is 5.2509765625, max is 8
+Average Top K is 5.2626953125, max is 8
+Average Top K is 5.2802734375, max is 9
+Average Top K is 5.1904296875, max is 8
+Average Top K is 5.3740234375, max is 9
+Average Top K is 5.351041793823242, max is 8
+Average Top K is 5.193359375, max is 8
+Average Top K is 5.109375, max is 8
+Average Top K is 5.3935546875, max is 8
+Average Top K is 5.2431640625, max is 9
+Average Top K is 5.2939453125, max is 8
+Average Top K is 5.3076171875, max is 9
+Average Top K is 5.3515625, max is 9
+Average Top K is 5.2724609375, max is 8
+Average Top K is 5.271484375, max is 9
+Average Top K is 5.296875, max is 9
+Average Top K is 5.3525390625, max is 9
+Average Top K is 5.2421875, max is 9
+Average Top K is 5.1416015625, max is 9
+Average Top K is 5.2978515625, max is 8
+Average Top K is 5.132211685180664, max is 8
+Average Top K is 5.2666015625, max is 9
+Average Top K is 5.330965995788574, max is 9
+Average Top K is 5.4384765625, max is 9
+Average Top K is 5.2919921875, max is 9
+Average Top K is 5.2626953125, max is 8
+Average Top K is 5.2109375, max is 9
+Average Top K is 5.31640625, max is 9
+Average Top K is 5.30381965637207, max is 8
+Average Top K is 5.362500190734863, max is 8
+Average Top K is 5.309152126312256, max is 9
+Average Top K is 5.1611328125, max is 8
+Average Top K is 5.3515625, max is 9
+Average Top K is 5.3349609375, max is 9
+Average Top K is 5.216796875, max is 9
+Average Top K is 5.1865234375, max is 8
+Average Top K is 5.197265625, max is 9
+Average Top K is 5.1748046875, max is 9
+Average Top K is 5.2421875, max is 9
+Average Top K is 5.1875, max is 8
+Average Top K is 5.23046875, max is 9
+Average Top K is 5.36328125, max is 9
+Average Top K is 5.1875, max is 9
+Average Top K is 5.246875286102295, max is 9
+Average Top K is 5.271484375, max is 9
+Average Top K is 5.24609375, max is 8
+Average Top K is 5.5390625, max is 8
+Average Top K is 5.3486328125, max is 9
+Average Top K is 5.242897987365723, max is 9
+Average Top K is 5.3876953125, max is 9
+Average Top K is 5.3251953125, max is 8
+Average Top K is 5.341796875, max is 9
+Average Top K is 5.3203125, max is 9
+Average Top K is 5.193359375, max is 9
+Average Top K is 5.2568359375, max is 9
+Average Top K is 5.3056640625, max is 8
+Average Top K is 5.3359375, max is 9
+Average Top K is 5.410714626312256, max is 8
+Average Top K is 5.36328125, max is 9
+Average Top K is 5.298828125, max is 9
+Average Top K is 5.3125, max is 9
+Average Top K is 5.3837890625, max is 8
+Average Top K is 5.4365234375, max is 9
+Average Top K is 5.1875, max is 9
+Average Top K is 5.2431640625, max is 9
+Average Top K is 5.294471263885498, max is 9
+Average Top K is 5.396484375, max is 8
+Average Top K is 5.42881965637207, max is 9
+Average Top K is 5.240234375, max is 9
+Average Top K is 5.267578125, max is 9
+Average Top K is 5.208705425262451, max is 8
+Average Top K is 5.2509765625, max is 9
+Average Top K is 5.2490234375, max is 8
+Average Top K is 5.3466796875, max is 8
+Average Top K is 5.201042175292969, max is 9
+Average Top K is 5.2939453125, max is 9
+Average Top K is 5.19140625, max is 9
+Average Top K is 5.25, max is 9
+Average Top K is 5.263221263885498, max is 9
+Average Top K is 5.28515625, max is 8
+Average Top K is 5.3544921875, max is 9
+Average Top K is 5.2890625, max is 9
+EPOCH_RESULT {"epoch": 4, "optimizer_step": 252, "train_examples_seen": 1992, "train_task_loss": 0.11101868640945618, "train_weighted_aux_loss": 0.009285706271189284, "train_total_loss": 0.12030440640736775, "val_task_loss": 1.0265901213190163, "active_experts": {"10": 9}, "peak_vram_gib": 15.395755767822266, "accuracy": 0.7208835341365462, "fold_val_selection_score": 0.7208835341365462, "holdout_split": "validation", "holdout_examples": 277, "holdout_task_loss": 1.094912504905075, "holdout_accuracy": 0.7075812274368231, "router_W_norm": 3.6902750209468955, "router_W_relative_change": 0.024392640874613868, "router_grad_norm_mean": 0.020650492399595544, "epoch_seconds": 84.5377064610002}
+Average Top K is 5.363525390625, max is 9
+
+ 40%|████      | 253/630 [05:39<37:36,  5.98s/it]Average Top K is 5.22607421875, max is 9
+
+ 40%|████      | 254/630 [05:40<28:17,  4.51s/it]Average Top K is 5.318603515625, max is 9
+
+ 40%|████      | 255/630 [05:41<21:46,  3.48s/it]Average Top K is 5.289306640625, max is 9
+
+ 41%|████      | 256/630 [05:42<17:12,  2.76s/it]Average Top K is 5.33642578125, max is 9
+
+ 41%|████      | 257/630 [05:43<14:02,  2.26s/it]Average Top K is 5.273193359375, max is 9
+
+ 41%|████      | 258/630 [05:44<11:49,  1.91s/it]Average Top K is 5.272216796875, max is 9
+
+ 41%|████      | 259/630 [05:45<10:15,  1.66s/it]Average Top K is 5.341796875, max is 9
+
+ 41%|████▏     | 260/630 [05:46<09:08,  1.48s/it]Average Top K is 5.32861328125, max is 9
+
+ 41%|████▏     | 261/630 [05:47<08:22,  1.36s/it]Average Top K is 5.268310546875, max is 9
+
+ 42%|████▏     | 262/630 [05:49<08:09,  1.33s/it]Average Top K is 5.376953125, max is 9
+
+ 42%|████▏     | 263/630 [05:50<07:41,  1.26s/it]Average Top K is 5.297119140625, max is 9
+
+ 42%|████▏     | 264/630 [05:51<07:20,  1.20s/it]Average Top K is 5.31884765625, max is 9
+
+ 42%|████▏     | 265/630 [05:52<07:05,  1.17s/it]Average Top K is 5.314453125, max is 9
+
+ 42%|████▏     | 266/630 [05:53<06:55,  1.14s/it]Average Top K is 5.34033203125, max is 9
+
+ 42%|████▏     | 267/630 [05:54<06:48,  1.12s/it]Average Top K is 5.4619140625, max is 9
+
+ 43%|████▎     | 268/630 [05:55<06:42,  1.11s/it]Average Top K is 5.4365234375, max is 9
+
+ 43%|████▎     | 269/630 [05:56<06:37,  1.10s/it]Average Top K is 5.355712890625, max is 9
+
+ 43%|████▎     | 270/630 [05:57<06:33,  1.09s/it]Average Top K is 5.358154296875, max is 9
+
+ 43%|████▎     | 271/630 [05:58<06:30,  1.09s/it]Average Top K is 5.32958984375, max is 9
+
+ 43%|████▎     | 272/630 [05:59<06:28,  1.09s/it]Average Top K is 5.35546875, max is 9
+
+ 43%|████▎     | 273/630 [06:00<06:26,  1.08s/it]Average Top K is 5.38037109375, max is 9
+
+ 43%|████▎     | 274/630 [06:02<06:25,  1.08s/it]Average Top K is 5.361083984375, max is 9
+
+ 44%|████▎     | 275/630 [06:03<06:23,  1.08s/it]Average Top K is 5.36181640625, max is 9
+
+ 44%|████▍     | 276/630 [06:04<06:22,  1.08s/it]Average Top K is 5.31298828125, max is 9
+
+ 44%|████▍     | 277/630 [06:05<06:20,  1.08s/it]Average Top K is 5.309814453125, max is 9
+
+ 44%|████▍     | 278/630 [06:06<06:19,  1.08s/it]Average Top K is 5.454345703125, max is 9
+
+ 44%|████▍     | 279/630 [06:07<06:18,  1.08s/it]Average Top K is 5.365478515625, max is 9
+
+ 44%|████▍     | 280/630 [06:08<06:17,  1.08s/it]Average Top K is 5.38525390625, max is 9
+
+ 45%|████▍     | 281/630 [06:09<06:16,  1.08s/it]Average Top K is 5.301513671875, max is 9
+
+ 45%|████▍     | 282/630 [06:10<06:14,  1.08s/it]Average Top K is 5.419677734375, max is 9
+
+ 45%|████▍     | 283/630 [06:11<06:13,  1.08s/it]Average Top K is 5.33251953125, max is 9
+
+ 45%|████▌     | 284/630 [06:12<06:12,  1.08s/it]Average Top K is 5.37841796875, max is 9
+
+ 45%|████▌     | 285/630 [06:13<06:12,  1.08s/it]Average Top K is 5.349609375, max is 9
+
+ 45%|████▌     | 286/630 [06:15<06:26,  1.12s/it]Average Top K is 5.440185546875, max is 9
+
+ 46%|████▌     | 287/630 [06:16<06:21,  1.11s/it]Average Top K is 5.345458984375, max is 9
+
+ 46%|████▌     | 288/630 [06:17<06:17,  1.10s/it]Average Top K is 5.41650390625, max is 9
+
+ 46%|████▌     | 289/630 [06:18<06:13,  1.10s/it]Average Top K is 5.259521484375, max is 9
+
+ 46%|████▌     | 290/630 [06:19<06:10,  1.09s/it]Average Top K is 5.380615234375, max is 9
+
+ 46%|████▌     | 291/630 [06:20<06:07,  1.09s/it]Average Top K is 5.38818359375, max is 9
+
+ 46%|████▋     | 292/630 [06:21<06:05,  1.08s/it]Average Top K is 5.3330078125, max is 9
+
+ 47%|████▋     | 293/630 [06:22<06:04,  1.08s/it]Average Top K is 5.376708984375, max is 9
+
+ 47%|████▋     | 294/630 [06:23<06:02,  1.08s/it]Average Top K is 5.32421875, max is 9
+
+ 47%|████▋     | 295/630 [06:24<06:01,  1.08s/it]Average Top K is 5.371337890625, max is 9
+
+ 47%|████▋     | 296/630 [06:25<06:00,  1.08s/it]Average Top K is 5.385986328125, max is 9
+
+ 47%|████▋     | 297/630 [06:26<05:59,  1.08s/it]Average Top K is 5.413330078125, max is 9
+
+ 47%|████▋     | 298/630 [06:28<05:58,  1.08s/it]Average Top K is 5.37744140625, max is 9
+
+ 47%|████▋     | 299/630 [06:29<05:57,  1.08s/it]Average Top K is 5.316650390625, max is 9
+
+ 48%|████▊     | 300/630 [06:30<05:55,  1.08s/it]Adaptive update: From 9 experts -> 9 experts
+Average Top K is 5.26123046875, max is 9
+
+ 48%|████▊     | 301/630 [06:31<05:54,  1.08s/it]Average Top K is 5.378173828125, max is 9
+
+ 48%|████▊     | 302/630 [06:32<05:53,  1.08s/it]Average Top K is 5.35791015625, max is 9
+
+ 48%|████▊     | 303/630 [06:33<05:52,  1.08s/it]Average Top K is 5.3857421875, max is 9
+
+ 48%|████▊     | 304/630 [06:34<05:51,  1.08s/it]Average Top K is 5.3857421875, max is 9
+
+ 48%|████▊     | 305/630 [06:35<05:50,  1.08s/it]Average Top K is 5.403564453125, max is 9
+
+ 49%|████▊     | 306/630 [06:36<05:48,  1.08s/it]Average Top K is 5.273681640625, max is 9
+
+ 49%|████▊     | 307/630 [06:37<05:47,  1.08s/it]Average Top K is 5.38232421875, max is 9
+
+ 49%|████▉     | 308/630 [06:38<05:46,  1.08s/it]Average Top K is 5.377685546875, max is 9
+
+ 49%|████▉     | 309/630 [06:39<05:46,  1.08s/it]Average Top K is 5.30810546875, max is 9
+
+ 49%|████▉     | 310/630 [06:40<05:45,  1.08s/it]Average Top K is 5.35791015625, max is 9
+
+ 49%|████▉     | 311/630 [06:42<05:44,  1.08s/it]Average Top K is 5.427490234375, max is 9
+
+ 50%|████▉     | 312/630 [06:43<05:43,  1.08s/it]Average Top K is 5.358154296875, max is 9
+
+ 50%|████▉     | 313/630 [06:44<05:41,  1.08s/it]Average Top K is 5.367431640625, max is 9
+
+ 50%|████▉     | 314/630 [06:45<05:54,  1.12s/it]Average Top K is 5.4345703125, max is 9
+
+ 50%|█████     | 315/630 [06:45<04:48,  1.09it/s]Average Top K is 5.2353515625, max is 9
+Average Top K is 5.3720703125, max is 8
+Average Top K is 5.513671875, max is 8
+Average Top K is 5.35546875, max is 9
+Average Top K is 5.33203125, max is 8
+Average Top K is 5.439453125, max is 9
+Average Top K is 5.361328125, max is 9
+Average Top K is 5.48828125, max is 8
+Average Top K is 5.28125, max is 8
+Average Top K is 5.357421875, max is 9
+Average Top K is 5.2666015625, max is 9
+Average Top K is 5.3583984375, max is 9
+Average Top K is 5.2783203125, max is 9
+Average Top K is 5.341796875, max is 9
+Average Top K is 5.261458396911621, max is 8
+Average Top K is 5.3876953125, max is 8
+Average Top K is 5.2998046875, max is 9
+Average Top K is 5.333984375, max is 8
+Average Top K is 5.3515625, max is 9
+Average Top K is 5.275390625, max is 9
+Average Top K is 5.44140625, max is 9
+Average Top K is 5.430208683013916, max is 8
+Average Top K is 5.236328125, max is 8
+Average Top K is 5.173828125, max is 8
+Average Top K is 5.4384765625, max is 8
+Average Top K is 5.3134765625, max is 9
+Average Top K is 5.3662109375, max is 8
+Average Top K is 5.4033203125, max is 9
+Average Top K is 5.408203125, max is 9
+Average Top K is 5.3427734375, max is 8
+Average Top K is 5.3642578125, max is 9
+Average Top K is 5.384765625, max is 9
+Average Top K is 5.4306640625, max is 9
+Average Top K is 5.2841796875, max is 9
+Average Top K is 5.2294921875, max is 9
+Average Top K is 5.3671875, max is 8
+Average Top K is 5.191105842590332, max is 8
+Average Top K is 5.3134765625, max is 9
+Average Top K is 5.401988983154297, max is 9
+Average Top K is 5.484375, max is 9
+Average Top K is 5.3623046875, max is 9
+Average Top K is 5.3466796875, max is 9
+Average Top K is 5.2734375, max is 9
+Average Top K is 5.3740234375, max is 8
+Average Top K is 5.388888835906982, max is 8
+Average Top K is 5.432812690734863, max is 9
+Average Top K is 5.389509201049805, max is 9
+Average Top K is 5.2333984375, max is 9
+Average Top K is 5.435546875, max is 9
+Average Top K is 5.3974609375, max is 9
+Average Top K is 5.2685546875, max is 9
+Average Top K is 5.2529296875, max is 8
+Average Top K is 5.2392578125, max is 8
+Average Top K is 5.234375, max is 9
+Average Top K is 5.3046875, max is 9
+Average Top K is 5.2294921875, max is 8
+Average Top K is 5.2861328125, max is 9
+Average Top K is 5.4169921875, max is 9
+Average Top K is 5.26953125, max is 9
+Average Top K is 5.297916889190674, max is 9
+Average Top K is 5.3125, max is 9
+Average Top K is 5.33203125, max is 8
+Average Top K is 5.59375, max is 8
+Average Top K is 5.40234375, max is 9
+Average Top K is 5.325284481048584, max is 9
+Average Top K is 5.4345703125, max is 9
+Average Top K is 5.3798828125, max is 8
+Average Top K is 5.408203125, max is 9
+Average Top K is 5.3857421875, max is 9
+Average Top K is 5.2509765625, max is 9
+Average Top K is 5.3037109375, max is 9
+Average Top K is 5.369140625, max is 8
+Average Top K is 5.3818359375, max is 9
+Average Top K is 5.473214626312256, max is 8
+Average Top K is 5.4306640625, max is 9
+Average Top K is 5.34765625, max is 9
+Average Top K is 5.3837890625, max is 9
+Average Top K is 5.470703125, max is 8
+Average Top K is 5.4892578125, max is 9
+Average Top K is 5.265625, max is 9
+Average Top K is 5.296875, max is 9
+Average Top K is 5.348557949066162, max is 9
+Average Top K is 5.4609375, max is 9
+Average Top K is 5.519097328186035, max is 9
+Average Top K is 5.291015625, max is 9
+Average Top K is 5.33203125, max is 9
+Average Top K is 5.2823662757873535, max is 8
+Average Top K is 5.3212890625, max is 9
+Average Top K is 5.3017578125, max is 9
+Average Top K is 5.41015625, max is 9
+Average Top K is 5.273958683013916, max is 9
+Average Top K is 5.369140625, max is 9
+Average Top K is 5.2470703125, max is 9
+Average Top K is 5.337890625, max is 9
+Average Top K is 5.340144634246826, max is 9
+Average Top K is 5.3564453125, max is 9
+Average Top K is 5.423828125, max is 9
+Average Top K is 5.348437786102295, max is 9
+EPOCH_RESULT {"epoch": 5, "optimizer_step": 315, "train_examples_seen": 1992, "train_task_loss": 0.03933998667092687, "train_weighted_aux_loss": 0.009144687179820126, "train_total_loss": 0.048484668195487024, "val_task_loss": 1.0946682600611184, "active_experts": {"10": 9}, "peak_vram_gib": 15.395755767822266, "accuracy": 0.7168674698795181, "fold_val_selection_score": 0.7168674698795181, "holdout_split": "validation", "holdout_examples": 277, "holdout_task_loss": 1.2332649196393868, "holdout_accuracy": 0.6967509025270758, "router_W_norm": 3.6423144697644205, "router_W_relative_change": 0.020474162278786585, "router_grad_norm_mean": 0.02073225587719048, "epoch_seconds": 84.35623414399925}
+Average Top K is 5.426025390625, max is 9
+
+ 50%|█████     | 316/630 [07:03<31:03,  5.94s/it]Average Top K is 5.440185546875, max is 9
+
+ 50%|█████     | 317/630 [07:04<23:21,  4.48s/it]Average Top K is 5.421630859375, max is 9
+
+ 50%|█████     | 318/630 [07:05<17:59,  3.46s/it]Average Top K is 5.373291015625, max is 9
+
+ 51%|█████     | 319/630 [07:06<14:13,  2.74s/it]Average Top K is 5.3251953125, max is 9
+
+ 51%|█████     | 320/630 [07:07<11:35,  2.24s/it]Average Top K is 5.357421875, max is 9
+
+ 51%|█████     | 321/630 [07:08<09:45,  1.90s/it]Average Top K is 5.3642578125, max is 9
+
+ 51%|█████     | 322/630 [07:09<08:27,  1.65s/it]Average Top K is 5.36572265625, max is 9
+
+ 51%|█████▏    | 323/630 [07:11<07:33,  1.48s/it]Average Top K is 5.3642578125, max is 9
+
+ 51%|█████▏    | 324/630 [07:12<06:55,  1.36s/it]Average Top K is 5.30615234375, max is 9
+
+ 52%|█████▏    | 325/630 [07:13<06:28,  1.27s/it]Average Top K is 5.387939453125, max is 9
+
+ 52%|█████▏    | 326/630 [07:14<06:09,  1.21s/it]Average Top K is 5.3134765625, max is 9
+
+ 52%|█████▏    | 327/630 [07:15<05:55,  1.17s/it]Average Top K is 5.366943359375, max is 9
+
+ 52%|█████▏    | 328/630 [07:16<05:45,  1.14s/it]Average Top K is 5.36474609375, max is 9
+
+ 52%|█████▏    | 329/630 [07:17<05:38,  1.13s/it]Average Top K is 5.397705078125, max is 9
+
+ 52%|█████▏    | 330/630 [07:18<05:33,  1.11s/it]Average Top K is 5.33642578125, max is 9
+
+ 53%|█████▎    | 331/630 [07:19<05:29,  1.10s/it]Average Top K is 5.416015625, max is 9
+
+ 53%|█████▎    | 332/630 [07:20<05:26,  1.10s/it]Average Top K is 5.4072265625, max is 9
+
+ 53%|█████▎    | 333/630 [07:21<05:23,  1.09s/it]Average Top K is 5.418212890625, max is 9
+
+ 53%|█████▎    | 334/630 [07:23<05:36,  1.14s/it]Average Top K is 5.333740234375, max is 9
+
+ 53%|█████▎    | 335/630 [07:24<05:30,  1.12s/it]Average Top K is 5.365966796875, max is 9
+
+ 53%|█████▎    | 336/630 [07:25<05:25,  1.11s/it]Average Top K is 5.45556640625, max is 9
+
+ 53%|█████▎    | 337/630 [07:26<05:21,  1.10s/it]Average Top K is 5.35888671875, max is 9
+
+ 54%|█████▎    | 338/630 [07:27<05:19,  1.09s/it]Average Top K is 5.393798828125, max is 9
+
+ 54%|█████▍    | 339/630 [07:28<05:16,  1.09s/it]Average Top K is 5.29443359375, max is 9
+
+ 54%|█████▍    | 340/630 [07:29<05:14,  1.08s/it]Average Top K is 5.426025390625, max is 9
+
+ 54%|█████▍    | 341/630 [07:30<05:13,  1.08s/it]Average Top K is 5.36181640625, max is 9
+
+ 54%|█████▍    | 342/630 [07:31<05:12,  1.08s/it]Average Top K is 5.318115234375, max is 9
+
+ 54%|█████▍    | 343/630 [07:32<05:10,  1.08s/it]Average Top K is 5.40087890625, max is 9
+
+ 55%|█████▍    | 344/630 [07:33<05:09,  1.08s/it]Average Top K is 5.400146484375, max is 9
+
+ 55%|█████▍    | 345/630 [07:34<05:07,  1.08s/it]Average Top K is 5.353515625, max is 9
+
+ 55%|█████▍    | 346/630 [07:36<05:06,  1.08s/it]Average Top K is 5.34228515625, max is 9
+
+ 55%|█████▌    | 347/630 [07:37<05:04,  1.08s/it]Average Top K is 5.36572265625, max is 9
+
+ 55%|█████▌    | 348/630 [07:38<05:03,  1.08s/it]Average Top K is 5.331298828125, max is 9
+
+ 55%|█████▌    | 349/630 [07:39<05:03,  1.08s/it]Average Top K is 5.34033203125, max is 9
+
+ 56%|█████▌    | 350/630 [07:40<05:01,  1.08s/it]Average Top K is 5.438720703125, max is 9
+
+ 56%|█████▌    | 351/630 [07:41<05:00,  1.08s/it]Average Top K is 5.421142578125, max is 9
+
+ 56%|█████▌    | 352/630 [07:42<04:59,  1.08s/it]Average Top K is 5.390625, max is 9
+
+ 56%|█████▌    | 353/630 [07:43<04:59,  1.08s/it]Average Top K is 5.368408203125, max is 9
+
+ 56%|█████▌    | 354/630 [07:44<04:58,  1.08s/it]Average Top K is 5.363037109375, max is 9
+
+ 56%|█████▋    | 355/630 [07:45<04:56,  1.08s/it]Average Top K is 5.41357421875, max is 9
+
+ 57%|█████▋    | 356/630 [07:46<04:55,  1.08s/it]Average Top K is 5.314697265625, max is 9
+
+ 57%|█████▋    | 357/630 [07:47<04:53,  1.08s/it]Average Top K is 5.310302734375, max is 9
+
+ 57%|█████▋    | 358/630 [07:49<05:06,  1.13s/it]Average Top K is 5.30029296875, max is 9
+
+ 57%|█████▋    | 359/630 [07:50<05:01,  1.11s/it]Average Top K is 5.411865234375, max is 9
+
+ 57%|█████▋    | 360/630 [07:51<04:57,  1.10s/it]Average Top K is 5.359130859375, max is 9
+
+ 57%|█████▋    | 361/630 [07:52<04:54,  1.10s/it]Average Top K is 5.35498046875, max is 9
+
+ 57%|█████▋    | 362/630 [07:53<04:52,  1.09s/it]Average Top K is 5.39306640625, max is 9
+
+ 58%|█████▊    | 363/630 [07:54<04:50,  1.09s/it]Adaptive update: From 9 experts -> 9 experts
+Average Top K is 5.30078125, max is 9
+
+ 58%|█████▊    | 364/630 [07:55<04:48,  1.08s/it]Average Top K is 5.35205078125, max is 9
+
+ 58%|█████▊    | 365/630 [07:56<04:47,  1.08s/it]Average Top K is 5.34033203125, max is 9
+
+ 58%|█████▊    | 366/630 [07:57<04:45,  1.08s/it]Average Top K is 5.33935546875, max is 9
+
+ 58%|█████▊    | 367/630 [07:58<04:44,  1.08s/it]Average Top K is 5.34228515625, max is 9
+
+ 58%|█████▊    | 368/630 [07:59<04:43,  1.08s/it]Average Top K is 5.351318359375, max is 9
+
+ 59%|█████▊    | 369/630 [08:00<04:30,  1.04s/it]Average Top K is 5.330078125, max is 9
+
+ 59%|█████▊    | 370/630 [08:01<04:32,  1.05s/it]Average Top K is 5.258544921875, max is 9
+
+ 59%|█████▉    | 371/630 [08:03<04:33,  1.06s/it]Average Top K is 5.363037109375, max is 9
+
+ 59%|█████▉    | 372/630 [08:04<04:34,  1.06s/it]Average Top K is 5.33984375, max is 9
+
+ 59%|█████▉    | 373/630 [08:05<04:33,  1.07s/it]Average Top K is 5.330810546875, max is 9
+
+ 59%|█████▉    | 374/630 [08:06<04:34,  1.07s/it]Average Top K is 5.384521484375, max is 9
+
+ 60%|█████▉    | 375/630 [08:07<04:33,  1.07s/it]Average Top K is 5.3681640625, max is 9
+
+ 60%|█████▉    | 376/630 [08:08<04:32,  1.07s/it]Average Top K is 5.391357421875, max is 9
+
+ 60%|█████▉    | 377/630 [08:09<04:31,  1.07s/it]Average Top K is 5.310546875, max is 9
+
+ 60%|██████    | 378/630 [08:09<03:42,  1.13it/s]Average Top K is 5.2265625, max is 9
+Average Top K is 5.3671875, max is 8
+Average Top K is 5.4912109375, max is 8
+Average Top K is 5.3505859375, max is 9
+Average Top K is 5.3369140625, max is 8
+Average Top K is 5.3994140625, max is 9
+Average Top K is 5.3310546875, max is 9
+Average Top K is 5.46484375, max is 8
+Average Top K is 5.2578125, max is 8
+Average Top K is 5.34375, max is 9
+Average Top K is 5.2255859375, max is 9
+Average Top K is 5.369140625, max is 8
+Average Top K is 5.23828125, max is 8
+Average Top K is 5.2861328125, max is 9
+Average Top K is 5.261458396911621, max is 8
+Average Top K is 5.337890625, max is 8
+Average Top K is 5.314453125, max is 9
+Average Top K is 5.3154296875, max is 8
+Average Top K is 5.3408203125, max is 9
+Average Top K is 5.23046875, max is 8
+Average Top K is 5.4306640625, max is 9
+Average Top K is 5.390625476837158, max is 8
+Average Top K is 5.197265625, max is 8
+Average Top K is 5.150390625, max is 8
+Average Top K is 5.41796875, max is 8
+Average Top K is 5.236328125, max is 9
+Average Top K is 5.3388671875, max is 9
+Average Top K is 5.3212890625, max is 9
+Average Top K is 5.380859375, max is 9
+Average Top K is 5.3134765625, max is 9
+Average Top K is 5.3095703125, max is 9
+Average Top K is 5.328125, max is 9
+Average Top K is 5.39453125, max is 8
+Average Top K is 5.2763671875, max is 9
+Average Top K is 5.2099609375, max is 9
+Average Top K is 5.337890625, max is 8
+Average Top K is 5.137019634246826, max is 8
+Average Top K is 5.267578125, max is 8
+Average Top K is 5.342329502105713, max is 9
+Average Top K is 5.453125, max is 9
+Average Top K is 5.3349609375, max is 9
+Average Top K is 5.306640625, max is 9
+Average Top K is 5.231770992279053, max is 8
+Average Top K is 5.3369140625, max is 9
+Average Top K is 5.309027671813965, max is 8
+Average Top K is 5.378125190734863, max is 9
+Average Top K is 5.3526787757873535, max is 9
+Average Top K is 5.203125, max is 9
+Average Top K is 5.404296875, max is 9
+Average Top K is 5.353515625, max is 9
+Average Top K is 5.2607421875, max is 9
+Average Top K is 5.2275390625, max is 8
+Average Top K is 5.2177734375, max is 9
+Average Top K is 5.18359375, max is 9
+Average Top K is 5.3046875, max is 8
+Average Top K is 5.1875, max is 8
+Average Top K is 5.2744140625, max is 9
+Average Top K is 5.4033203125, max is 9
+Average Top K is 5.2490234375, max is 9
+Average Top K is 5.282291889190674, max is 9
+Average Top K is 5.294921875, max is 9
+Average Top K is 5.29296875, max is 8
+Average Top K is 5.5234375, max is 8
+Average Top K is 5.37890625, max is 9
+Average Top K is 5.285511493682861, max is 9
+Average Top K is 5.4091796875, max is 9
+Average Top K is 5.3642578125, max is 8
+Average Top K is 5.3662109375, max is 9
+Average Top K is 5.357421875, max is 9
+Average Top K is 5.244140625, max is 9
+Average Top K is 5.3134765625, max is 9
+Average Top K is 5.3466796875, max is 8
+Average Top K is 5.365234375, max is 9
+Average Top K is 5.4620537757873535, max is 8
+Average Top K is 5.3984375, max is 9
+Average Top K is 5.3349609375, max is 9
+Average Top K is 5.3740234375, max is 9
+Average Top K is 5.4501953125, max is 9
+Average Top K is 5.49609375, max is 9
+Average Top K is 5.22869348526001, max is 9
+Average Top K is 5.2890625, max is 9
+Average Top K is 5.342548370361328, max is 9
+Average Top K is 5.412109375, max is 9
+Average Top K is 5.46875, max is 9
+Average Top K is 5.255859375, max is 9
+Average Top K is 5.3125, max is 9
+Average Top K is 5.252232551574707, max is 8
+Average Top K is 5.271484375, max is 9
+Average Top K is 5.2958984375, max is 8
+Average Top K is 5.37109375, max is 9
+Average Top K is 5.245833396911621, max is 9
+Average Top K is 5.3408203125, max is 9
+Average Top K is 5.212890625, max is 9
+Average Top K is 5.2861328125, max is 8
+Average Top K is 5.288461685180664, max is 9
+Average Top K is 5.337890625, max is 8
+Average Top K is 5.400390625, max is 9
+Average Top K is 5.284375190734863, max is 9
+EPOCH_RESULT {"epoch": 6, "optimizer_step": 378, "train_examples_seen": 1992, "train_task_loss": 0.04411133800644473, "train_weighted_aux_loss": 0.009029740015097171, "train_total_loss": 0.05314107688076525, "val_task_loss": 0.8894396929377054, "active_experts": {"10": 9}, "peak_vram_gib": 15.395755767822266, "accuracy": 0.7570281124497992, "fold_val_selection_score": 0.7570281124497992, "holdout_split": "validation", "holdout_examples": 277, "holdout_task_loss": 1.0477910506596204, "holdout_accuracy": 0.7148014440433214, "router_W_norm": 3.6047683977921787, "router_W_relative_change": 0.01644831482283338, "router_grad_norm_mean": 0.020808273373568636, "epoch_seconds": 84.02978504600105}
+Average Top K is 5.322265625, max is 9
+
+ 60%|██████    | 379/630 [08:27<24:43,  5.91s/it]Average Top K is 5.34033203125, max is 9
+
+ 60%|██████    | 380/630 [08:28<18:46,  4.50s/it]Average Top K is 5.341796875, max is 9
+
+ 60%|██████    | 381/630 [08:29<14:25,  3.48s/it]Average Top K is 5.315185546875, max is 9
+
+ 61%|██████    | 382/630 [08:30<11:23,  2.76s/it]Average Top K is 5.338134765625, max is 9
+
+ 61%|██████    | 383/630 [08:32<09:16,  2.25s/it]Average Top K is 5.31103515625, max is 9
+
+ 61%|██████    | 384/630 [08:33<07:46,  1.90s/it]Average Top K is 5.385009765625, max is 9
+
+ 61%|██████    | 385/630 [08:34<06:44,  1.65s/it]Average Top K is 5.279296875, max is 9
+
+ 61%|██████▏   | 386/630 [08:35<06:01,  1.48s/it]Average Top K is 5.302490234375, max is 9
+
+ 61%|██████▏   | 387/630 [08:36<05:29,  1.36s/it]Average Top K is 5.421875, max is 9
+
+ 62%|██████▏   | 388/630 [08:37<05:08,  1.27s/it]Average Top K is 5.339111328125, max is 9
+
+ 62%|██████▏   | 389/630 [08:38<04:52,  1.22s/it]Average Top K is 5.267822265625, max is 9
+
+ 62%|██████▏   | 390/630 [08:39<04:41,  1.17s/it]Average Top K is 5.37939453125, max is 9
+
+ 62%|██████▏   | 391/630 [08:40<04:33,  1.14s/it]Average Top K is 5.394287109375, max is 9
+
+ 62%|██████▏   | 392/630 [08:41<04:27,  1.12s/it]Average Top K is 5.277587890625, max is 9
+
+ 62%|██████▏   | 393/630 [08:42<04:22,  1.11s/it]Average Top K is 5.29248046875, max is 9
+
+ 63%|██████▎   | 394/630 [08:43<04:19,  1.10s/it]Average Top K is 5.30517578125, max is 9
+
+ 63%|██████▎   | 395/630 [08:44<04:16,  1.09s/it]Average Top K is 5.318359375, max is 9
+
+ 63%|██████▎   | 396/630 [08:45<04:14,  1.09s/it]Average Top K is 5.393310546875, max is 9
+
+ 63%|██████▎   | 397/630 [08:47<04:12,  1.08s/it]Average Top K is 5.343994140625, max is 9
+
+ 63%|██████▎   | 398/630 [08:48<04:11,  1.08s/it]Average Top K is 5.3681640625, max is 9
+
+ 63%|██████▎   | 399/630 [08:49<04:09,  1.08s/it]Average Top K is 5.271484375, max is 9
+
+ 63%|██████▎   | 400/630 [08:50<04:08,  1.08s/it]Average Top K is 5.4072265625, max is 9
+
+ 64%|██████▎   | 401/630 [08:51<04:07,  1.08s/it]Average Top K is 5.3173828125, max is 9
+
+ 64%|██████▍   | 402/630 [08:52<04:05,  1.08s/it]Average Top K is 5.2392578125, max is 9
+
+ 64%|██████▍   | 403/630 [08:53<04:04,  1.08s/it]Average Top K is 5.267333984375, max is 9
+
+ 64%|██████▍   | 404/630 [08:54<04:03,  1.08s/it]Average Top K is 5.395263671875, max is 9
+
+ 64%|██████▍   | 405/630 [08:55<04:02,  1.08s/it]Average Top K is 5.320556640625, max is 9
+
+ 64%|██████▍   | 406/630 [08:56<04:11,  1.12s/it]Average Top K is 5.3095703125, max is 9
+
+ 65%|██████▍   | 407/630 [08:57<04:07,  1.11s/it]Average Top K is 5.28125, max is 9
+
+ 65%|██████▍   | 408/630 [08:59<04:03,  1.10s/it]Average Top K is 5.29638671875, max is 9
+
+ 65%|██████▍   | 409/630 [09:00<04:01,  1.09s/it]Average Top K is 5.291259765625, max is 9
+
+ 65%|██████▌   | 410/630 [09:01<03:59,  1.09s/it]Average Top K is 5.385986328125, max is 9
+
+ 65%|██████▌   | 411/630 [09:02<03:58,  1.09s/it]Average Top K is 5.3193359375, max is 9
+
+ 65%|██████▌   | 412/630 [09:03<03:56,  1.08s/it]Average Top K is 5.28466796875, max is 9
+
+ 66%|██████▌   | 413/630 [09:04<03:54,  1.08s/it]Average Top K is 5.416259765625, max is 9
+
+ 66%|██████▌   | 414/630 [09:05<03:53,  1.08s/it]Average Top K is 5.335693359375, max is 9
+
+ 66%|██████▌   | 415/630 [09:06<03:52,  1.08s/it]Average Top K is 5.3046875, max is 9
+
+ 66%|██████▌   | 416/630 [09:07<03:50,  1.08s/it]Average Top K is 5.404541015625, max is 9
+
+ 66%|██████▌   | 417/630 [09:08<03:49,  1.08s/it]Average Top K is 5.33251953125, max is 9
+
+ 66%|██████▋   | 418/630 [09:09<03:48,  1.08s/it]Average Top K is 5.3408203125, max is 9
+
+ 67%|██████▋   | 419/630 [09:10<03:47,  1.08s/it]Average Top K is 5.369873046875, max is 9
+
+ 67%|██████▋   | 420/630 [09:11<03:46,  1.08s/it]Average Top K is 5.339111328125, max is 9
+
+ 67%|██████▋   | 421/630 [09:13<03:45,  1.08s/it]Average Top K is 5.379638671875, max is 9
+
+ 67%|██████▋   | 422/630 [09:14<03:44,  1.08s/it]Average Top K is 5.29931640625, max is 9
+
+ 67%|██████▋   | 423/630 [09:15<03:43,  1.08s/it]Average Top K is 5.32177734375, max is 9
+
+ 67%|██████▋   | 424/630 [09:16<03:42,  1.08s/it]Average Top K is 5.39453125, max is 9
+
+ 67%|██████▋   | 425/630 [09:17<03:40,  1.08s/it]Average Top K is 5.35302734375, max is 9
+
+ 68%|██████▊   | 426/630 [09:18<03:39,  1.08s/it]Adaptive update: From 9 experts -> 9 experts
+Average Top K is 5.403076171875, max is 9
+
+ 68%|██████▊   | 427/630 [09:19<03:38,  1.08s/it]Average Top K is 5.3427734375, max is 9
+
+ 68%|██████▊   | 428/630 [09:20<03:37,  1.08s/it]Average Top K is 5.392333984375, max is 9
+
+ 68%|██████▊   | 429/630 [09:21<03:35,  1.07s/it]Average Top K is 5.365478515625, max is 9
+
+ 68%|██████▊   | 430/630 [09:22<03:43,  1.12s/it]Average Top K is 5.4443359375, max is 9
+
+ 68%|██████▊   | 431/630 [09:23<03:39,  1.10s/it]Average Top K is 5.3798828125, max is 9
+
+ 69%|██████▊   | 432/630 [09:25<03:36,  1.10s/it]Average Top K is 5.36474609375, max is 9
+
+ 69%|██████▊   | 433/630 [09:26<03:34,  1.09s/it]Average Top K is 5.354248046875, max is 9
+
+ 69%|██████▉   | 434/630 [09:27<03:33,  1.09s/it]Average Top K is 5.420654296875, max is 9
+
+ 69%|██████▉   | 435/630 [09:28<03:31,  1.09s/it]Average Top K is 5.28955078125, max is 9
+
+ 69%|██████▉   | 436/630 [09:29<03:29,  1.08s/it]Average Top K is 5.338134765625, max is 9
+
+ 69%|██████▉   | 437/630 [09:30<03:28,  1.08s/it]Average Top K is 5.348388671875, max is 9
+
+ 70%|██████▉   | 438/630 [09:31<03:26,  1.08s/it]Average Top K is 5.39453125, max is 9
+
+ 70%|██████▉   | 439/630 [09:32<03:25,  1.08s/it]Average Top K is 5.376220703125, max is 9
+
+ 70%|██████▉   | 440/630 [09:33<03:24,  1.07s/it]Average Top K is 5.4326171875, max is 9
+
+ 70%|███████   | 441/630 [09:34<02:46,  1.13it/s]Average Top K is 5.2890625, max is 9
+Average Top K is 5.3984375, max is 8
+Average Top K is 5.4951171875, max is 8
+Average Top K is 5.33984375, max is 9
+Average Top K is 5.33203125, max is 8
+Average Top K is 5.4072265625, max is 9
+Average Top K is 5.3349609375, max is 9
+Average Top K is 5.49609375, max is 8
+Average Top K is 5.2939453125, max is 8
+Average Top K is 5.359375, max is 9
+Average Top K is 5.244140625, max is 9
+Average Top K is 5.3779296875, max is 8
+Average Top K is 5.22265625, max is 8
+Average Top K is 5.2998046875, max is 9
+Average Top K is 5.278125286102295, max is 8
+Average Top K is 5.3701171875, max is 8
+Average Top K is 5.314453125, max is 8
+Average Top K is 5.3134765625, max is 8
+Average Top K is 5.369140625, max is 9
+Average Top K is 5.2373046875, max is 8
+Average Top K is 5.4375, max is 9
+Average Top K is 5.408333778381348, max is 9
+Average Top K is 5.18359375, max is 8
+Average Top K is 5.134765625, max is 8
+Average Top K is 5.443359375, max is 8
+Average Top K is 5.2412109375, max is 9
+Average Top K is 5.3427734375, max is 8
+Average Top K is 5.3203125, max is 8
+Average Top K is 5.40625, max is 9
+Average Top K is 5.3349609375, max is 9
+Average Top K is 5.2998046875, max is 9
+Average Top K is 5.3349609375, max is 9
+Average Top K is 5.3955078125, max is 8
+Average Top K is 5.259765625, max is 9
+Average Top K is 5.216796875, max is 9
+Average Top K is 5.3515625, max is 8
+Average Top K is 5.162259578704834, max is 8
+Average Top K is 5.2724609375, max is 8
+Average Top K is 5.349431991577148, max is 9
+Average Top K is 5.447265625, max is 9
+Average Top K is 5.3232421875, max is 8
+Average Top K is 5.318359375, max is 8
+Average Top K is 5.23828125, max is 8
+Average Top K is 5.353515625, max is 9
+Average Top K is 5.35069465637207, max is 8
+Average Top K is 5.356250286102295, max is 8
+Average Top K is 5.309152126312256, max is 9
+Average Top K is 5.2119140625, max is 9
+Average Top K is 5.42578125, max is 9
+Average Top K is 5.359375, max is 9
+Average Top K is 5.2685546875, max is 9
+Average Top K is 5.234375, max is 8
+Average Top K is 5.2177734375, max is 9
+Average Top K is 5.1904296875, max is 9
+Average Top K is 5.3134765625, max is 8
+Average Top K is 5.2041015625, max is 8
+Average Top K is 5.2841796875, max is 9
+Average Top K is 5.41015625, max is 9
+Average Top K is 5.2734375, max is 9
+Average Top K is 5.279167175292969, max is 9
+Average Top K is 5.3154296875, max is 9
+Average Top K is 5.3076171875, max is 8
+Average Top K is 5.5625, max is 8
+Average Top K is 5.3935546875, max is 9
+Average Top K is 5.3039774894714355, max is 9
+Average Top K is 5.4072265625, max is 9
+Average Top K is 5.369140625, max is 8
+Average Top K is 5.40234375, max is 9
+Average Top K is 5.388671875, max is 9
+Average Top K is 5.2509765625, max is 9
+Average Top K is 5.3046875, max is 9
+Average Top K is 5.3828125, max is 8
+Average Top K is 5.3759765625, max is 9
+Average Top K is 5.455357551574707, max is 9
+Average Top K is 5.4150390625, max is 9
+Average Top K is 5.34375, max is 9
+Average Top K is 5.3515625, max is 9
+Average Top K is 5.4599609375, max is 8
+Average Top K is 5.5078125, max is 9
+Average Top K is 5.245738983154297, max is 9
+Average Top K is 5.30859375, max is 9
+Average Top K is 5.336538791656494, max is 8
+Average Top K is 5.4208984375, max is 9
+Average Top K is 5.479166507720947, max is 9
+Average Top K is 5.271484375, max is 9
+Average Top K is 5.3486328125, max is 9
+Average Top K is 5.255580425262451, max is 8
+Average Top K is 5.259765625, max is 9
+Average Top K is 5.31640625, max is 8
+Average Top K is 5.3720703125, max is 8
+Average Top K is 5.273958683013916, max is 8
+Average Top K is 5.349609375, max is 9
+Average Top K is 5.2158203125, max is 9
+Average Top K is 5.2919921875, max is 9
+Average Top K is 5.306490421295166, max is 9
+Average Top K is 5.3251953125, max is 8
+Average Top K is 5.4287109375, max is 9
+Average Top K is 5.260937690734863, max is 9
+EPOCH_RESULT {"epoch": 7, "optimizer_step": 441, "train_examples_seen": 1992, "train_task_loss": 0.01782936539994665, "train_weighted_aux_loss": 0.008940153168028138, "train_total_loss": 0.02676951358596005, "val_task_loss": 1.157155956609182, "active_experts": {"10": 9}, "peak_vram_gib": 15.395755767822266, "accuracy": 0.7530120481927711, "fold_val_selection_score": 0.7530120481927711, "holdout_split": "validation", "holdout_examples": 277, "holdout_task_loss": 1.3281269245663327, "holdout_accuracy": 0.7148014440433214, "router_W_norm": 3.575636752315492, "router_W_relative_change": 0.013028344136988822, "router_grad_norm_mean": 0.02088082838135522, "epoch_seconds": 84.03495060200112}
+Average Top K is 5.310791015625, max is 9
+
+ 70%|███████   | 442/630 [09:51<18:24,  5.88s/it]Average Top K is 5.317138671875, max is 9
+
+ 70%|███████   | 443/630 [09:52<13:49,  4.43s/it]Average Top K is 5.459228515625, max is 9
+
+ 70%|███████   | 444/630 [09:53<10:37,  3.43s/it]Average Top K is 5.35498046875, max is 9
+
+ 71%|███████   | 445/630 [09:54<08:23,  2.72s/it]Average Top K is 5.359375, max is 9
+
+ 71%|███████   | 446/630 [09:55<06:49,  2.22s/it]Average Top K is 5.371337890625, max is 9
+
+ 71%|███████   | 447/630 [09:56<05:43,  1.88s/it]Average Top K is 5.28369140625, max is 9
+
+ 71%|███████   | 448/630 [09:58<04:57,  1.64s/it]Average Top K is 5.3701171875, max is 9
+
+ 71%|███████▏  | 449/630 [09:59<04:25,  1.47s/it]Average Top K is 5.360595703125, max is 9
+
+ 71%|███████▏  | 450/630 [10:00<04:03,  1.35s/it]Average Top K is 5.389404296875, max is 9
+
+ 72%|███████▏  | 451/630 [10:01<03:55,  1.32s/it]Average Top K is 5.381591796875, max is 9
+
+ 72%|███████▏  | 452/630 [10:02<03:41,  1.24s/it]Average Top K is 5.35009765625, max is 9
+
+ 72%|███████▏  | 453/630 [10:03<03:31,  1.19s/it]Average Top K is 5.366943359375, max is 9
+
+ 72%|███████▏  | 454/630 [10:04<03:23,  1.16s/it]Average Top K is 5.391357421875, max is 9
+
+ 72%|███████▏  | 455/630 [10:05<03:18,  1.13s/it]Average Top K is 5.2919921875, max is 9
+
+ 72%|███████▏  | 456/630 [10:06<03:14,  1.12s/it]Average Top K is 5.3837890625, max is 9
+
+ 73%|███████▎  | 457/630 [10:07<03:10,  1.10s/it]Average Top K is 5.313720703125, max is 9
+
+ 73%|███████▎  | 458/630 [10:08<03:08,  1.09s/it]Average Top K is 5.32421875, max is 9
+
+ 73%|███████▎  | 459/630 [10:10<03:06,  1.09s/it]Average Top K is 5.291259765625, max is 9
+
+ 73%|███████▎  | 460/630 [10:11<03:04,  1.09s/it]Average Top K is 5.296142578125, max is 9
+
+ 73%|███████▎  | 461/630 [10:12<03:02,  1.08s/it]Average Top K is 5.393798828125, max is 9
+
+ 73%|███████▎  | 462/630 [10:13<03:01,  1.08s/it]Average Top K is 5.323974609375, max is 9
+
+ 73%|███████▎  | 463/630 [10:14<03:00,  1.08s/it]Average Top K is 5.374755859375, max is 9
+
+ 74%|███████▎  | 464/630 [10:15<02:59,  1.08s/it]Average Top K is 5.380615234375, max is 9
+
+ 74%|███████▍  | 465/630 [10:16<02:57,  1.08s/it]Average Top K is 5.3974609375, max is 9
+
+ 74%|███████▍  | 466/630 [10:17<02:57,  1.08s/it]Average Top K is 5.328125, max is 9
+
+ 74%|███████▍  | 467/630 [10:18<02:56,  1.08s/it]Average Top K is 5.361328125, max is 9
+
+ 74%|███████▍  | 468/630 [10:19<02:54,  1.08s/it]Average Top K is 5.4189453125, max is 9
+
+ 74%|███████▍  | 469/630 [10:20<02:53,  1.08s/it]Average Top K is 5.348388671875, max is 9
+
+ 75%|███████▍  | 470/630 [10:21<02:52,  1.08s/it]Average Top K is 5.336669921875, max is 9
+
+ 75%|███████▍  | 471/630 [10:22<02:51,  1.08s/it]Average Top K is 5.35205078125, max is 9
+
+ 75%|███████▍  | 472/630 [10:24<02:50,  1.08s/it]Average Top K is 5.258854389190674, max is 9
+
+ 75%|███████▌  | 473/630 [10:25<02:46,  1.06s/it]Average Top K is 5.36083984375, max is 9
+
+ 75%|███████▌  | 474/630 [10:26<02:45,  1.06s/it]Average Top K is 5.267578125, max is 9
+
+ 75%|███████▌  | 475/630 [10:27<02:45,  1.07s/it]Average Top K is 5.33203125, max is 9
+
+ 76%|███████▌  | 476/630 [10:28<02:44,  1.07s/it]Average Top K is 5.347900390625, max is 9
+
+ 76%|███████▌  | 477/630 [10:29<02:51,  1.12s/it]Average Top K is 5.37255859375, max is 9
+
+ 76%|███████▌  | 478/630 [10:30<02:48,  1.11s/it]Average Top K is 5.397216796875, max is 9
+
+ 76%|███████▌  | 479/630 [10:31<02:45,  1.10s/it]Average Top K is 5.332763671875, max is 9
+
+ 76%|███████▌  | 480/630 [10:32<02:43,  1.09s/it]Average Top K is 5.369140625, max is 9
+
+ 76%|███████▋  | 481/630 [10:33<02:41,  1.09s/it]Average Top K is 5.370849609375, max is 9
+
+ 77%|███████▋  | 482/630 [10:34<02:40,  1.08s/it]Average Top K is 5.404052734375, max is 9
+
+ 77%|███████▋  | 483/630 [10:35<02:38,  1.08s/it]Average Top K is 5.314453125, max is 9
+
+ 77%|███████▋  | 484/630 [10:37<02:37,  1.08s/it]Average Top K is 5.40966796875, max is 9
+
+ 77%|███████▋  | 485/630 [10:38<02:36,  1.08s/it]Average Top K is 5.284912109375, max is 9
+
+ 77%|███████▋  | 486/630 [10:39<02:34,  1.08s/it]Average Top K is 5.390625, max is 9
+
+ 77%|███████▋  | 487/630 [10:40<02:33,  1.08s/it]Average Top K is 5.451416015625, max is 9
+
+ 77%|███████▋  | 488/630 [10:41<02:32,  1.07s/it]Average Top K is 5.30810546875, max is 9
+
+ 78%|███████▊  | 489/630 [10:42<02:32,  1.08s/it]Adaptive update: From 9 experts -> 9 experts
+Average Top K is 5.34033203125, max is 9
+
+ 78%|███████▊  | 490/630 [10:43<02:30,  1.08s/it]Average Top K is 5.389404296875, max is 9
+
+ 78%|███████▊  | 491/630 [10:44<02:30,  1.08s/it]Average Top K is 5.36572265625, max is 9
+
+ 78%|███████▊  | 492/630 [10:45<02:28,  1.08s/it]Average Top K is 5.33984375, max is 9
+
+ 78%|███████▊  | 493/630 [10:46<02:27,  1.08s/it]Average Top K is 5.349609375, max is 9
+
+ 78%|███████▊  | 494/630 [10:47<02:26,  1.07s/it]Average Top K is 5.41845703125, max is 9
+
+ 79%|███████▊  | 495/630 [10:48<02:24,  1.07s/it]Average Top K is 5.405029296875, max is 9
+
+ 79%|███████▊  | 496/630 [10:49<02:23,  1.07s/it]Average Top K is 5.367431640625, max is 9
+
+ 79%|███████▉  | 497/630 [10:51<02:22,  1.07s/it]Average Top K is 5.407470703125, max is 9
+
+ 79%|███████▉  | 498/630 [10:52<02:21,  1.07s/it]Average Top K is 5.297607421875, max is 9
+
+ 79%|███████▉  | 499/630 [10:53<02:20,  1.07s/it]Average Top K is 5.3271484375, max is 9
+
+ 79%|███████▉  | 500/630 [10:54<02:19,  1.07s/it]Average Top K is 5.36572265625, max is 9
+
+ 80%|███████▉  | 501/630 [10:55<02:18,  1.07s/it]Average Top K is 5.399169921875, max is 9
+
+ 80%|███████▉  | 502/630 [10:56<02:17,  1.07s/it]Average Top K is 5.399658203125, max is 9
+
+ 80%|███████▉  | 503/630 [10:57<02:16,  1.07s/it]Average Top K is 5.363542079925537, max is 9
+
+ 80%|████████  | 504/630 [10:57<01:50,  1.14it/s]Average Top K is 5.279296875, max is 9
+Average Top K is 5.3798828125, max is 8
+Average Top K is 5.48828125, max is 8
+Average Top K is 5.3427734375, max is 9
+Average Top K is 5.3427734375, max is 8
+Average Top K is 5.39453125, max is 9
+Average Top K is 5.3486328125, max is 9
+Average Top K is 5.49609375, max is 8
+Average Top K is 5.2890625, max is 8
+Average Top K is 5.3544921875, max is 9
+Average Top K is 5.2373046875, max is 9
+Average Top K is 5.3681640625, max is 8
+Average Top K is 5.2158203125, max is 8
+Average Top K is 5.30078125, max is 9
+Average Top K is 5.267708778381348, max is 8
+Average Top K is 5.3740234375, max is 8
+Average Top K is 5.2998046875, max is 9
+Average Top K is 5.3095703125, max is 8
+Average Top K is 5.353515625, max is 9
+Average Top K is 5.236328125, max is 8
+Average Top K is 5.44140625, max is 9
+Average Top K is 5.408333778381348, max is 9
+Average Top K is 5.189453125, max is 8
+Average Top K is 5.1279296875, max is 8
+Average Top K is 5.4375, max is 8
+Average Top K is 5.2333984375, max is 9
+Average Top K is 5.3271484375, max is 9
+Average Top K is 5.3173828125, max is 9
+Average Top K is 5.3984375, max is 9
+Average Top K is 5.3369140625, max is 9
+Average Top K is 5.306640625, max is 9
+Average Top K is 5.3349609375, max is 9
+Average Top K is 5.3828125, max is 8
+Average Top K is 5.2607421875, max is 9
+Average Top K is 5.208984375, max is 9
+Average Top K is 5.330078125, max is 8
+Average Top K is 5.139423370361328, max is 8
+Average Top K is 5.2568359375, max is 9
+Average Top K is 5.349431991577148, max is 9
+Average Top K is 5.4482421875, max is 9
+Average Top K is 5.3125, max is 8
+Average Top K is 5.314453125, max is 8
+Average Top K is 5.2526044845581055, max is 8
+Average Top K is 5.3359375, max is 9
+Average Top K is 5.348958492279053, max is 8
+Average Top K is 5.376562595367432, max is 8
+Average Top K is 5.306920051574707, max is 9
+Average Top K is 5.2001953125, max is 9
+Average Top K is 5.42578125, max is 9
+Average Top K is 5.3642578125, max is 9
+Average Top K is 5.2734375, max is 9
+Average Top K is 5.212890625, max is 8
+Average Top K is 5.2177734375, max is 9
+Average Top K is 5.193359375, max is 9
+Average Top K is 5.3359375, max is 8
+Average Top K is 5.205078125, max is 8
+Average Top K is 5.2529296875, max is 9
+Average Top K is 5.390625, max is 9
+Average Top K is 5.2841796875, max is 9
+Average Top K is 5.2760419845581055, max is 9
+Average Top K is 5.3056640625, max is 9
+Average Top K is 5.3134765625, max is 8
+Average Top K is 5.5546875, max is 8
+Average Top K is 5.3916015625, max is 9
+Average Top K is 5.302556991577148, max is 9
+Average Top K is 5.408203125, max is 9
+Average Top K is 5.3583984375, max is 8
+Average Top K is 5.41015625, max is 9
+Average Top K is 5.376953125, max is 9
+Average Top K is 5.2294921875, max is 9
+Average Top K is 5.294921875, max is 9
+Average Top K is 5.369140625, max is 8
+Average Top K is 5.373046875, max is 9
+Average Top K is 5.4776787757873535, max is 9
+Average Top K is 5.419921875, max is 9
+Average Top K is 5.333984375, max is 9
+Average Top K is 5.345703125, max is 9
+Average Top K is 5.46875, max is 8
+Average Top K is 5.490234375, max is 9
+Average Top K is 5.230113983154297, max is 9
+Average Top K is 5.314453125, max is 9
+Average Top K is 5.32932710647583, max is 9
+Average Top K is 5.3955078125, max is 9
+Average Top K is 5.489583492279053, max is 9
+Average Top K is 5.25390625, max is 9
+Average Top K is 5.349609375, max is 9
+Average Top K is 5.263392925262451, max is 8
+Average Top K is 5.2431640625, max is 9
+Average Top K is 5.3212890625, max is 8
+Average Top K is 5.369140625, max is 9
+Average Top K is 5.246875286102295, max is 9
+Average Top K is 5.326171875, max is 9
+Average Top K is 5.20703125, max is 9
+Average Top K is 5.2919921875, max is 9
+Average Top K is 5.29807710647583, max is 9
+Average Top K is 5.310546875, max is 8
+Average Top K is 5.4267578125, max is 9
+Average Top K is 5.267187595367432, max is 9
+EPOCH_RESULT {"epoch": 8, "optimizer_step": 504, "train_examples_seen": 1992, "train_task_loss": 0.025784974955171944, "train_weighted_aux_loss": 0.00887245320935685, "train_total_loss": 0.03465742854229418, "val_task_loss": 1.0609400866022072, "active_experts": {"10": 9}, "peak_vram_gib": 15.395755767822266, "accuracy": 0.7650602409638554, "fold_val_selection_score": 0.7650602409638554, "holdout_split": "validation", "holdout_examples": 277, "holdout_task_loss": 1.3301286559672993, "holdout_accuracy": 0.7003610108303249, "router_W_norm": 3.5550963449634745, "router_W_relative_change": 0.009357170121629121, "router_grad_norm_mean": 0.021041831058188038, "epoch_seconds": 84.02096801300104}
+Average Top K is 5.33642578125, max is 9
+
+ 80%|████████  | 505/630 [11:15<12:23,  5.95s/it]Average Top K is 5.35009765625, max is 9
+
+ 80%|████████  | 506/630 [11:16<09:15,  4.48s/it]Average Top K is 5.341552734375, max is 9
+
+ 80%|████████  | 507/630 [11:17<07:05,  3.46s/it]Average Top K is 5.293701171875, max is 9
+
+ 81%|████████  | 508/630 [11:18<05:34,  2.74s/it]Average Top K is 5.35546875, max is 9
+
+ 81%|████████  | 509/630 [11:19<04:31,  2.24s/it]Average Top K is 5.381103515625, max is 9
+
+ 81%|████████  | 510/630 [11:21<03:47,  1.89s/it]Average Top K is 5.341552734375, max is 9
+
+ 81%|████████  | 511/630 [11:22<03:16,  1.65s/it]Average Top K is 5.466796875, max is 9
+
+ 81%|████████▏ | 512/630 [11:23<02:54,  1.48s/it]Average Top K is 5.3134765625, max is 9
+
+ 81%|████████▏ | 513/630 [11:24<02:38,  1.36s/it]Average Top K is 5.338623046875, max is 9
+
+ 82%|████████▏ | 514/630 [11:25<02:27,  1.27s/it]Average Top K is 5.359619140625, max is 9
+
+ 82%|████████▏ | 515/630 [11:26<02:19,  1.21s/it]Average Top K is 5.317626953125, max is 9
+
+ 82%|████████▏ | 516/630 [11:27<02:13,  1.17s/it]Average Top K is 5.364990234375, max is 9
+
+ 82%|████████▏ | 517/630 [11:28<02:09,  1.14s/it]Average Top K is 5.330810546875, max is 9
+
+ 82%|████████▏ | 518/630 [11:29<02:05,  1.12s/it]Average Top K is 5.36328125, max is 9
+
+ 82%|████████▏ | 519/630 [11:30<02:02,  1.11s/it]Average Top K is 5.251220703125, max is 9
+
+ 83%|████████▎ | 520/630 [11:31<02:00,  1.10s/it]Average Top K is 5.263671875, max is 9
+
+ 83%|████████▎ | 521/630 [11:32<01:58,  1.09s/it]Average Top K is 5.32958984375, max is 9
+
+ 83%|████████▎ | 522/630 [11:33<01:57,  1.09s/it]Average Top K is 5.37353515625, max is 9
+
+ 83%|████████▎ | 523/630 [11:34<01:55,  1.08s/it]Average Top K is 5.28662109375, max is 9
+
+ 83%|████████▎ | 524/630 [11:36<01:54,  1.08s/it]Average Top K is 5.30224609375, max is 9
+
+ 83%|████████▎ | 525/630 [11:37<01:58,  1.13s/it]Average Top K is 5.401611328125, max is 9
+
+ 83%|████████▎ | 526/630 [11:38<01:55,  1.11s/it]Average Top K is 5.361328125, max is 9
+
+ 84%|████████▎ | 527/630 [11:39<01:53,  1.10s/it]Average Top K is 5.424072265625, max is 9
+
+ 84%|████████▍ | 528/630 [11:40<01:51,  1.09s/it]Average Top K is 5.3330078125, max is 9
+
+ 84%|████████▍ | 529/630 [11:41<01:49,  1.09s/it]Average Top K is 5.297607421875, max is 9
+
+ 84%|████████▍ | 530/630 [11:42<01:48,  1.08s/it]Average Top K is 5.353759765625, max is 9
+
+ 84%|████████▍ | 531/630 [11:43<01:46,  1.08s/it]Average Top K is 5.334228515625, max is 9
+
+ 84%|████████▍ | 532/630 [11:44<01:45,  1.08s/it]Average Top K is 5.420654296875, max is 9
+
+ 85%|████████▍ | 533/630 [11:45<01:44,  1.08s/it]Average Top K is 5.397705078125, max is 9
+
+ 85%|████████▍ | 534/630 [11:46<01:43,  1.08s/it]Average Top K is 5.3515625, max is 9
+
+ 85%|████████▍ | 535/630 [11:48<01:42,  1.08s/it]Average Top K is 5.338623046875, max is 9
+
+ 85%|████████▌ | 536/630 [11:49<01:41,  1.08s/it]Average Top K is 5.368408203125, max is 9
+
+ 85%|████████▌ | 537/630 [11:50<01:40,  1.08s/it]Average Top K is 5.4033203125, max is 9
+
+ 85%|████████▌ | 538/630 [11:51<01:39,  1.08s/it]Average Top K is 5.385498046875, max is 9
+
+ 86%|████████▌ | 539/630 [11:52<01:38,  1.08s/it]Average Top K is 5.36376953125, max is 9
+
+ 86%|████████▌ | 540/630 [11:53<01:37,  1.08s/it]Average Top K is 5.381103515625, max is 9
+
+ 86%|████████▌ | 541/630 [11:54<01:35,  1.08s/it]Average Top K is 5.346435546875, max is 9
+
+ 86%|████████▌ | 542/630 [11:55<01:34,  1.08s/it]Average Top K is 5.360595703125, max is 9
+
+ 86%|████████▌ | 543/630 [11:56<01:33,  1.08s/it]Average Top K is 5.3271484375, max is 9
+
+ 86%|████████▋ | 544/630 [11:57<01:32,  1.08s/it]Average Top K is 5.402587890625, max is 9
+
+ 87%|████████▋ | 545/630 [11:58<01:31,  1.08s/it]Average Top K is 5.30224609375, max is 9
+
+ 87%|████████▋ | 546/630 [11:59<01:30,  1.08s/it]Average Top K is 5.36474609375, max is 9
+
+ 87%|████████▋ | 547/630 [12:00<01:29,  1.08s/it]Average Top K is 5.31689453125, max is 9
+
+ 87%|████████▋ | 548/630 [12:02<01:28,  1.08s/it]Average Top K is 5.351806640625, max is 9
+
+ 87%|████████▋ | 549/630 [12:03<01:27,  1.08s/it]Average Top K is 5.4033203125, max is 9
+
+ 87%|████████▋ | 550/630 [12:04<01:29,  1.12s/it]Average Top K is 5.425048828125, max is 9
+
+ 87%|████████▋ | 551/630 [12:05<01:27,  1.11s/it]Average Top K is 5.376953125, max is 9
+
+ 88%|████████▊ | 552/630 [12:06<01:25,  1.10s/it]Adaptive update: From 9 experts -> 9 experts
+Average Top K is 5.37255859375, max is 9
+
+ 88%|████████▊ | 553/630 [12:07<01:23,  1.09s/it]Average Top K is 5.337890625, max is 9
+
+ 88%|████████▊ | 554/630 [12:08<01:22,  1.09s/it]Average Top K is 5.336669921875, max is 9
+
+ 88%|████████▊ | 555/630 [12:09<01:21,  1.08s/it]Average Top K is 5.328125, max is 9
+
+ 88%|████████▊ | 556/630 [12:10<01:19,  1.08s/it]Average Top K is 5.434814453125, max is 9
+
+ 88%|████████▊ | 557/630 [12:11<01:18,  1.08s/it]Average Top K is 5.332763671875, max is 9
+
+ 89%|████████▊ | 558/630 [12:12<01:17,  1.08s/it]Average Top K is 5.33935546875, max is 9
+
+ 89%|████████▊ | 559/630 [12:14<01:17,  1.09s/it]Average Top K is 5.32666015625, max is 9
+
+ 89%|████████▉ | 560/630 [12:15<01:15,  1.08s/it]Average Top K is 5.3837890625, max is 9
+
+ 89%|████████▉ | 561/630 [12:16<01:14,  1.08s/it]Average Top K is 5.366455078125, max is 9
+
+ 89%|████████▉ | 562/630 [12:17<01:13,  1.08s/it]Average Top K is 5.325927734375, max is 9
+
+ 89%|████████▉ | 563/630 [12:18<01:12,  1.08s/it]Average Top K is 5.3994140625, max is 9
+
+ 90%|████████▉ | 564/630 [12:19<01:11,  1.08s/it]Average Top K is 5.40087890625, max is 9
+
+ 90%|████████▉ | 565/630 [12:20<01:09,  1.08s/it]Average Top K is 5.299072265625, max is 9
+
+ 90%|████████▉ | 566/630 [12:21<01:08,  1.07s/it]Average Top K is 5.427734375, max is 9
+
+ 90%|█████████ | 567/630 [12:22<00:55,  1.13it/s]Average Top K is 5.291015625, max is 9
+Average Top K is 5.380859375, max is 8
+Average Top K is 5.4951171875, max is 8
+Average Top K is 5.3505859375, max is 9
+Average Top K is 5.359375, max is 8
+Average Top K is 5.4033203125, max is 9
+Average Top K is 5.34765625, max is 9
+Average Top K is 5.51171875, max is 8
+Average Top K is 5.30078125, max is 8
+Average Top K is 5.365234375, max is 9
+Average Top K is 5.2451171875, max is 9
+Average Top K is 5.37109375, max is 8
+Average Top K is 5.21875, max is 8
+Average Top K is 5.3056640625, max is 9
+Average Top K is 5.280208587646484, max is 8
+Average Top K is 5.3818359375, max is 8
+Average Top K is 5.2978515625, max is 8
+Average Top K is 5.3134765625, max is 8
+Average Top K is 5.37109375, max is 9
+Average Top K is 5.24609375, max is 8
+Average Top K is 5.4541015625, max is 9
+Average Top K is 5.418750286102295, max is 9
+Average Top K is 5.1875, max is 8
+Average Top K is 5.13671875, max is 8
+Average Top K is 5.455078125, max is 8
+Average Top K is 5.244140625, max is 9
+Average Top K is 5.34375, max is 9
+Average Top K is 5.328125, max is 9
+Average Top K is 5.4052734375, max is 9
+Average Top K is 5.3564453125, max is 9
+Average Top K is 5.310546875, max is 9
+Average Top K is 5.3408203125, max is 9
+Average Top K is 5.3994140625, max is 8
+Average Top K is 5.265625, max is 9
+Average Top K is 5.2197265625, max is 9
+Average Top K is 5.3330078125, max is 8
+Average Top K is 5.140625, max is 8
+Average Top K is 5.26953125, max is 9
+Average Top K is 5.356534481048584, max is 9
+Average Top K is 5.45703125, max is 9
+Average Top K is 5.3095703125, max is 8
+Average Top K is 5.3134765625, max is 8
+Average Top K is 5.2565107345581055, max is 8
+Average Top K is 5.341796875, max is 9
+Average Top K is 5.347222328186035, max is 8
+Average Top K is 5.3828125, max is 8
+Average Top K is 5.3203125, max is 9
+Average Top K is 5.2158203125, max is 9
+Average Top K is 5.42578125, max is 9
+Average Top K is 5.3681640625, max is 9
+Average Top K is 5.2822265625, max is 9
+Average Top K is 5.2177734375, max is 8
+Average Top K is 5.2236328125, max is 9
+Average Top K is 5.20703125, max is 9
+Average Top K is 5.345703125, max is 8
+Average Top K is 5.20703125, max is 8
+Average Top K is 5.2578125, max is 9
+Average Top K is 5.408203125, max is 9
+Average Top K is 5.29296875, max is 9
+Average Top K is 5.281250476837158, max is 9
+Average Top K is 5.302734375, max is 8
+Average Top K is 5.3212890625, max is 8
+Average Top K is 5.5703125, max is 8
+Average Top K is 5.3984375, max is 9
+Average Top K is 5.305397987365723, max is 9
+Average Top K is 5.4072265625, max is 9
+Average Top K is 5.3583984375, max is 8
+Average Top K is 5.416015625, max is 9
+Average Top K is 5.3857421875, max is 9
+Average Top K is 5.248046875, max is 9
+Average Top K is 5.30859375, max is 9
+Average Top K is 5.3779296875, max is 8
+Average Top K is 5.38671875, max is 9
+Average Top K is 5.486607551574707, max is 9
+Average Top K is 5.4365234375, max is 9
+Average Top K is 5.3427734375, max is 9
+Average Top K is 5.359375, max is 9
+Average Top K is 5.4912109375, max is 8
+Average Top K is 5.4951171875, max is 9
+Average Top K is 5.231534481048584, max is 9
+Average Top K is 5.3203125, max is 9
+Average Top K is 5.34495210647583, max is 9
+Average Top K is 5.404296875, max is 9
+Average Top K is 5.498263835906982, max is 9
+Average Top K is 5.2666015625, max is 9
+Average Top K is 5.34375, max is 9
+Average Top K is 5.275670051574707, max is 8
+Average Top K is 5.251953125, max is 9
+Average Top K is 5.3232421875, max is 9
+Average Top K is 5.3779296875, max is 9
+Average Top K is 5.259375095367432, max is 9
+Average Top K is 5.3447265625, max is 9
+Average Top K is 5.2080078125, max is 9
+Average Top K is 5.2978515625, max is 9
+Average Top K is 5.305288791656494, max is 9
+Average Top K is 5.322265625, max is 8
+Average Top K is 5.43359375, max is 9
+Average Top K is 5.276562690734863, max is 9
+EPOCH_RESULT {"epoch": 9, "optimizer_step": 567, "train_examples_seen": 1992, "train_task_loss": 0.013161740628591025, "train_weighted_aux_loss": 0.008826999162065696, "train_total_loss": 0.021988734662772184, "val_task_loss": 1.1531867459117169, "active_experts": {"10": 9}, "peak_vram_gib": 15.395755767822266, "accuracy": 0.748995983935743, "fold_val_selection_score": 0.748995983935743, "holdout_split": "validation", "holdout_examples": 277, "holdout_task_loss": 1.4556872681159836, "holdout_accuracy": 0.6931407942238267, "router_W_norm": 3.542743040589869, "router_W_relative_change": 0.005707305270199814, "router_grad_norm_mean": 0.02111728695504707, "epoch_seconds": 83.99323179099883}
+Average Top K is 5.390869140625, max is 9
+
+ 90%|█████████ | 568/630 [12:39<06:06,  5.90s/it]Average Top K is 5.32421875, max is 9
+
+ 90%|█████████ | 569/630 [12:40<04:31,  4.45s/it]Average Top K is 5.25048828125, max is 9
+
+ 90%|█████████ | 570/630 [12:41<03:26,  3.44s/it]Average Top K is 5.37841796875, max is 9
+
+ 91%|█████████ | 571/630 [12:42<02:41,  2.73s/it]Average Top K is 5.408203125, max is 9
+
+ 91%|█████████ | 572/630 [12:44<02:12,  2.28s/it]Average Top K is 5.3671875, max is 9
+
+ 91%|█████████ | 573/630 [12:45<01:49,  1.92s/it]Average Top K is 5.422119140625, max is 9
+
+ 91%|█████████ | 574/630 [12:46<01:33,  1.67s/it]Average Top K is 5.395263671875, max is 9
+
+ 91%|█████████▏| 575/630 [12:47<01:21,  1.49s/it]Average Top K is 5.386962890625, max is 9
+
+ 91%|█████████▏| 576/630 [12:48<01:13,  1.36s/it]Average Top K is 5.361083984375, max is 9
+
+ 92%|█████████▏| 577/630 [12:49<01:07,  1.28s/it]Average Top K is 5.36181640625, max is 9
+
+ 92%|█████████▏| 578/630 [12:50<01:03,  1.22s/it]Average Top K is 5.41162109375, max is 9
+
+ 92%|█████████▏| 579/630 [12:51<00:59,  1.18s/it]Average Top K is 5.390625, max is 9
+
+ 92%|█████████▏| 580/630 [12:52<00:57,  1.15s/it]Average Top K is 5.329345703125, max is 9
+
+ 92%|█████████▏| 581/630 [12:53<00:55,  1.12s/it]Average Top K is 5.3125, max is 9
+
+ 92%|█████████▏| 582/630 [12:54<00:53,  1.11s/it]Average Top K is 5.371826171875, max is 9
+
+ 93%|█████████▎| 583/630 [12:55<00:51,  1.10s/it]Average Top K is 5.35546875, max is 9
+
+ 93%|█████████▎| 584/630 [12:57<00:50,  1.09s/it]Average Top K is 5.3291015625, max is 9
+
+ 93%|█████████▎| 585/630 [12:58<00:48,  1.09s/it]Average Top K is 5.389892578125, max is 9
+
+ 93%|█████████▎| 586/630 [12:59<00:47,  1.08s/it]Average Top K is 5.3388671875, max is 9
+
+ 93%|█████████▎| 587/630 [13:00<00:46,  1.08s/it]Average Top K is 5.375, max is 9
+
+ 93%|█████████▎| 588/630 [13:01<00:45,  1.08s/it]Average Top K is 5.41259765625, max is 9
+
+ 93%|█████████▎| 589/630 [13:02<00:44,  1.08s/it]Average Top K is 5.2861328125, max is 9
+
+ 94%|█████████▎| 590/630 [13:03<00:43,  1.08s/it]Average Top K is 5.272216796875, max is 9
+
+ 94%|█████████▍| 591/630 [13:04<00:42,  1.08s/it]Average Top K is 5.406005859375, max is 9
+
+ 94%|█████████▍| 592/630 [13:05<00:41,  1.08s/it]Average Top K is 5.331298828125, max is 9
+
+ 94%|█████████▍| 593/630 [13:06<00:39,  1.08s/it]Average Top K is 5.385009765625, max is 9
+
+ 94%|█████████▍| 594/630 [13:07<00:38,  1.08s/it]Average Top K is 5.32666015625, max is 9
+
+ 94%|█████████▍| 595/630 [13:08<00:37,  1.08s/it]Average Top K is 5.387939453125, max is 9
+
+ 95%|█████████▍| 596/630 [13:09<00:36,  1.08s/it]Average Top K is 5.354248046875, max is 9
+
+ 95%|█████████▍| 597/630 [13:11<00:35,  1.08s/it]Average Top K is 5.33056640625, max is 9
+
+ 95%|█████████▍| 598/630 [13:12<00:35,  1.12s/it]Average Top K is 5.322021484375, max is 8
+
+ 95%|█████████▌| 599/630 [13:13<00:34,  1.11s/it]Average Top K is 5.396240234375, max is 9
+
+ 95%|█████████▌| 600/630 [13:14<00:32,  1.10s/it]Average Top K is 5.306884765625, max is 9
+
+ 95%|█████████▌| 601/630 [13:15<00:31,  1.09s/it]Average Top K is 5.3857421875, max is 9
+
+ 96%|█████████▌| 602/630 [13:16<00:30,  1.09s/it]Average Top K is 5.385986328125, max is 9
+
+ 96%|█████████▌| 603/630 [13:17<00:29,  1.09s/it]Average Top K is 5.397705078125, max is 9
+
+ 96%|█████████▌| 604/630 [13:18<00:28,  1.09s/it]Average Top K is 5.36865234375, max is 9
+
+ 96%|█████████▌| 605/630 [13:19<00:27,  1.09s/it]Average Top K is 5.3759765625, max is 9
+
+ 96%|█████████▌| 606/630 [13:20<00:25,  1.08s/it]Average Top K is 5.360595703125, max is 9
+
+ 96%|█████████▋| 607/630 [13:21<00:24,  1.08s/it]Average Top K is 5.37939453125, max is 9
+
+ 97%|█████████▋| 608/630 [13:23<00:23,  1.08s/it]Average Top K is 5.400146484375, max is 9
+
+ 97%|█████████▋| 609/630 [13:24<00:22,  1.08s/it]Average Top K is 5.409423828125, max is 9
+
+ 97%|█████████▋| 610/630 [13:25<00:21,  1.08s/it]Average Top K is 5.378662109375, max is 9
+
+ 97%|█████████▋| 611/630 [13:26<00:20,  1.08s/it]Average Top K is 5.374755859375, max is 9
+
+ 97%|█████████▋| 612/630 [13:27<00:19,  1.08s/it]Average Top K is 5.36181640625, max is 9
+
+ 97%|█████████▋| 613/630 [13:28<00:18,  1.08s/it]Average Top K is 5.307373046875, max is 9
+
+ 97%|█████████▋| 614/630 [13:29<00:17,  1.08s/it]Average Top K is 5.34326171875, max is 9
+
+ 98%|█████████▊| 615/630 [13:30<00:16,  1.08s/it]Adaptive update: From 9 experts -> 9 experts
+Average Top K is 5.400390625, max is 9
+
+ 98%|█████████▊| 616/630 [13:31<00:15,  1.08s/it]Average Top K is 5.355712890625, max is 9
+
+ 98%|█████████▊| 617/630 [13:32<00:14,  1.08s/it]Average Top K is 5.346435546875, max is 9
+
+ 98%|█████████▊| 618/630 [13:33<00:12,  1.08s/it]Average Top K is 5.285400390625, max is 9
+
+ 98%|█████████▊| 619/630 [13:34<00:11,  1.08s/it]Average Top K is 5.3740234375, max is 9
+
+ 98%|█████████▊| 620/630 [13:35<00:10,  1.08s/it]Average Top K is 5.395751953125, max is 9
+
+ 99%|█████████▊| 621/630 [13:37<00:09,  1.08s/it]Average Top K is 5.361572265625, max is 9
+
+ 99%|█████████▊| 622/630 [13:38<00:09,  1.13s/it]Average Top K is 5.29541015625, max is 9
+
+ 99%|█████████▉| 623/630 [13:39<00:07,  1.11s/it]Average Top K is 5.341796875, max is 9
+
+ 99%|█████████▉| 624/630 [13:40<00:06,  1.10s/it]Average Top K is 5.310791015625, max is 9
+
+ 99%|█████████▉| 625/630 [13:41<00:05,  1.10s/it]Average Top K is 5.338623046875, max is 9
+
+ 99%|█████████▉| 626/630 [13:42<00:04,  1.09s/it]Average Top K is 5.323974609375, max is 9
+
+100%|█████████▉| 627/630 [13:43<00:03,  1.09s/it]Average Top K is 5.366943359375, max is 9
+
+100%|█████████▉| 628/630 [13:44<00:02,  1.08s/it]Average Top K is 5.341796875, max is 9
+
+100%|█████████▉| 629/630 [13:45<00:01,  1.08s/it]Average Top K is 5.318359375, max is 9
+
+100%|██████████| 630/630 [13:46<00:00,  1.13it/s]Average Top K is 5.2958984375, max is 9
+Average Top K is 5.3828125, max is 8
+Average Top K is 5.494140625, max is 8
+Average Top K is 5.345703125, max is 9
+Average Top K is 5.357421875, max is 8
+Average Top K is 5.4072265625, max is 9
+Average Top K is 5.3486328125, max is 9
+Average Top K is 5.4921875, max is 8
+Average Top K is 5.30078125, max is 8
+Average Top K is 5.3544921875, max is 9
+Average Top K is 5.2451171875, max is 9
+Average Top K is 5.380859375, max is 8
+Average Top K is 5.2236328125, max is 8
+Average Top K is 5.3115234375, max is 9
+Average Top K is 5.284375190734863, max is 8
+Average Top K is 5.376953125, max is 8
+Average Top K is 5.296875, max is 8
+Average Top K is 5.314453125, max is 8
+Average Top K is 5.3623046875, max is 9
+Average Top K is 5.23046875, max is 8
+Average Top K is 5.4599609375, max is 9
+Average Top K is 5.410417079925537, max is 9
+Average Top K is 5.185546875, max is 8
+Average Top K is 5.1396484375, max is 8
+Average Top K is 5.443359375, max is 8
+Average Top K is 5.24609375, max is 9
+Average Top K is 5.3310546875, max is 9
+Average Top K is 5.3212890625, max is 9
+Average Top K is 5.4091796875, max is 9
+Average Top K is 5.3564453125, max is 9
+Average Top K is 5.3046875, max is 9
+Average Top K is 5.3310546875, max is 9
+Average Top K is 5.3955078125, max is 8
+Average Top K is 5.263671875, max is 9
+Average Top K is 5.2158203125, max is 9
+Average Top K is 5.33203125, max is 8
+Average Top K is 5.146634578704834, max is 8
+Average Top K is 5.26953125, max is 8
+Average Top K is 5.35369348526001, max is 9
+Average Top K is 5.4580078125, max is 9
+Average Top K is 5.31640625, max is 8
+Average Top K is 5.3125, max is 8
+Average Top K is 5.2526044845581055, max is 8
+Average Top K is 5.3408203125, max is 9
+Average Top K is 5.342013835906982, max is 8
+Average Top K is 5.373437404632568, max is 8
+Average Top K is 5.318080425262451, max is 8
+Average Top K is 5.2119140625, max is 9
+Average Top K is 5.427734375, max is 9
+Average Top K is 5.3681640625, max is 9
+Average Top K is 5.2890625, max is 9
+Average Top K is 5.2216796875, max is 8
+Average Top K is 5.2236328125, max is 9
+Average Top K is 5.20703125, max is 9
+Average Top K is 5.3369140625, max is 8
+Average Top K is 5.203125, max is 8
+Average Top K is 5.2587890625, max is 9
+Average Top K is 5.404296875, max is 9
+Average Top K is 5.294921875, max is 9
+Average Top K is 5.292708396911621, max is 9
+Average Top K is 5.306640625, max is 8
+Average Top K is 5.328125, max is 8
+Average Top K is 5.578125, max is 8
+Average Top K is 5.40234375, max is 9
+Average Top K is 5.305397987365723, max is 9
+Average Top K is 5.40625, max is 9
+Average Top K is 5.3515625, max is 8
+Average Top K is 5.4169921875, max is 9
+Average Top K is 5.3759765625, max is 9
+Average Top K is 5.2412109375, max is 9
+Average Top K is 5.296875, max is 9
+Average Top K is 5.3798828125, max is 8
+Average Top K is 5.3837890625, max is 9
+Average Top K is 5.473214626312256, max is 9
+Average Top K is 5.4287109375, max is 9
+Average Top K is 5.341796875, max is 9
+Average Top K is 5.34375, max is 9
+Average Top K is 5.4794921875, max is 8
+Average Top K is 5.494140625, max is 9
+Average Top K is 5.237215995788574, max is 9
+Average Top K is 5.3193359375, max is 9
+Average Top K is 5.338942527770996, max is 9
+Average Top K is 5.4091796875, max is 9
+Average Top K is 5.493055820465088, max is 9
+Average Top K is 5.2578125, max is 9
+Average Top K is 5.3408203125, max is 9
+Average Top K is 5.268973350524902, max is 8
+Average Top K is 5.2578125, max is 9
+Average Top K is 5.32421875, max is 8
+Average Top K is 5.373046875, max is 9
+Average Top K is 5.258333683013916, max is 9
+Average Top K is 5.345703125, max is 9
+Average Top K is 5.216796875, max is 9
+Average Top K is 5.2822265625, max is 9
+Average Top K is 5.300480842590332, max is 9
+Average Top K is 5.3125, max is 8
+Average Top K is 5.4345703125, max is 9
+Average Top K is 5.2734375, max is 9
+EPOCH_RESULT {"epoch": 10, "optimizer_step": 630, "train_examples_seen": 1992, "train_task_loss": 0.007613330959794991, "train_weighted_aux_loss": 0.008803637069930514, "train_total_loss": 0.0164169671545067, "val_task_loss": 1.1332683721220638, "active_experts": {"10": 9}, "peak_vram_gib": 15.395755767822266, "accuracy": 0.7550200803212851, "fold_val_selection_score": 0.7550200803212851, "holdout_split": "validation", "holdout_examples": 277, "holdout_task_loss": 1.445812197795494, "holdout_accuracy": 0.6859205776173285, "router_W_norm": 3.538342400525898, "router_W_relative_change": 0.0020483288645061024, "router_grad_norm_mean": 0.021071574328423406, "epoch_seconds": 84.28022661999967}
+
+100%|██████████| 630/630 [14:02<00:00,  1.34s/it]
+FOLD_FINISHED {"status": "completed", "mode": "full", "config_hash": "9cd8cc5f1a70653a6a72d75cdd2c43631b599a628c11df5fb6e4f5fd77cc0524", "task": "rte", "fold": 4, "model_seed": 0, "gate_init_seed": 0, "epochs_completed": 10, "selection": "per_fold_best_epoch", "best_epoch": 8, "fold_val_best": {"accuracy": 0.7650602409638554}, "fold_val_last": {"accuracy": 0.7550200803212851}, "holdout_split": "validation", "holdout_examples": 277, "holdout_best": {"accuracy": 0.7003610108303249}, "holdout_last": {"accuracy": 0.6859205776173285}, "total_epoch_seconds": 842.7027818120005, "wall_seconds_this_process": 849.6224034389998, "peak_vram_gib": 15.39577865600586, "run_directory": "/content/drive/MyDrive/dynmoe_project/runs/bs32_k5_955e5b5a5240/seed_0/rte/fold_04/s0_lr3e-05"}

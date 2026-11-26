@@ -1,0 +1,11 @@
+{
+  "selected_epoch": 3,
+  "selected_val_task_loss": 0.4046986448180123,
+  "selected_metrics": {
+    "accuracy": 0.8215258855585831,
+    "f1": 0.8636836628511967
+  },
+  "selection_protocol": "validation_loss_min_delta",
+  "checkpoint_estimated_bytes": 944183380,
+  "checkpoint": null
+}

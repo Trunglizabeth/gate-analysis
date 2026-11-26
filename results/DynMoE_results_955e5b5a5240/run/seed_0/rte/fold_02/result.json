@@ -1,0 +1,30 @@
+{
+  "status": "completed",
+  "mode": "full",
+  "config_hash": "9cd8cc5f1a70653a6a72d75cdd2c43631b599a628c11df5fb6e4f5fd77cc0524",
+  "task": "rte",
+  "fold": 2,
+  "model_seed": 0,
+  "gate_init_seed": 0,
+  "epochs_completed": 10,
+  "selection": "per_fold_best_epoch",
+  "best_epoch": 2,
+  "fold_val_best": {
+    "accuracy": 0.5020080321285141
+  },
+  "fold_val_last": {
+    "accuracy": 0.4979919678714859
+  },
+  "holdout_split": "validation",
+  "holdout_examples": 277,
+  "holdout_best": {
+    "accuracy": 0.5270758122743683
+  },
+  "holdout_last": {
+    "accuracy": 0.4729241877256318
+  },
+  "total_epoch_seconds": 842.5926533240017,
+  "wall_seconds_this_process": 849.5124630869996,
+  "peak_vram_gib": 15.39682388305664,
+  "run_directory": "/content/drive/MyDrive/dynmoe_project/runs/bs32_k5_955e5b5a5240/seed_0/rte/fold_02/s0_lr3e-05"
+}

@@ -1,0 +1,244 @@
+Collecting numpy==1.26.4
+  Downloading numpy-1.26.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting transformers==4.31.0
+  Downloading transformers-4.31.0-py3-none-any.whl.metadata (116 kB)
+Collecting huggingface-hub==0.24.7
+  Downloading huggingface_hub-0.24.7-py3-none-any.whl.metadata (13 kB)
+Collecting datasets==2.21.0
+  Downloading datasets-2.21.0-py3-none-any.whl.metadata (21 kB)
+Collecting evaluate==0.4.3
+  Downloading evaluate-0.4.3-py3-none-any.whl.metadata (9.2 kB)
+Collecting accelerate==0.21.0
+  Downloading accelerate-0.21.0-py3-none-any.whl.metadata (17 kB)
+Collecting pyarrow==17.0.0
+  Downloading pyarrow-17.0.0-cp310-cp310-manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+Collecting scikit-learn==1.5.2
+  Downloading scikit_learn-1.5.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (13 kB)
+Collecting scipy==1.14.1
+  Downloading scipy-1.14.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (60 kB)
+Collecting tensorboard==2.17.1
+  Downloading tensorboard-2.17.1-py3-none-any.whl.metadata (1.6 kB)
+Collecting k-means-constrained==0.7.3
+  Downloading k_means_constrained-0.7.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+Collecting ortools==9.10.4067
+  Downloading ortools-9.10.4067-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.9 kB)
+Collecting setuptools==75.1.0
+  Downloading setuptools-75.1.0-py3-none-any.whl.metadata (6.9 kB)
+Collecting matplotlib==3.9.2
+  Downloading matplotlib-3.9.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+Requirement already satisfied: wheel in ./dynmoe_local/env_py310/lib/python3.10/site-packages (0.48.0)
+Collecting ninja
+  Downloading ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.4 kB)
+Requirement already satisfied: packaging in ./dynmoe_local/env_py310/lib/python3.10/site-packages (26.4)
+Requirement already satisfied: filelock in ./dynmoe_local/env_py310/lib/python3.10/site-packages (from transformers==4.31.0) (4.1.0)
+Collecting pyyaml>=5.1 (from transformers==4.31.0)
+  Downloading pyyaml-6.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting regex!=2019.12.17 (from transformers==4.31.0)
+  Downloading regex-2026.9.29-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+Collecting requests (from transformers==4.31.0)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting tokenizers!=0.11.3,<0.14,>=0.11.1 (from transformers==4.31.0)
+  Downloading tokenizers-0.13.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.7 kB)
+Collecting safetensors>=0.3.1 (from transformers==4.31.0)
+  Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+Collecting tqdm>=4.27 (from transformers==4.31.0)
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Requirement already satisfied: fsspec>=2023.5.0 in ./dynmoe_local/env_py310/lib/python3.10/site-packages (from huggingface-hub==0.24.7) (2026.9.0)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in ./dynmoe_local/env_py310/lib/python3.10/site-packages (from huggingface-hub==0.24.7) (4.16.0)
+Collecting dill<0.3.9,>=0.3.0 (from datasets==2.21.0)
+  Downloading dill-0.3.8-py3-none-any.whl.metadata (10 kB)
+Collecting pandas (from datasets==2.21.0)
+  Downloading pandas-2.3.3-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (91 kB)
+Collecting xxhash (from datasets==2.21.0)
+  Downloading xxhash-4.1.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+Collecting multiprocess (from datasets==2.21.0)
+  Downloading multiprocess-0.70.19-py310-none-any.whl.metadata (7.5 kB)
+Collecting fsspec>=2023.5.0 (from huggingface-hub==0.24.7)
+  Downloading fsspec-2024.6.1-py3-none-any.whl.metadata (11 kB)
+Collecting aiohttp (from datasets==2.21.0)
+  Downloading aiohttp-3.14.5-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting psutil (from accelerate==0.21.0)
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+Requirement already satisfied: torch>=1.10.0 in ./dynmoe_local/env_py310/lib/python3.10/site-packages (from accelerate==0.21.0) (2.9.1+cu130)
+Collecting joblib>=1.2.0 (from scikit-learn==1.5.2)
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting threadpoolctl>=3.1.0 (from scikit-learn==1.5.2)
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting absl-py>=0.4 (from tensorboard==2.17.1)
+  Downloading absl_py-2.5.1-py3-none-any.whl.metadata (3.3 kB)
+Collecting grpcio>=1.48.2 (from tensorboard==2.17.1)
+  Downloading grpcio-1.85.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.8 kB)
+Collecting markdown>=2.6.8 (from tensorboard==2.17.1)
+  Downloading markdown-3.10.3-py3-none-any.whl.metadata (5.1 kB)
+Collecting protobuf!=4.24.0,>=3.19.6 (from tensorboard==2.17.1)
+  Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+Collecting six>1.9 (from tensorboard==2.17.1)
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting tensorboard-data-server<0.8.0,>=0.7.0 (from tensorboard==2.17.1)
+  Downloading tensorboard_data_server-0.7.2-py3-none-manylinux_2_31_x86_64.whl.metadata (1.1 kB)
+Collecting werkzeug>=1.0.1 (from tensorboard==2.17.1)
+  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Collecting immutabledict>=3.0.0 (from ortools==9.10.4067)
+  Downloading immutabledict-4.3.1-py3-none-any.whl.metadata (3.5 kB)
+Collecting contourpy>=1.0.1 (from matplotlib==3.9.2)
+  Downloading contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib==3.9.2)
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.22.0 (from matplotlib==3.9.2)
+  Downloading fonttools-4.65.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (125 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib==3.9.2)
+  Downloading kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl.metadata (5.2 kB)
+Collecting pillow>=8 (from matplotlib==3.9.2)
+  Downloading pillow-12.3.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting pyparsing>=2.3.1 (from matplotlib==3.9.2)
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting python-dateutil>=2.7 (from matplotlib==3.9.2)
+  Downloading python_dateutil-3.0.0-py2.py3-none-any.whl.metadata (8.2 kB)
+Collecting aiohappyeyeballs>=2.5.0 (from aiohttp->datasets==2.21.0)
+  Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting aiosignal>=1.4.0 (from aiohttp->datasets==2.21.0)
+  Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+Collecting async-timeout<6.0,>=4.0 (from aiohttp->datasets==2.21.0)
+  Downloading async_timeout-5.0.1-py3-none-any.whl.metadata (5.1 kB)
+Collecting attrs>=17.3.0 (from aiohttp->datasets==2.21.0)
+  Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting frozenlist>=1.1.1 (from aiohttp->datasets==2.21.0)
+  Downloading frozenlist-1.8.0-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+Collecting multidict<8.0,>=4.5 (from aiohttp->datasets==2.21.0)
+  Downloading multidict-7.1.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.2 kB)
+Collecting propcache>=0.2.0 (from aiohttp->datasets==2.21.0)
+  Downloading propcache-0.5.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+Collecting yarl<2.0,>=1.25.1 (from aiohttp->datasets==2.21.0)
+  Downloading yarl-1.25.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+Collecting idna>=2.0 (from yarl<2.0,>=1.25.1->aiohttp->datasets==2.21.0)
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting cloudpickle>=3.0 (from joblib>=1.2.0->scikit-learn==1.5.2)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting pytz>=2020.1 (from pandas->datasets==2.21.0)
+  Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Collecting tzdata>=2022.7 (from pandas->datasets==2.21.0)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting charset_normalizer<4,>=2 (from requests->transformers==4.31.0)
+  Downloading charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting urllib3<3,>=1.26 (from requests->transformers==4.31.0)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests->transformers==4.31.0)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Requirement already satisfied: sympy>=1.13.3 in ./dynmoe_local/env_py310/lib/python3.10/site-packages (from torch>=1.10.0->accelerate==0.21.0) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in ./dynmoe_local/env_py310/lib/python3.10/site-packages (from torch>=1.10.0->accelerate==0.21.0) (3.4.2)
+Requirement already satisfied: jinja2 in ./dynmoe_local/env_py310/lib/python3.10/site-packages (from torch>=1.10.0->accelerate==0.21.0) (3.1.6)
+Requirement already satisfied: nvidia-cuda-nvrtc==13.0.48 in ./dynmoe_local/env_py310/lib/python3.10/site-packages (from torch>=1.10.0->accelerate==0.21.0) (13.0.48)
+Requirement already satisfied: nvidia-cuda-runtime==13.0.48 in ./dynmoe_local/env_py310/lib/python3.10/site-packages (from torch>=1.10.0->accelerate==0.21.0) (13.0.48)
+Requirement already satisfied: nvidia-cuda-cupti==13.0.48 in ./dynmoe_local/env_py310/lib/python3.10/site-packages (from torch>=1.10.0->accelerate==0.21.0) (13.0.48)
+Requirement already satisfied: nvidia-cudnn-cu13==9.13.0.50 in ./dynmoe_local/env_py310/lib/python3.10/site-packages (from torch>=1.10.0->accelerate==0.21.0) (9.13.0.50)
+Requirement already satisfied: nvidia-cublas==13.0.0.19 in ./dynmoe_local/env_py310/lib/python3.10/site-packages (from torch>=1.10.0->accelerate==0.21.0) (13.0.0.19)
+Requirement already satisfied: nvidia-cufft==12.0.0.15 in ./dynmoe_local/env_py310/lib/python3.10/site-packages (from torch>=1.10.0->accelerate==0.21.0) (12.0.0.15)
+Requirement already satisfied: nvidia-curand==10.4.0.35 in ./dynmoe_local/env_py310/lib/python3.10/site-packages (from torch>=1.10.0->accelerate==0.21.0) (10.4.0.35)
+Requirement already satisfied: nvidia-cusolver==12.0.3.29 in ./dynmoe_local/env_py310/lib/python3.10/site-packages (from torch>=1.10.0->accelerate==0.21.0) (12.0.3.29)
+Requirement already satisfied: nvidia-cusparse==12.6.2.49 in ./dynmoe_local/env_py310/lib/python3.10/site-packages (from torch>=1.10.0->accelerate==0.21.0) (12.6.2.49)
+Requirement already satisfied: nvidia-cusparselt-cu13==0.8.0 in ./dynmoe_local/env_py310/lib/python3.10/site-packages (from torch>=1.10.0->accelerate==0.21.0) (0.8.0)
+Requirement already satisfied: nvidia-nccl-cu13==2.27.7 in ./dynmoe_local/env_py310/lib/python3.10/site-packages (from torch>=1.10.0->accelerate==0.21.0) (2.27.7)
+Requirement already satisfied: nvidia-nvshmem-cu13==3.3.24 in ./dynmoe_local/env_py310/lib/python3.10/site-packages (from torch>=1.10.0->accelerate==0.21.0) (3.3.24)
+Requirement already satisfied: nvidia-nvtx==13.0.39 in ./dynmoe_local/env_py310/lib/python3.10/site-packages (from torch>=1.10.0->accelerate==0.21.0) (13.0.39)
+Requirement already satisfied: nvidia-nvjitlink==13.0.39 in ./dynmoe_local/env_py310/lib/python3.10/site-packages (from torch>=1.10.0->accelerate==0.21.0) (13.0.39)
+Requirement already satisfied: nvidia-cufile==1.15.0.42 in ./dynmoe_local/env_py310/lib/python3.10/site-packages (from torch>=1.10.0->accelerate==0.21.0) (1.15.0.42)
+Requirement already satisfied: triton==3.5.1 in ./dynmoe_local/env_py310/lib/python3.10/site-packages (from torch>=1.10.0->accelerate==0.21.0) (3.5.1)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in ./dynmoe_local/env_py310/lib/python3.10/site-packages (from sympy>=1.13.3->torch>=1.10.0->accelerate==0.21.0) (1.3.0)
+Requirement already satisfied: markupsafe>=2.1.1 in ./dynmoe_local/env_py310/lib/python3.10/site-packages (from werkzeug>=1.0.1->tensorboard==2.17.1) (3.0.3)
+Collecting multiprocess (from datasets==2.21.0)
+  Downloading multiprocess-0.70.18-py310-none-any.whl.metadata (7.5 kB)
+INFO: pip is looking at multiple versions of multiprocess to determine which version is compatible with other requirements. This could take a while.
+  Downloading multiprocess-0.70.17-py310-none-any.whl.metadata (7.2 kB)
+  Downloading multiprocess-0.70.16-py310-none-any.whl.metadata (7.2 kB)
+Downloading numpy-1.26.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.2/18.2 MB 130.5 MB/s  0:00:00
+Downloading transformers-4.31.0-py3-none-any.whl (7.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 164.0 MB/s  0:00:00
+Downloading huggingface_hub-0.24.7-py3-none-any.whl (417 kB)
+Downloading datasets-2.21.0-py3-none-any.whl (527 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 527.3/527.3 kB 26.5 MB/s  0:00:00
+Downloading evaluate-0.4.3-py3-none-any.whl (84 kB)
+Downloading accelerate-0.21.0-py3-none-any.whl (244 kB)
+Downloading pyarrow-17.0.0-cp310-cp310-manylinux_2_28_x86_64.whl (39.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 39.9/39.9 MB 172.2 MB/s  0:00:00
+Downloading scikit_learn-1.5.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.3/13.3 MB 171.1 MB/s  0:00:00
+Downloading scipy-1.14.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (41.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 41.2/41.2 MB 177.8 MB/s  0:00:00
+Downloading tensorboard-2.17.1-py3-none-any.whl (5.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 167.5 MB/s  0:00:00
+Downloading k_means_constrained-0.7.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 6.6 MB/s  0:00:00
+Downloading ortools-9.10.4067-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (26.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 26.7/26.7 MB 144.0 MB/s  0:00:00
+Downloading setuptools-75.1.0-py3-none-any.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 73.0 MB/s  0:00:00
+Downloading matplotlib-3.9.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (8.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.3/8.3 MB 139.0 MB/s  0:00:00
+Downloading dill-0.3.8-py3-none-any.whl (116 kB)
+Downloading fsspec-2024.6.1-py3-none-any.whl (177 kB)
+Downloading tensorboard_data_server-0.7.2-py3-none-manylinux_2_31_x86_64.whl (6.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 168.2 MB/s  0:00:00
+Downloading tokenizers-0.13.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (7.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.8/7.8 MB 173.6 MB/s  0:00:00
+Downloading ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (183 kB)
+Downloading absl_py-2.5.1-py3-none-any.whl (137 kB)
+Downloading aiohttp-3.14.5-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 100.1 MB/s  0:00:00
+Downloading async_timeout-5.0.1-py3-none-any.whl (6.2 kB)
+Downloading multidict-7.1.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (464 kB)
+Downloading yarl-1.25.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (118 kB)
+Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+Downloading contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (325 kB)
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.65.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 149.1 MB/s  0:00:00
+Downloading frozenlist-1.8.0-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (219 kB)
+Downloading grpcio-1.85.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (7.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 133.0 MB/s  0:00:00
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+Downloading immutabledict-4.3.1-py3-none-any.whl (5.0 kB)
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 94.3 MB/s  0:00:00
+Downloading markdown-3.10.3-py3-none-any.whl (110 kB)
+Downloading pandas-2.3.3-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 204.5 MB/s  0:00:00
+Downloading pillow-12.3.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 189.7 MB/s  0:00:00
+Downloading propcache-0.5.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (224 kB)
+Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+Downloading pyyaml-6.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (798 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 798.9/798.9 kB 49.1 MB/s  0:00:00
+Downloading regex-2026.9.29-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (797 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 797.6/797.6 kB 49.6 MB/s  0:00:00
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+Downloading multiprocess-0.70.16-py310-none-any.whl (134 kB)
+Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+Downloading xxhash-4.1.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (459 kB)
+Installing collected packages: tokenizers, pytz, xxhash, werkzeug, urllib3, tzdata, tqdm, threadpoolctl, tensorboard-data-server, six, setuptools, safetensors, regex, pyyaml, pyparsing, psutil, protobuf, propcache, pillow, numpy, ninja, multidict, markdown, kiwisolver, immutabledict, idna, grpcio, fsspec, frozenlist, fonttools, dill, cycler, cloudpickle, charset_normalizer, certifi, attrs, async-timeout, aiohappyeyeballs, absl-py, yarl, tensorboard, scipy, requests, python-dateutil, pyarrow, multiprocess, joblib, contourpy, aiosignal, scikit-learn, pandas, matplotlib, huggingface-hub, aiohttp, transformers, ortools, accelerate, k-means-constrained, datasets, evaluate
+  Attempting uninstall: setuptools
+    Found existing installation: setuptools 84.2.1
+    Uninstalling setuptools-84.2.1:
+      Successfully uninstalled setuptools-84.2.1
+  Attempting uninstall: fsspec
+    Found existing installation: fsspec 2026.9.0
+    Uninstalling fsspec-2026.9.0:
+      Successfully uninstalled fsspec-2026.9.0
+
+Successfully installed absl-py-2.5.1 accelerate-0.21.0 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 async-timeout-5.0.1 attrs-26.1.0 certifi-2026.11.20 charset_normalizer-3.5.3 cloudpickle-3.1.3 contourpy-1.3.2 cycler-0.12.1 datasets-2.21.0 dill-0.3.8 evaluate-0.4.3 fonttools-4.65.0 frozenlist-1.8.0 fsspec-2024.6.1 grpcio-1.85.3 huggingface-hub-0.24.7 idna-3.20 immutabledict-4.3.1 joblib-1.6.0 k-means-constrained-0.7.3 kiwisolver-1.5.1 markdown-3.10.3 matplotlib-3.9.2 multidict-7.1.0 multiprocess-0.70.16 ninja-1.13.2 numpy-1.26.4 ortools-9.10.4067 pandas-2.3.3 pillow-12.3.0 propcache-0.5.4 protobuf-7.36.2 psutil-7.2.2 pyarrow-17.0.0 pyparsing-3.3.3 python-dateutil-3.0.0 pytz-2026.6 pyyaml-6.0.4 regex-2026.9.29 requests-2.34.2 safetensors-0.8.0 scikit-learn-1.5.2 scipy-1.14.1 setuptools-75.1.0 six-1.17.0 tensorboard-2.17.1 tensorboard-data-server-0.7.2 threadpoolctl-3.8.0 tokenizers-0.13.3 tqdm-4.70.1 transformers-4.31.0 tzdata-2026.6 urllib3-2.8.0 werkzeug-3.1.9 xxhash-4.1.0 yarl-1.25.1

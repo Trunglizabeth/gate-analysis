@@ -1,0 +1,12 @@
+{
+  "gate_init": "gaussian",
+  "gate_init_scale": 1.0,
+  "gate_backward": "formula",
+  "eval_k0_rule": "argmax_weight1",
+  "model_seed": 0,
+  "training_rng_reset_to_model_seed": true,
+  "routers": [
+    "bert.encoder.layer.10.mlp.gates.0.sim_matrix"
+  ],
+  "max_column_norm_error": 5.364418029785156e-07
+}

@@ -1,0 +1,15 @@
+epoch 0: 0.49956664236085735
+epoch 0: {'matthews_correlation': 0.5522128400957899}
+
+epoch 1: 0.3177983618988452
+epoch 1: {'matthews_correlation': 0.6233939136381964}
+
+epoch 2: 0.18829867638023498
+epoch 2: {'matthews_correlation': 0.6072532947437502}
+
+epoch 3: 0.10556066407392012
+epoch 3: {'matthews_correlation': 0.5874630756086734}
+
+epoch 4: 0.07307309397583275
+epoch 4: {'matthews_correlation': 0.5919700327278193}
+

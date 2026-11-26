@@ -1,0 +1,164 @@
+{
+  "experiment": {
+    "gate_init": "gaussian",
+    "gate_init_scale": 1.0,
+    "gate_backward": "formula",
+    "eval_k0_rule": "argmax_weight1",
+    "model_name_or_path": "bert-large-cased",
+    "model_revision": "06fa25dc1b6e034e91607fd67c247051ccaeff65",
+    "source_commit": "49272326e794b24bbebe3a9c6df3c079b3dd887b",
+    "tasks": [
+      "mrpc",
+      "cola",
+      "rte"
+    ],
+    "n_splits": 5,
+    "split_seed": 42,
+    "holdout_split": {
+      "mrpc": "test",
+      "cola": "validation",
+      "rte": "validation"
+    },
+    "selection": "validation_loss_min_delta",
+    "batch_size": 32,
+    "eval_batch_size": 8,
+    "gradient_accumulation_steps": 1,
+    "variant": "C",
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "epochs": 10,
+    "max_length": 128,
+    "precision": "fp16",
+    "moe_layers": [
+      10
+    ],
+    "num_experts": 8,
+    "max_expert_num": 16,
+    "expert_repeat": 16,
+    "aux_loss_weight": 0.01,
+    "early_stopping_patience": 2,
+    "early_stopping_min_delta": 0.0001,
+    "min_epochs": 5,
+    "router_no_decay": true,
+    "router_capture_examples": 64,
+    "reset_training_rng_after_moe": true,
+    "log_router_weights": true,
+    "save_best_model": false,
+    "checkpoint_precision": "fp16"
+  },
+  "execution": {
+    "smoke_steps": 8,
+    "runner_version": 6,
+    "trend_smoke": {
+      "train_examples": 512,
+      "val_examples": 256,
+      "holdout_examples": 256,
+      "epochs": 10,
+      "subsample_seed": 0
+    }
+  },
+  "environment": {
+    "python": "3.10.22 (main, Oct  9 2026, 15:21:30) [Clang 22.1.3 ]",
+    "torch": "2.9.1+cu130",
+    "cuda": "13.0",
+    "gpu": "NVIDIA L4",
+    "capability": [
+      8,
+      9
+    ],
+    "numpy": "1.26.4",
+    "transformers": "4.31.0",
+    "datasets": "2.21.0",
+    "accelerate": "0.21.0"
+  },
+  "trainer_sha256": "9060dba64d2bcc73e13ab76adf9e3507c5ca74f18add38ce94e9dab11bd619b8",
+  "worker_sha256": "344430268fdc16efa772b3e18ae582f700f32e8febde85e0a385a862de8837ca",
+  "data": {
+    "mrpc": {
+      "origin": {
+        "loader": "original_local_glue_builder",
+        "code_commit": "49272326e794b24bbebe3a9c6df3c079b3dd887b"
+      },
+      "dataset_fingerprint": "6d4000dc6cf56b0d",
+      "split_sizes": {
+        "train": 3668,
+        "validation": 408,
+        "test": 1725
+      },
+      "labels": [
+        "not_equivalent",
+        "equivalent"
+      ],
+      "n_splits": 5,
+      "holdout": {
+        "split": "test",
+        "num_examples": 1725,
+        "label_counts": {
+          "1": 1147,
+          "0": 578
+        },
+        "dataset_fingerprint": "df6f5aca5ed1afe2"
+      }
+    },
+    "cola": {
+      "origin": {
+        "loader": "original_local_glue_builder",
+        "code_commit": "49272326e794b24bbebe3a9c6df3c079b3dd887b"
+      },
+      "dataset_fingerprint": "d4dd49e96aaa5f59",
+      "split_sizes": {
+        "train": 8551,
+        "validation": 1043,
+        "test": 1063
+      },
+      "labels": [
+        "unacceptable",
+        "acceptable"
+      ],
+      "n_splits": 5,
+      "holdout": {
+        "split": "validation",
+        "num_examples": 1043,
+        "label_counts": {
+          "1": 721,
+          "0": 322
+        },
+        "dataset_fingerprint": "706d8217c8c8bca1"
+      }
+    },
+    "rte": {
+      "origin": {
+        "loader": "original_local_glue_builder",
+        "code_commit": "49272326e794b24bbebe3a9c6df3c079b3dd887b"
+      },
+      "dataset_fingerprint": "dc73d415e3ae31d4",
+      "split_sizes": {
+        "train": 2490,
+        "validation": 277,
+        "test": 3000
+      },
+      "labels": [
+        "entailment",
+        "not_entailment"
+      ],
+      "n_splits": 5,
+      "holdout": {
+        "split": "validation",
+        "num_examples": 277,
+        "label_counts": {
+          "1": 131,
+          "0": 146
+        },
+        "dataset_fingerprint": "02265af84a88cfef"
+      }
+    }
+  },
+  "paths": {
+    "prepared_data": "/content/drive/MyDrive/dynmoe_project/prepared_data/k5_splitseed42",
+    "cache": "/content/dynmoe_local/cache",
+    "language": "/content/dynmoe_local/DynMoE/EMoE/Language",
+    "model_snapshot": "/content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65",
+    "trainer": "/content/dynmoe_local/DynMoE/EMoE/Language/dynmoe_cv_train.py",
+    "worker": "/content/drive/MyDrive/dynmoe_project/runner_scripts/fold_worker.py"
+  }
+}

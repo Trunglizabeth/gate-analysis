@@ -1,0 +1,1 @@
+{"best_epoch": 9, "fold_val_selection_score": 0.7903439153439153, "fold_val_metrics": {"accuracy": 0.75, "f1": 0.8306878306878307}}

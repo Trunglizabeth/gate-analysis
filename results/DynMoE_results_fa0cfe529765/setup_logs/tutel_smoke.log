@@ -1,0 +1,7 @@
+Gate types:  ['GAMoEGate']
+8
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+Output shape: (128, 16)
+Loss: 0.3419622778892517
+TUTEL_GPU_OK

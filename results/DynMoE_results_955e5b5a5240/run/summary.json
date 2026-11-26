@@ -1,0 +1,386 @@
+[
+  {
+    "task": "mrpc",
+    "metric": "accuracy",
+    "score": "holdout_best",
+    "unit": "x100",
+    "std_definition": "sample std, chia cho n-1 (statistics.stdev)",
+    "evaluated_on": "test",
+    "selection_protocol": "per_fold_best_epoch",
+    "seed_means": {
+      "0": 80.37101449275362
+    },
+    "mean_over_seeds": 80.37101449275362,
+    "std_across_seeds": null,
+    "seeds_completed": 1,
+    "std_across_folds_by_seed": {
+      "0": 6.848754633771487
+    },
+    "std_across_folds_mean": 6.848754633771487,
+    "folds_per_seed": 5,
+    "mean_all_runs": 80.37101449275362,
+    "std_all_runs": 6.848754633771487,
+    "runs_completed": 5,
+    "complete": true
+  },
+  {
+    "task": "mrpc",
+    "metric": "accuracy",
+    "score": "holdout_last",
+    "unit": "x100",
+    "std_definition": "sample std, chia cho n-1 (statistics.stdev)",
+    "evaluated_on": "test",
+    "selection_protocol": "per_fold_best_epoch",
+    "seed_means": {
+      "0": 80.24347826086957
+    },
+    "mean_over_seeds": 80.24347826086957,
+    "std_across_seeds": null,
+    "seeds_completed": 1,
+    "std_across_folds_by_seed": {
+      "0": 7.14672347126368
+    },
+    "std_across_folds_mean": 7.14672347126368,
+    "folds_per_seed": 5,
+    "mean_all_runs": 80.24347826086957,
+    "std_all_runs": 7.14672347126368,
+    "runs_completed": 5,
+    "complete": true
+  },
+  {
+    "task": "mrpc",
+    "metric": "accuracy",
+    "score": "fold_val_best",
+    "unit": "x100",
+    "std_definition": "sample std, chia cho n-1 (statistics.stdev)",
+    "evaluated_on": "cv_fold_validation",
+    "selection_protocol": "per_fold_best_epoch",
+    "seed_means": {
+      "0": 80.67197995620997
+    },
+    "mean_over_seeds": 80.67197995620997,
+    "std_across_seeds": null,
+    "seeds_completed": 1,
+    "std_across_folds_by_seed": {
+      "0": 6.504936509388399
+    },
+    "std_across_folds_mean": 6.504936509388399,
+    "folds_per_seed": 5,
+    "mean_all_runs": 80.67197995620997,
+    "std_all_runs": 6.504936509388399,
+    "runs_completed": 5,
+    "complete": true
+  },
+  {
+    "task": "mrpc",
+    "metric": "accuracy",
+    "score": "fold_val_last",
+    "unit": "x100",
+    "std_definition": "sample std, chia cho n-1 (statistics.stdev)",
+    "evaluated_on": "cv_fold_validation",
+    "selection_protocol": "per_fold_best_epoch",
+    "seed_means": {
+      "0": 80.3721780893718
+    },
+    "mean_over_seeds": 80.3721780893718,
+    "std_across_seeds": null,
+    "seeds_completed": 1,
+    "std_across_folds_by_seed": {
+      "0": 6.867985082785039
+    },
+    "std_across_folds_mean": 6.867985082785039,
+    "folds_per_seed": 5,
+    "mean_all_runs": 80.3721780893718,
+    "std_all_runs": 6.867985082785039,
+    "runs_completed": 5,
+    "complete": true
+  },
+  {
+    "task": "mrpc",
+    "metric": "f1",
+    "score": "holdout_best",
+    "unit": "x100",
+    "std_definition": "sample std, chia cho n-1 (statistics.stdev)",
+    "evaluated_on": "test",
+    "selection_protocol": "per_fold_best_epoch",
+    "seed_means": {
+      "0": 86.49481023176418
+    },
+    "mean_over_seeds": 86.49481023176418,
+    "std_across_seeds": null,
+    "seeds_completed": 1,
+    "std_across_folds_by_seed": {
+      "0": 3.4114299886258186
+    },
+    "std_across_folds_mean": 3.4114299886258186,
+    "folds_per_seed": 5,
+    "mean_all_runs": 86.49481023176418,
+    "std_all_runs": 3.4114299886258186,
+    "runs_completed": 5,
+    "complete": true
+  },
+  {
+    "task": "mrpc",
+    "metric": "f1",
+    "score": "holdout_last",
+    "unit": "x100",
+    "std_definition": "sample std, chia cho n-1 (statistics.stdev)",
+    "evaluated_on": "test",
+    "selection_protocol": "per_fold_best_epoch",
+    "seed_means": {
+      "0": 86.51341045773722
+    },
+    "mean_over_seeds": 86.51341045773722,
+    "std_across_seeds": null,
+    "seeds_completed": 1,
+    "std_across_folds_by_seed": {
+      "0": 3.48004670953645
+    },
+    "std_across_folds_mean": 3.48004670953645,
+    "folds_per_seed": 5,
+    "mean_all_runs": 86.51341045773722,
+    "std_all_runs": 3.48004670953645,
+    "runs_completed": 5,
+    "complete": true
+  },
+  {
+    "task": "mrpc",
+    "metric": "f1",
+    "score": "fold_val_best",
+    "unit": "x100",
+    "std_definition": "sample std, chia cho n-1 (statistics.stdev)",
+    "evaluated_on": "cv_fold_validation",
+    "selection_protocol": "per_fold_best_epoch",
+    "seed_means": {
+      "0": 86.74539155663285
+    },
+    "mean_over_seeds": 86.74539155663285,
+    "std_across_seeds": null,
+    "seeds_completed": 1,
+    "std_across_folds_by_seed": {
+      "0": 3.0904474289735027
+    },
+    "std_across_folds_mean": 3.0904474289735027,
+    "folds_per_seed": 5,
+    "mean_all_runs": 86.74539155663285,
+    "std_all_runs": 3.0904474289735027,
+    "runs_completed": 5,
+    "complete": true
+  },
+  {
+    "task": "mrpc",
+    "metric": "f1",
+    "score": "fold_val_last",
+    "unit": "x100",
+    "std_definition": "sample std, chia cho n-1 (statistics.stdev)",
+    "evaluated_on": "cv_fold_validation",
+    "selection_protocol": "per_fold_best_epoch",
+    "seed_means": {
+      "0": 86.64034595845241
+    },
+    "mean_over_seeds": 86.64034595845241,
+    "std_across_seeds": null,
+    "seeds_completed": 1,
+    "std_across_folds_by_seed": {
+      "0": 3.2628194166120372
+    },
+    "std_across_folds_mean": 3.2628194166120372,
+    "folds_per_seed": 5,
+    "mean_all_runs": 86.64034595845241,
+    "std_all_runs": 3.2628194166120372,
+    "runs_completed": 5,
+    "complete": true
+  },
+  {
+    "task": "cola",
+    "metric": "matthews_correlation",
+    "score": "holdout_best",
+    "unit": "x100",
+    "std_definition": "sample std, chia cho n-1 (statistics.stdev)",
+    "evaluated_on": "validation",
+    "selection_protocol": "per_fold_best_epoch",
+    "seed_means": {
+      "0": 62.10779470623215
+    },
+    "mean_over_seeds": 62.10779470623215,
+    "std_across_seeds": null,
+    "seeds_completed": 1,
+    "std_across_folds_by_seed": {
+      "0": 1.1735666218914025
+    },
+    "std_across_folds_mean": 1.1735666218914025,
+    "folds_per_seed": 5,
+    "mean_all_runs": 62.10779470623215,
+    "std_all_runs": 1.1735666218914025,
+    "runs_completed": 5,
+    "complete": true
+  },
+  {
+    "task": "cola",
+    "metric": "matthews_correlation",
+    "score": "holdout_last",
+    "unit": "x100",
+    "std_definition": "sample std, chia cho n-1 (statistics.stdev)",
+    "evaluated_on": "validation",
+    "selection_protocol": "per_fold_best_epoch",
+    "seed_means": {
+      "0": 61.48437060537062
+    },
+    "mean_over_seeds": 61.48437060537062,
+    "std_across_seeds": null,
+    "seeds_completed": 1,
+    "std_across_folds_by_seed": {
+      "0": 1.2712424397807247
+    },
+    "std_across_folds_mean": 1.2712424397807247,
+    "folds_per_seed": 5,
+    "mean_all_runs": 61.48437060537062,
+    "std_all_runs": 1.2712424397807247,
+    "runs_completed": 5,
+    "complete": true
+  },
+  {
+    "task": "cola",
+    "metric": "matthews_correlation",
+    "score": "fold_val_best",
+    "unit": "x100",
+    "std_definition": "sample std, chia cho n-1 (statistics.stdev)",
+    "evaluated_on": "cv_fold_validation",
+    "selection_protocol": "per_fold_best_epoch",
+    "seed_means": {
+      "0": 64.24203498714162
+    },
+    "mean_over_seeds": 64.24203498714162,
+    "std_across_seeds": null,
+    "seeds_completed": 1,
+    "std_across_folds_by_seed": {
+      "0": 2.321526264017686
+    },
+    "std_across_folds_mean": 2.321526264017686,
+    "folds_per_seed": 5,
+    "mean_all_runs": 64.24203498714162,
+    "std_all_runs": 2.321526264017686,
+    "runs_completed": 5,
+    "complete": true
+  },
+  {
+    "task": "cola",
+    "metric": "matthews_correlation",
+    "score": "fold_val_last",
+    "unit": "x100",
+    "std_definition": "sample std, chia cho n-1 (statistics.stdev)",
+    "evaluated_on": "cv_fold_validation",
+    "selection_protocol": "per_fold_best_epoch",
+    "seed_means": {
+      "0": 63.289825215719056
+    },
+    "mean_over_seeds": 63.289825215719056,
+    "std_across_seeds": null,
+    "seeds_completed": 1,
+    "std_across_folds_by_seed": {
+      "0": 2.2587970985275097
+    },
+    "std_across_folds_mean": 2.2587970985275097,
+    "folds_per_seed": 5,
+    "mean_all_runs": 63.289825215719056,
+    "std_all_runs": 2.2587970985275097,
+    "runs_completed": 5,
+    "complete": true
+  },
+  {
+    "task": "rte",
+    "metric": "accuracy",
+    "score": "holdout_best",
+    "unit": "x100",
+    "std_definition": "sample std, chia cho n-1 (statistics.stdev)",
+    "evaluated_on": "validation",
+    "selection_protocol": "per_fold_best_epoch",
+    "seed_means": {
+      "0": 64.47653429602889
+    },
+    "mean_over_seeds": 64.47653429602889,
+    "std_across_seeds": null,
+    "seeds_completed": 1,
+    "std_across_folds_by_seed": {
+      "0": 9.364039183753633
+    },
+    "std_across_folds_mean": 9.364039183753633,
+    "folds_per_seed": 5,
+    "mean_all_runs": 64.47653429602889,
+    "std_all_runs": 9.364039183753633,
+    "runs_completed": 5,
+    "complete": true
+  },
+  {
+    "task": "rte",
+    "metric": "accuracy",
+    "score": "holdout_last",
+    "unit": "x100",
+    "std_definition": "sample std, chia cho n-1 (statistics.stdev)",
+    "evaluated_on": "validation",
+    "selection_protocol": "per_fold_best_epoch",
+    "seed_means": {
+      "0": 62.74368231046931
+    },
+    "mean_over_seeds": 62.74368231046931,
+    "std_across_seeds": null,
+    "seeds_completed": 1,
+    "std_across_folds_by_seed": {
+      "0": 10.777246588907028
+    },
+    "std_across_folds_mean": 10.777246588907028,
+    "folds_per_seed": 5,
+    "mean_all_runs": 62.74368231046931,
+    "std_all_runs": 10.777246588907028,
+    "runs_completed": 5,
+    "complete": true
+  },
+  {
+    "task": "rte",
+    "metric": "accuracy",
+    "score": "fold_val_best",
+    "unit": "x100",
+    "std_definition": "sample std, chia cho n-1 (statistics.stdev)",
+    "evaluated_on": "cv_fold_validation",
+    "selection_protocol": "per_fold_best_epoch",
+    "seed_means": {
+      "0": 65.34136546184739
+    },
+    "mean_over_seeds": 65.34136546184739,
+    "std_across_seeds": null,
+    "seeds_completed": 1,
+    "std_across_folds_by_seed": {
+      "0": 9.989430068090611
+    },
+    "std_across_folds_mean": 9.989430068090611,
+    "folds_per_seed": 5,
+    "mean_all_runs": 65.34136546184739,
+    "std_all_runs": 9.989430068090611,
+    "runs_completed": 5,
+    "complete": true
+  },
+  {
+    "task": "rte",
+    "metric": "accuracy",
+    "score": "fold_val_last",
+    "unit": "x100",
+    "std_definition": "sample std, chia cho n-1 (statistics.stdev)",
+    "evaluated_on": "cv_fold_validation",
+    "selection_protocol": "per_fold_best_epoch",
+    "seed_means": {
+      "0": 64.85943775100401
+    },
+    "mean_over_seeds": 64.85943775100401,
+    "std_across_seeds": null,
+    "seeds_completed": 1,
+    "std_across_folds_by_seed": {
+      "0": 9.736367809157157
+    },
+    "std_across_folds_mean": 9.736367809157157,
+    "folds_per_seed": 5,
+    "mean_all_runs": 64.85943775100401,
+    "std_all_runs": 9.736367809157157,
+    "runs_completed": 5,
+    "complete": true
+  }
+]
