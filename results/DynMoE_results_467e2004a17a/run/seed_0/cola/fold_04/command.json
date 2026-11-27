@@ -1,0 +1,15 @@
+[
+  "/content/dynmoe_local/env_py310/bin/python",
+  "-u",
+  "/content/drive/MyDrive/dynmoe_project/runner_scripts/fold_worker.py",
+  "--config",
+  "/content/drive/MyDrive/dynmoe_project/runs/bs32_k5_467e2004a17a/run_config.json",
+  "--task",
+  "cola",
+  "--fold",
+  "3",
+  "--seed",
+  "0",
+  "--mode",
+  "full"
+]

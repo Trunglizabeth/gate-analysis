@@ -1,0 +1,684 @@
+/content/drive/MyDrive/dynmoe_project/runs/bs32_k5_467e2004a17a/seed_0/rte/fold_03/s0_lr2e-05
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/accelerate/accelerator.py:427: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  self.scaler = torch.cuda.amp.GradScaler(**kwargs)
+FOLD 3: train=1992, val=498, holdout[validation]=277
+loading configuration file /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65/config.json
+Model config BertConfig {
+  "_name_or_path": "/content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65",
+  "architectures": [
+    "BertForMaskedLM"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "classifier_dropout": null,
+  "directionality": "bidi",
+  "finetuning_task": "rte",
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 4096,
+  "layer_norm_eps": 1e-12,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 24,
+  "pad_token_id": 0,
+  "pooler_fc_size": 768,
+  "pooler_num_attention_heads": 12,
+  "pooler_num_fc_layers": 3,
+  "pooler_size_per_head": 128,
+  "pooler_type": "first_token_transform",
+  "position_embedding_type": "absolute",
+  "transformers_version": "4.31.0",
+  "type_vocab_size": 2,
+  "use_cache": true,
+  "vocab_size": 28996
+}
+
+loading configuration file /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65/config.json
+Model config BertConfig {
+  "_name_or_path": "/content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65",
+  "architectures": [
+    "BertForMaskedLM"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "classifier_dropout": null,
+  "directionality": "bidi",
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 4096,
+  "layer_norm_eps": 1e-12,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 24,
+  "pad_token_id": 0,
+  "pooler_fc_size": 768,
+  "pooler_num_attention_heads": 12,
+  "pooler_num_fc_layers": 3,
+  "pooler_size_per_head": 128,
+  "pooler_type": "first_token_transform",
+  "position_embedding_type": "absolute",
+  "transformers_version": "4.31.0",
+  "type_vocab_size": 2,
+  "use_cache": true,
+  "vocab_size": 28996
+}
+
+loading file vocab.txt
+loading file tokenizer.json
+loading file added_tokens.json
+loading file special_tokens_map.json
+loading file tokenizer_config.json
+loading configuration file /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65/config.json
+Model config BertConfig {
+  "_name_or_path": "/content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65",
+  "architectures": [
+    "BertForMaskedLM"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "classifier_dropout": null,
+  "directionality": "bidi",
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 4096,
+  "layer_norm_eps": 1e-12,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 24,
+  "pad_token_id": 0,
+  "pooler_fc_size": 768,
+  "pooler_num_attention_heads": 12,
+  "pooler_num_fc_layers": 3,
+  "pooler_size_per_head": 128,
+  "pooler_type": "first_token_transform",
+  "position_embedding_type": "absolute",
+  "transformers_version": "4.31.0",
+  "type_vocab_size": 2,
+  "use_cache": true,
+  "vocab_size": 28996
+}
+
+loading weights file /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65/model.safetensors
+Some weights of the model checkpoint at /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65 were not used when initializing BertForSequenceClassification: ['cls.predictions.bias', 'cls.predictions.transform.LayerNorm.bias', 'cls.seq_relationship.bias', 'cls.predictions.transform.dense.weight', 'cls.predictions.transform.dense.bias', 'cls.predictions.transform.LayerNorm.weight', 'cls.seq_relationship.weight']
+- This IS expected if you are initializing BertForSequenceClassification from the checkpoint of a model trained on another task or with another architecture (e.g. initializing a BertForSequenceClassification model from a BertForPreTraining model).
+- This IS NOT expected if you are initializing BertForSequenceClassification from the checkpoint of a model that you expect to be exactly identical (initializing a BertForSequenceClassification model from a BertForSequenceClassification model).
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at /content/dynmoe_local/cache/models--bert-large-cased/snapshots/06fa25dc1b6e034e91607fd67c247051ccaeff65 and are newly initialized: ['classifier.weight', 'classifier.bias']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+all layers:  24
+layer 10, weight_0 torch.Size([4096, 1024]), weight_1 torch.Size([1024, 4096]), bias_1 torch.Size([1024])
+begin constructing MoEs...
+weight_0.shape[0] {} 4096
+==dynamic moe==
+Random cluster!
+/content/dynmoe_local/DynMoE/EMoE/Language/moe_utils.py:105: UserWarning: torch.range is deprecated and will be removed in a future release because its behavior is inconsistent with Python's range builtin. Instead, use torch.arange, which produces values in [start, end).
+  expert_ids = torch.range(0, args.max_expert_num-1).unsqueeze(1).repeat(1, expert_size).view(-1).to(weight_0.device)
+Repeat experts 16 times, each expert size 4096
+Gate types:  ['GAMoEGate']
+16
+Random init gate
+turn FFN to MoE
+ROUTER_INIT_OK {"gate_init": "gaussian", "gate_init_scale": 32.0, "gate_backward": "formula", "eval_k0_rule": "argmax_weight1", "model_seed": 0, "training_rng_reset_to_model_seed": true, "routers": ["bert.encoder.layer.10.mlp.gates.0.sim_matrix"], "max_column_norm_error": 1.71661376953125e-05}
+
+Running tokenizer on dataset:   0%|          | 0/1992 [00:00<?, ? examples/s]
+Running tokenizer on dataset:  50%|█████     | 1000/1992 [00:00<00:00, 2668.38 examples/s]
+Running tokenizer on dataset: 100%|██████████| 1992/1992 [00:00<00:00, 3370.08 examples/s]
+Running tokenizer on dataset: 100%|██████████| 1992/1992 [00:00<00:00, 3192.91 examples/s]
+
+Running tokenizer on dataset:   0%|          | 0/498 [00:00<?, ? examples/s]
+Running tokenizer on dataset: 100%|██████████| 498/498 [00:00<00:00, 3908.91 examples/s]
+Running tokenizer on dataset: 100%|██████████| 498/498 [00:00<00:00, 3693.30 examples/s]
+
+Running tokenizer on dataset:   0%|          | 0/277 [00:00<?, ? examples/s]
+Running tokenizer on dataset: 100%|██████████| 277/277 [00:00<00:00, 3487.50 examples/s]
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/accelerate/accelerator.py:510: FutureWarning: The `use_fp16` property is deprecated and will be removed in version 1.0 of Accelerate use `Accelerator.mixed_precision == 'fp16'` instead.
+  warnings.warn(
+ROUTER_NO_DECAY ['bert.encoder.layer.10.mlp.gates.0.sim_matrix', 'bert.encoder.layer.10.mlp.gates.0.gates', 'bert.encoder.layer.10.mlp.gates.0.experts_mask']
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/accelerate/accelerator.py:1301: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  new_forward = torch.cuda.amp.autocast(dtype=torch.float16)(model_forward_func)
+
+  0%|          | 0/630 [00:00<?, ?it/s]/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:78: FutureWarning: Positional args are being deprecated, use kwargs instead. Refer to https://pytorch.org/docs/main/generated/torch.nn.Module.html#torch.nn.Module.state_dict for details.
+  return super().state_dict(destination, prefix, keep_vars)
+You're using a BertTokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+/content/dynmoe_local/env_py310/lib/python3.10/site-packages/tutel/impls/moe_layer.py:404: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+
+  0%|          | 1/630 [00:03<38:36,  3.68s/it]
+  0%|          | 2/630 [00:04<21:54,  2.09s/it]
+  0%|          | 3/630 [00:05<16:30,  1.58s/it]
+  1%|          | 4/630 [00:06<13:57,  1.34s/it]
+  1%|          | 5/630 [00:07<12:33,  1.21s/it]
+  1%|          | 6/630 [00:08<11:42,  1.13s/it]
+  1%|          | 7/630 [00:09<11:09,  1.08s/it]
+  1%|▏         | 8/630 [00:10<10:48,  1.04s/it]
+  1%|▏         | 9/630 [00:11<10:33,  1.02s/it]
+  2%|▏         | 10/630 [00:12<10:22,  1.00s/it]
+  2%|▏         | 11/630 [00:13<10:14,  1.01it/s]
+  2%|▏         | 12/630 [00:14<10:10,  1.01it/s]
+  2%|▏         | 13/630 [00:15<10:06,  1.02it/s]
+  2%|▏         | 14/630 [00:16<10:04,  1.02it/s]
+  2%|▏         | 15/630 [00:17<10:01,  1.02it/s]
+  3%|▎         | 16/630 [00:18<09:58,  1.03it/s]
+  3%|▎         | 17/630 [00:19<09:56,  1.03it/s]
+  3%|▎         | 18/630 [00:20<09:55,  1.03it/s]
+  3%|▎         | 19/630 [00:21<10:25,  1.02s/it]
+  3%|▎         | 20/630 [00:22<10:14,  1.01s/it]
+  3%|▎         | 21/630 [00:23<10:06,  1.00it/s]
+  3%|▎         | 22/630 [00:24<10:00,  1.01it/s]
+  4%|▎         | 23/630 [00:25<09:56,  1.02it/s]
+  4%|▍         | 24/630 [00:26<09:53,  1.02it/s]
+  4%|▍         | 25/630 [00:27<09:52,  1.02it/s]
+  4%|▍         | 26/630 [00:28<09:49,  1.02it/s]
+  4%|▍         | 27/630 [00:29<09:48,  1.02it/s]
+  4%|▍         | 28/630 [00:30<09:46,  1.03it/s]
+  5%|▍         | 29/630 [00:31<09:46,  1.03it/s]
+  5%|▍         | 30/630 [00:32<09:44,  1.03it/s]
+  5%|▍         | 31/630 [00:33<09:43,  1.03it/s]
+  5%|▌         | 32/630 [00:33<09:42,  1.03it/s]
+  5%|▌         | 33/630 [00:34<09:41,  1.03it/s]
+  5%|▌         | 34/630 [00:35<09:39,  1.03it/s]
+  6%|▌         | 35/630 [00:36<09:10,  1.08it/s]
+  6%|▌         | 36/630 [00:37<09:18,  1.06it/s]
+  6%|▌         | 37/630 [00:38<09:23,  1.05it/s]
+  6%|▌         | 38/630 [00:39<08:58,  1.10it/s]
+  6%|▌         | 39/630 [00:40<09:08,  1.08it/s]
+  6%|▋         | 40/630 [00:41<09:15,  1.06it/s]
+  7%|▋         | 41/630 [00:42<09:20,  1.05it/s]
+  7%|▋         | 42/630 [00:43<09:54,  1.01s/it]
+  7%|▋         | 43/630 [00:44<09:46,  1.00it/s]
+  7%|▋         | 44/630 [00:45<09:41,  1.01it/s]
+  7%|▋         | 45/630 [00:46<09:37,  1.01it/s]
+  7%|▋         | 46/630 [00:47<09:34,  1.02it/s]
+  7%|▋         | 47/630 [00:48<09:31,  1.02it/s]
+  8%|▊         | 48/630 [00:49<09:29,  1.02it/s]Adaptive update: From 8 experts -> 9 experts
+
+  8%|▊         | 49/630 [00:50<09:29,  1.02it/s]
+  8%|▊         | 50/630 [00:51<09:28,  1.02it/s]
+  8%|▊         | 51/630 [00:52<09:27,  1.02it/s]
+  8%|▊         | 52/630 [00:53<09:26,  1.02it/s]
+  8%|▊         | 53/630 [00:54<09:24,  1.02it/s]
+  9%|▊         | 54/630 [00:55<09:24,  1.02it/s]
+  9%|▊         | 55/630 [00:56<09:23,  1.02it/s]
+  9%|▉         | 56/630 [00:57<09:22,  1.02it/s]
+  9%|▉         | 57/630 [00:58<09:21,  1.02it/s]
+  9%|▉         | 58/630 [00:59<09:19,  1.02it/s]
+  9%|▉         | 59/630 [01:00<09:18,  1.02it/s]
+ 10%|▉         | 60/630 [01:01<09:17,  1.02it/s]
+ 10%|▉         | 61/630 [01:02<09:17,  1.02it/s]
+ 10%|▉         | 62/630 [01:03<09:15,  1.02it/s]
+ 10%|█         | 63/630 [01:03<07:44,  1.22it/s]EPOCH_RESULT {"epoch": 1, "optimizer_step": 63, "train_examples_seen": 1992, "train_task_loss": 0.7306003187554907, "train_weighted_aux_loss": 0.32209427576945965, "train_total_loss": 1.0526946653802711, "val_task_loss": 0.6919866967871486, "active_experts": {"10": 9}, "peak_vram_gib": 15.396360397338867, "accuracy": 0.5080321285140562, "fold_val_selection_score": 0.5080321285140562, "holdout_split": "validation", "holdout_examples": 277, "holdout_task_loss": 0.6900224926669675, "holdout_accuracy": 0.5234657039711191, "router_W_norm": 127.89133800198316, "router_W_relative_change": 0.3566962208193919, "router_grad_norm_mean": 0.0025753227680228763, "epoch_seconds": 75.8099001239998}
+ROUTER_SUMMARY {"10": {"train_mean_k": 3.8749042690531934, "train_frac_k0": 0.00032092660262722186, "holdout_mean_k": 4.564119347624502, "holdout_frac_k0": 0.0, "rho_median": 0.002964877798377155, "w_norm_mean": 31.972834587097168, "active": 9}}
+
+ 10%|█         | 64/630 [01:16<42:55,  4.55s/it]
+ 10%|█         | 65/630 [01:17<32:44,  3.48s/it]
+ 10%|█         | 66/630 [01:18<25:37,  2.73s/it]
+ 11%|█         | 67/630 [01:19<20:38,  2.20s/it]
+ 11%|█         | 68/630 [01:20<17:09,  1.83s/it]
+ 11%|█         | 69/630 [01:21<14:43,  1.58s/it]
+ 11%|█         | 70/630 [01:22<13:01,  1.39s/it]
+ 11%|█▏        | 71/630 [01:23<11:49,  1.27s/it]
+ 11%|█▏        | 72/630 [01:24<10:58,  1.18s/it]
+ 12%|█▏        | 73/630 [01:25<10:23,  1.12s/it]
+ 12%|█▏        | 74/630 [01:26<09:57,  1.07s/it]
+ 12%|█▏        | 75/630 [01:27<09:39,  1.04s/it]
+ 12%|█▏        | 76/630 [01:28<09:26,  1.02s/it]
+ 12%|█▏        | 77/630 [01:29<09:17,  1.01s/it]
+ 12%|█▏        | 78/630 [01:30<09:12,  1.00s/it]
+ 13%|█▎        | 79/630 [01:31<09:09,  1.00it/s]
+ 13%|█▎        | 80/630 [01:32<09:05,  1.01it/s]
+ 13%|█▎        | 81/630 [01:33<09:02,  1.01it/s]
+ 13%|█▎        | 82/630 [01:34<09:27,  1.04s/it]
+ 13%|█▎        | 83/630 [01:35<09:17,  1.02s/it]
+ 13%|█▎        | 84/630 [01:36<09:10,  1.01s/it]
+ 13%|█▎        | 85/630 [01:37<09:04,  1.00it/s]
+ 14%|█▎        | 86/630 [01:38<09:00,  1.01it/s]
+ 14%|█▍        | 87/630 [01:39<08:56,  1.01it/s]
+ 14%|█▍        | 88/630 [01:40<08:54,  1.01it/s]
+ 14%|█▍        | 89/630 [01:41<08:51,  1.02it/s]
+ 14%|█▍        | 90/630 [01:42<08:51,  1.02it/s]
+ 14%|█▍        | 91/630 [01:43<08:50,  1.02it/s]
+ 15%|█▍        | 92/630 [01:44<08:48,  1.02it/s]
+ 15%|█▍        | 93/630 [01:45<08:46,  1.02it/s]
+ 15%|█▍        | 94/630 [01:46<08:44,  1.02it/s]
+ 15%|█▌        | 95/630 [01:47<08:45,  1.02it/s]
+ 15%|█▌        | 96/630 [01:48<08:44,  1.02it/s]
+ 15%|█▌        | 97/630 [01:49<08:43,  1.02it/s]
+ 16%|█▌        | 98/630 [01:50<08:41,  1.02it/s]
+ 16%|█▌        | 99/630 [01:51<08:40,  1.02it/s]
+ 16%|█▌        | 100/630 [01:52<08:39,  1.02it/s]
+ 16%|█▌        | 101/630 [01:53<08:38,  1.02it/s]
+ 16%|█▌        | 102/630 [01:54<08:38,  1.02it/s]
+ 16%|█▋        | 103/630 [01:55<08:38,  1.02it/s]
+ 17%|█▋        | 104/630 [01:56<08:38,  1.02it/s]
+ 17%|█▋        | 105/630 [01:57<08:36,  1.02it/s]
+ 17%|█▋        | 106/630 [01:58<08:36,  1.02it/s]
+ 17%|█▋        | 107/630 [01:59<08:34,  1.02it/s]
+ 17%|█▋        | 108/630 [02:00<08:33,  1.02it/s]
+ 17%|█▋        | 109/630 [02:01<08:31,  1.02it/s]
+ 17%|█▋        | 110/630 [02:02<08:30,  1.02it/s]
+ 18%|█▊        | 111/630 [02:03<08:28,  1.02it/s]Adaptive update: From 9 experts -> 9 experts
+
+ 18%|█▊        | 112/630 [02:04<08:28,  1.02it/s]
+ 18%|█▊        | 113/630 [02:04<08:27,  1.02it/s]
+ 18%|█▊        | 114/630 [02:05<08:26,  1.02it/s]
+ 18%|█▊        | 115/630 [02:06<08:27,  1.02it/s]
+ 18%|█▊        | 116/630 [02:07<08:26,  1.01it/s]
+ 19%|█▊        | 117/630 [02:08<08:26,  1.01it/s]
+ 19%|█▊        | 118/630 [02:09<08:24,  1.01it/s]
+ 19%|█▉        | 119/630 [02:10<08:22,  1.02it/s]
+ 19%|█▉        | 120/630 [02:11<08:20,  1.02it/s]
+ 19%|█▉        | 121/630 [02:12<08:19,  1.02it/s]
+ 19%|█▉        | 122/630 [02:13<08:18,  1.02it/s]
+ 20%|█▉        | 123/630 [02:14<08:16,  1.02it/s]
+ 20%|█▉        | 124/630 [02:15<08:15,  1.02it/s]
+ 20%|█▉        | 125/630 [02:16<08:17,  1.02it/s]
+ 20%|██        | 126/630 [02:17<06:52,  1.22it/s]EPOCH_RESULT {"epoch": 2, "optimizer_step": 126, "train_examples_seen": 1992, "train_task_loss": 0.7019878218930409, "train_weighted_aux_loss": 0.32213183148318986, "train_total_loss": 1.0241195494870106, "val_task_loss": 0.6946526339733936, "active_experts": {"10": 9}, "peak_vram_gib": 15.396377563476562, "accuracy": 0.5020080321285141, "fold_val_selection_score": 0.5020080321285141, "holdout_split": "validation", "holdout_examples": 277, "holdout_task_loss": 0.6917517484310302, "holdout_accuracy": 0.5306859205776173, "router_W_norm": 127.78771153264307, "router_W_relative_change": 0.0010615252741898258, "router_grad_norm_mean": 0.002575700824221308, "epoch_seconds": 73.8123111470004}
+ROUTER_SUMMARY {"10": {"train_mean_k": 4.5536421522504975, "train_frac_k0": 0.0, "holdout_mean_k": 4.5279005072819505, "holdout_frac_k0": 0.0, "rho_median": 0.0015305622654866922, "w_norm_mean": 31.946925401687622, "active": 9}}
+
+ 20%|██        | 127/630 [02:30<38:35,  4.60s/it]
+ 20%|██        | 128/630 [02:31<29:25,  3.52s/it]
+ 20%|██        | 129/630 [02:32<23:01,  2.76s/it]
+ 21%|██        | 130/630 [02:33<18:33,  2.23s/it]
+ 21%|██        | 131/630 [02:34<15:25,  1.85s/it]
+ 21%|██        | 132/630 [02:35<13:12,  1.59s/it]
+ 21%|██        | 133/630 [02:36<11:39,  1.41s/it]
+ 21%|██▏       | 134/630 [02:37<10:34,  1.28s/it]
+ 21%|██▏       | 135/630 [02:38<09:48,  1.19s/it]
+ 22%|██▏       | 136/630 [02:39<09:16,  1.13s/it]
+ 22%|██▏       | 137/630 [02:40<08:53,  1.08s/it]
+ 22%|██▏       | 138/630 [02:41<08:37,  1.05s/it]
+ 22%|██▏       | 139/630 [02:42<08:25,  1.03s/it]
+ 22%|██▏       | 140/630 [02:43<08:17,  1.01s/it]
+ 22%|██▏       | 141/630 [02:44<08:12,  1.01s/it]
+ 23%|██▎       | 142/630 [02:45<08:08,  1.00s/it]
+ 23%|██▎       | 143/630 [02:46<08:06,  1.00it/s]
+ 23%|██▎       | 144/630 [02:47<08:02,  1.01it/s]
+ 23%|██▎       | 145/630 [02:48<07:59,  1.01it/s]
+ 23%|██▎       | 146/630 [02:49<07:56,  1.02it/s]
+ 23%|██▎       | 147/630 [02:50<07:54,  1.02it/s]
+ 23%|██▎       | 148/630 [02:51<07:52,  1.02it/s]
+ 24%|██▎       | 149/630 [02:52<07:51,  1.02it/s]
+ 24%|██▍       | 150/630 [02:53<07:50,  1.02it/s]
+ 24%|██▍       | 151/630 [02:54<07:49,  1.02it/s]
+ 24%|██▍       | 152/630 [02:55<07:47,  1.02it/s]
+ 24%|██▍       | 153/630 [02:56<07:46,  1.02it/s]
+ 24%|██▍       | 154/630 [02:57<07:46,  1.02it/s]
+ 25%|██▍       | 155/630 [02:58<07:46,  1.02it/s]
+ 25%|██▍       | 156/630 [02:59<07:45,  1.02it/s]
+ 25%|██▍       | 157/630 [03:00<07:43,  1.02it/s]
+ 25%|██▌       | 158/630 [03:01<07:42,  1.02it/s]
+ 25%|██▌       | 159/630 [03:02<07:42,  1.02it/s]
+ 25%|██▌       | 160/630 [03:03<07:40,  1.02it/s]
+ 26%|██▌       | 161/630 [03:04<07:40,  1.02it/s]
+ 26%|██▌       | 162/630 [03:05<07:39,  1.02it/s]
+ 26%|██▌       | 163/630 [03:05<07:38,  1.02it/s]
+ 26%|██▌       | 164/630 [03:06<07:37,  1.02it/s]
+ 26%|██▌       | 165/630 [03:07<07:36,  1.02it/s]
+ 26%|██▋       | 166/630 [03:08<07:35,  1.02it/s]
+ 27%|██▋       | 167/630 [03:09<07:34,  1.02it/s]
+ 27%|██▋       | 168/630 [03:10<07:34,  1.02it/s]
+ 27%|██▋       | 169/630 [03:11<07:34,  1.02it/s]
+ 27%|██▋       | 170/630 [03:13<07:54,  1.03s/it]
+ 27%|██▋       | 171/630 [03:14<07:47,  1.02s/it]
+ 27%|██▋       | 172/630 [03:15<07:41,  1.01s/it]
+ 27%|██▋       | 173/630 [03:16<07:39,  1.00s/it]
+ 28%|██▊       | 174/630 [03:16<07:34,  1.00it/s]Adaptive update: From 9 experts -> 9 experts
+
+ 28%|██▊       | 175/630 [03:17<07:30,  1.01it/s]
+ 28%|██▊       | 176/630 [03:18<07:28,  1.01it/s]
+ 28%|██▊       | 177/630 [03:19<07:25,  1.02it/s]
+ 28%|██▊       | 178/630 [03:20<07:23,  1.02it/s]
+ 28%|██▊       | 179/630 [03:21<07:24,  1.02it/s]
+ 29%|██▊       | 180/630 [03:22<07:26,  1.01it/s]
+ 29%|██▊       | 181/630 [03:23<07:25,  1.01it/s]
+ 29%|██▉       | 182/630 [03:24<07:23,  1.01it/s]
+ 29%|██▉       | 183/630 [03:25<07:20,  1.01it/s]
+ 29%|██▉       | 184/630 [03:26<07:19,  1.02it/s]
+ 29%|██▉       | 185/630 [03:27<07:17,  1.02it/s]
+ 30%|██▉       | 186/630 [03:28<07:16,  1.02it/s]
+ 30%|██▉       | 187/630 [03:29<07:14,  1.02it/s]
+ 30%|██▉       | 188/630 [03:30<07:13,  1.02it/s]
+ 30%|███       | 189/630 [03:31<05:58,  1.23it/s]EPOCH_RESULT {"epoch": 3, "optimizer_step": 189, "train_examples_seen": 1992, "train_task_loss": 0.6967147153065386, "train_weighted_aux_loss": 0.32187351955467436, "train_total_loss": 1.0185883916525478, "val_task_loss": 0.6839418219754017, "active_experts": {"10": 9}, "peak_vram_gib": 15.396373748779297, "accuracy": 0.6004016064257028, "fold_val_selection_score": 0.6004016064257028, "holdout_split": "validation", "holdout_examples": 277, "holdout_task_loss": 0.6888255868577785, "holdout_accuracy": 0.555956678700361, "router_W_norm": 127.69662764120868, "router_W_relative_change": 0.0009317534222967231, "router_grad_norm_mean": 0.002575792888364057, "epoch_seconds": 73.72392402200057}
+ROUTER_SUMMARY {"10": {"train_mean_k": 4.533219550265129, "train_frac_k0": 0.0, "holdout_mean_k": 4.540064364806633, "holdout_frac_k0": 0.0, "rho_median": 0.0007911029527744107, "w_norm_mean": 31.924153804779053, "active": 9}}
+
+ 30%|███       | 190/630 [03:44<33:17,  4.54s/it]
+ 30%|███       | 191/630 [03:45<25:24,  3.47s/it]
+ 30%|███       | 192/630 [03:46<19:52,  2.72s/it]
+ 31%|███       | 193/630 [03:47<16:02,  2.20s/it]
+ 31%|███       | 194/630 [03:48<13:21,  1.84s/it]
+ 31%|███       | 195/630 [03:49<11:27,  1.58s/it]
+ 31%|███       | 196/630 [03:50<10:07,  1.40s/it]
+ 31%|███▏      | 197/630 [03:51<09:10,  1.27s/it]
+ 31%|███▏      | 198/630 [03:52<08:31,  1.18s/it]
+ 32%|███▏      | 199/630 [03:53<08:04,  1.12s/it]
+ 32%|███▏      | 200/630 [03:54<07:44,  1.08s/it]
+ 32%|███▏      | 201/630 [03:55<07:29,  1.05s/it]
+ 32%|███▏      | 202/630 [03:56<07:19,  1.03s/it]
+ 32%|███▏      | 203/630 [03:57<07:11,  1.01s/it]
+ 32%|███▏      | 204/630 [03:58<07:06,  1.00s/it]
+ 33%|███▎      | 205/630 [03:59<07:02,  1.01it/s]
+ 33%|███▎      | 206/630 [04:00<06:59,  1.01it/s]
+ 33%|███▎      | 207/630 [04:01<06:56,  1.02it/s]
+ 33%|███▎      | 208/630 [04:02<06:57,  1.01it/s]
+ 33%|███▎      | 209/630 [04:03<06:57,  1.01it/s]
+ 33%|███▎      | 210/630 [04:04<06:54,  1.01it/s]
+ 33%|███▎      | 211/630 [04:04<06:52,  1.02it/s]
+ 34%|███▎      | 212/630 [04:06<07:10,  1.03s/it]
+ 34%|███▍      | 213/630 [04:07<07:03,  1.01s/it]
+ 34%|███▍      | 214/630 [04:08<06:57,  1.00s/it]
+ 34%|███▍      | 215/630 [04:09<06:52,  1.01it/s]
+ 34%|███▍      | 216/630 [04:10<06:49,  1.01it/s]
+ 34%|███▍      | 217/630 [04:11<06:47,  1.01it/s]
+ 35%|███▍      | 218/630 [04:12<06:47,  1.01it/s]
+ 35%|███▍      | 219/630 [04:12<06:45,  1.01it/s]
+ 35%|███▍      | 220/630 [04:13<06:43,  1.02it/s]
+ 35%|███▌      | 221/630 [04:14<06:42,  1.02it/s]
+ 35%|███▌      | 222/630 [04:15<06:41,  1.02it/s]
+ 35%|███▌      | 223/630 [04:16<06:40,  1.02it/s]
+ 36%|███▌      | 224/630 [04:17<06:39,  1.02it/s]
+ 36%|███▌      | 225/630 [04:18<06:38,  1.02it/s]
+ 36%|███▌      | 226/630 [04:19<06:36,  1.02it/s]
+ 36%|███▌      | 227/630 [04:20<06:34,  1.02it/s]
+ 36%|███▌      | 228/630 [04:21<06:33,  1.02it/s]
+ 36%|███▋      | 229/630 [04:22<06:32,  1.02it/s]
+ 37%|███▋      | 230/630 [04:23<06:31,  1.02it/s]
+ 37%|███▋      | 231/630 [04:24<06:32,  1.02it/s]
+ 37%|███▋      | 232/630 [04:25<06:33,  1.01it/s]
+ 37%|███▋      | 233/630 [04:26<06:33,  1.01it/s]
+ 37%|███▋      | 234/630 [04:27<06:31,  1.01it/s]
+ 37%|███▋      | 235/630 [04:28<06:29,  1.01it/s]
+ 37%|███▋      | 236/630 [04:29<06:27,  1.02it/s]
+ 38%|███▊      | 237/630 [04:30<06:26,  1.02it/s]Adaptive update: From 9 experts -> 9 experts
+
+ 38%|███▊      | 238/630 [04:31<06:25,  1.02it/s]
+ 38%|███▊      | 239/630 [04:32<06:23,  1.02it/s]
+ 38%|███▊      | 240/630 [04:33<06:22,  1.02it/s]
+ 38%|███▊      | 241/630 [04:34<06:21,  1.02it/s]
+ 38%|███▊      | 242/630 [04:35<06:20,  1.02it/s]
+ 39%|███▊      | 243/630 [04:36<06:20,  1.02it/s]
+ 39%|███▊      | 244/630 [04:37<06:19,  1.02it/s]
+ 39%|███▉      | 245/630 [04:38<06:19,  1.02it/s]
+ 39%|███▉      | 246/630 [04:39<06:18,  1.01it/s]
+ 39%|███▉      | 247/630 [04:40<06:16,  1.02it/s]
+ 39%|███▉      | 248/630 [04:41<06:15,  1.02it/s]
+ 40%|███▉      | 249/630 [04:42<06:14,  1.02it/s]
+ 40%|███▉      | 250/630 [04:43<06:12,  1.02it/s]
+ 40%|███▉      | 251/630 [04:44<06:11,  1.02it/s]
+ 40%|████      | 252/630 [04:44<05:06,  1.23it/s]EPOCH_RESULT {"epoch": 4, "optimizer_step": 252, "train_examples_seen": 1992, "train_task_loss": 0.6831958571591051, "train_weighted_aux_loss": 0.32164760454591496, "train_total_loss": 1.0048434092816578, "val_task_loss": 0.6696414564508032, "active_experts": {"10": 9}, "peak_vram_gib": 15.39632797241211, "accuracy": 0.570281124497992, "fold_val_selection_score": 0.570281124497992, "holdout_split": "validation", "holdout_examples": 277, "holdout_task_loss": 0.6862202448104693, "holdout_accuracy": 0.5703971119133574, "router_W_norm": 127.61776883285101, "router_W_relative_change": 0.000807559265574108, "router_grad_norm_mean": 0.002575981081021044, "epoch_seconds": 73.62777417899997}
+ROUTER_SUMMARY {"10": {"train_mean_k": 4.550177603699408, "train_frac_k0": 0.0, "holdout_mean_k": 4.504718267604866, "holdout_frac_k0": 0.0, "rho_median": 0.001769590868483735, "w_norm_mean": 31.904438018798828, "active": 9}}
+
+ 40%|████      | 253/630 [04:58<28:25,  4.52s/it]
+ 40%|████      | 254/630 [04:59<21:41,  3.46s/it]
+ 40%|████      | 255/630 [05:00<16:59,  2.72s/it]
+ 41%|████      | 256/630 [05:00<13:41,  2.20s/it]
+ 41%|████      | 257/630 [05:01<11:22,  1.83s/it]
+ 41%|████      | 258/630 [05:02<09:45,  1.57s/it]
+ 41%|████      | 259/630 [05:03<08:37,  1.40s/it]
+ 41%|████▏     | 260/630 [05:04<07:50,  1.27s/it]
+ 41%|████▏     | 261/630 [05:05<07:16,  1.18s/it]
+ 42%|████▏     | 262/630 [05:06<06:52,  1.12s/it]
+ 42%|████▏     | 263/630 [05:07<06:35,  1.08s/it]
+ 42%|████▏     | 264/630 [05:08<06:23,  1.05s/it]
+ 42%|████▏     | 265/630 [05:09<06:14,  1.03s/it]
+ 42%|████▏     | 266/630 [05:10<06:08,  1.01s/it]
+ 42%|████▏     | 267/630 [05:11<06:03,  1.00s/it]
+ 43%|████▎     | 268/630 [05:12<06:00,  1.00it/s]
+ 43%|████▎     | 269/630 [05:13<05:57,  1.01it/s]
+ 43%|████▎     | 270/630 [05:14<05:55,  1.01it/s]
+ 43%|████▎     | 271/630 [05:15<05:54,  1.01it/s]
+ 43%|████▎     | 272/630 [05:16<05:52,  1.02it/s]
+ 43%|████▎     | 273/630 [05:17<05:51,  1.02it/s]
+ 43%|████▎     | 274/630 [05:18<05:49,  1.02it/s]
+ 44%|████▎     | 275/630 [05:19<05:48,  1.02it/s]
+ 44%|████▍     | 276/630 [05:20<05:47,  1.02it/s]
+ 44%|████▍     | 277/630 [05:21<05:45,  1.02it/s]
+ 44%|████▍     | 278/630 [05:22<05:44,  1.02it/s]
+ 44%|████▍     | 279/630 [05:23<05:43,  1.02it/s]
+ 44%|████▍     | 280/630 [05:24<05:42,  1.02it/s]
+ 45%|████▍     | 281/630 [05:25<05:42,  1.02it/s]
+ 45%|████▍     | 282/630 [05:26<05:40,  1.02it/s]
+ 45%|████▍     | 283/630 [05:27<05:40,  1.02it/s]
+ 45%|████▌     | 284/630 [05:28<05:40,  1.01it/s]
+ 45%|████▌     | 285/630 [05:29<05:41,  1.01it/s]
+ 45%|████▌     | 286/630 [05:30<05:39,  1.01it/s]
+ 46%|████▌     | 287/630 [05:31<05:37,  1.02it/s]
+ 46%|████▌     | 288/630 [05:32<05:36,  1.02it/s]
+ 46%|████▌     | 289/630 [05:33<05:35,  1.02it/s]
+ 46%|████▌     | 290/630 [05:34<05:33,  1.02it/s]
+ 46%|████▌     | 291/630 [05:35<05:32,  1.02it/s]
+ 46%|████▋     | 292/630 [05:36<05:31,  1.02it/s]
+ 47%|████▋     | 293/630 [05:37<05:29,  1.02it/s]
+ 47%|████▋     | 294/630 [05:38<05:28,  1.02it/s]
+ 47%|████▋     | 295/630 [05:39<05:28,  1.02it/s]
+ 47%|████▋     | 296/630 [05:40<05:27,  1.02it/s]
+ 47%|████▋     | 297/630 [05:41<05:27,  1.02it/s]
+ 47%|████▋     | 298/630 [05:42<05:26,  1.02it/s]
+ 47%|████▋     | 299/630 [05:43<05:41,  1.03s/it]
+ 48%|████▊     | 300/630 [05:44<05:35,  1.02s/it]Adaptive update: From 9 experts -> 9 experts
+
+ 48%|████▊     | 301/630 [05:45<05:30,  1.01s/it]
+ 48%|████▊     | 302/630 [05:46<05:27,  1.00it/s]
+ 48%|████▊     | 303/630 [05:47<05:24,  1.01it/s]
+ 48%|████▊     | 304/630 [05:48<05:22,  1.01it/s]
+ 48%|████▊     | 305/630 [05:49<05:20,  1.01it/s]
+ 49%|████▊     | 306/630 [05:50<05:19,  1.02it/s]
+ 49%|████▊     | 307/630 [05:51<05:17,  1.02it/s]
+ 49%|████▉     | 308/630 [05:52<05:16,  1.02it/s]
+ 49%|████▉     | 309/630 [05:53<05:15,  1.02it/s]
+ 49%|████▉     | 310/630 [05:54<05:14,  1.02it/s]
+ 49%|████▉     | 311/630 [05:55<05:13,  1.02it/s]
+ 50%|████▉     | 312/630 [05:56<05:12,  1.02it/s]
+ 50%|████▉     | 313/630 [05:57<05:11,  1.02it/s]
+ 50%|████▉     | 314/630 [05:58<05:10,  1.02it/s]
+ 50%|█████     | 315/630 [05:58<04:16,  1.23it/s]EPOCH_RESULT {"epoch": 5, "optimizer_step": 315, "train_examples_seen": 1992, "train_task_loss": 0.6202021219644201, "train_weighted_aux_loss": 0.32145653144422787, "train_total_loss": 0.9416587247427208, "val_task_loss": 0.6318315253200302, "active_experts": {"10": 9}, "peak_vram_gib": 15.39632797241211, "accuracy": 0.6465863453815262, "fold_val_selection_score": 0.6465863453815262, "holdout_split": "validation", "holdout_examples": 277, "holdout_task_loss": 0.6745294780077057, "holdout_accuracy": 0.592057761732852, "router_W_norm": 127.55199996594526, "router_W_relative_change": 0.0006743064991520657, "router_grad_norm_mean": 0.002576169804311657, "epoch_seconds": 73.68660415700015}
+ROUTER_SUMMARY {"10": {"train_mean_k": 4.494073798531032, "train_frac_k0": 0.0, "holdout_mean_k": 4.477335951562756, "holdout_frac_k0": 0.0, "rho_median": 0.0059163778634566695, "w_norm_mean": 31.88799285888672, "active": 9}}
+
+ 50%|█████     | 316/630 [06:11<23:37,  4.52s/it]
+ 50%|█████     | 317/630 [06:12<18:01,  3.45s/it]
+ 50%|█████     | 318/630 [06:13<14:06,  2.71s/it]
+ 51%|█████     | 319/630 [06:14<11:21,  2.19s/it]
+ 51%|█████     | 320/630 [06:15<09:26,  1.83s/it]
+ 51%|█████     | 321/630 [06:16<08:06,  1.57s/it]
+ 51%|█████     | 322/630 [06:17<07:12,  1.40s/it]
+ 51%|█████▏    | 323/630 [06:18<06:33,  1.28s/it]
+ 51%|█████▏    | 324/630 [06:19<06:06,  1.20s/it]
+ 52%|█████▏    | 325/630 [06:20<05:45,  1.13s/it]
+ 52%|█████▏    | 326/630 [06:21<05:30,  1.09s/it]
+ 52%|█████▏    | 327/630 [06:22<05:19,  1.06s/it]
+ 52%|█████▏    | 328/630 [06:23<05:12,  1.03s/it]
+ 52%|█████▏    | 329/630 [06:24<05:06,  1.02s/it]
+ 52%|█████▏    | 330/630 [06:25<05:02,  1.01s/it]
+ 53%|█████▎    | 331/630 [06:26<04:58,  1.00it/s]
+ 53%|█████▎    | 332/630 [06:27<04:56,  1.01it/s]
+ 53%|█████▎    | 333/630 [06:28<04:53,  1.01it/s]
+ 53%|█████▎    | 334/630 [06:29<04:52,  1.01it/s]
+ 53%|█████▎    | 335/630 [06:30<04:51,  1.01it/s]
+ 53%|█████▎    | 336/630 [06:31<04:50,  1.01it/s]
+ 53%|█████▎    | 337/630 [06:32<04:49,  1.01it/s]
+ 54%|█████▎    | 338/630 [06:33<04:47,  1.02it/s]
+ 54%|█████▍    | 339/630 [06:34<04:46,  1.02it/s]
+ 54%|█████▍    | 340/630 [06:35<04:44,  1.02it/s]
+ 54%|█████▍    | 341/630 [06:36<04:43,  1.02it/s]
+ 54%|█████▍    | 342/630 [06:37<04:42,  1.02it/s]
+ 54%|█████▍    | 343/630 [06:38<04:55,  1.03s/it]
+ 55%|█████▍    | 344/630 [06:39<04:50,  1.02s/it]
+ 55%|█████▍    | 345/630 [06:40<04:46,  1.00s/it]
+ 55%|█████▍    | 346/630 [06:41<04:43,  1.00it/s]
+ 55%|█████▌    | 347/630 [06:42<04:41,  1.01it/s]
+ 55%|█████▌    | 348/630 [06:43<04:39,  1.01it/s]
+ 55%|█████▌    | 349/630 [06:44<04:38,  1.01it/s]
+ 56%|█████▌    | 350/630 [06:45<04:37,  1.01it/s]
+ 56%|█████▌    | 351/630 [06:46<04:36,  1.01it/s]
+ 56%|█████▌    | 352/630 [06:47<04:34,  1.01it/s]
+ 56%|█████▌    | 353/630 [06:48<04:33,  1.01it/s]
+ 56%|█████▌    | 354/630 [06:49<04:31,  1.02it/s]
+ 56%|█████▋    | 355/630 [06:50<04:30,  1.02it/s]
+ 57%|█████▋    | 356/630 [06:51<04:29,  1.02it/s]
+ 57%|█████▋    | 357/630 [06:52<04:28,  1.02it/s]
+ 57%|█████▋    | 358/630 [06:53<04:27,  1.02it/s]
+ 57%|█████▋    | 359/630 [06:54<04:26,  1.02it/s]
+ 57%|█████▋    | 360/630 [06:55<04:26,  1.01it/s]
+ 57%|█████▋    | 361/630 [06:56<04:26,  1.01it/s]
+ 57%|█████▋    | 362/630 [06:57<04:25,  1.01it/s]
+ 58%|█████▊    | 363/630 [06:58<04:24,  1.01it/s]Adaptive update: From 9 experts -> 9 experts
+
+ 58%|█████▊    | 364/630 [06:59<04:22,  1.01it/s]
+ 58%|█████▊    | 365/630 [07:00<04:21,  1.01it/s]
+ 58%|█████▊    | 366/630 [07:00<04:20,  1.01it/s]
+ 58%|█████▊    | 367/630 [07:01<04:19,  1.02it/s]
+ 58%|█████▊    | 368/630 [07:02<04:17,  1.02it/s]
+ 59%|█████▊    | 369/630 [07:03<04:16,  1.02it/s]
+ 59%|█████▊    | 370/630 [07:04<04:15,  1.02it/s]
+ 59%|█████▉    | 371/630 [07:05<04:14,  1.02it/s]
+ 59%|█████▉    | 372/630 [07:06<04:13,  1.02it/s]
+ 59%|█████▉    | 373/630 [07:07<04:13,  1.01it/s]
+ 59%|█████▉    | 374/630 [07:08<04:12,  1.01it/s]
+ 60%|█████▉    | 375/630 [07:09<04:11,  1.01it/s]
+ 60%|█████▉    | 376/630 [07:10<04:09,  1.02it/s]
+ 60%|█████▉    | 377/630 [07:11<04:08,  1.02it/s]
+ 60%|██████    | 378/630 [07:12<03:25,  1.23it/s]EPOCH_RESULT {"epoch": 6, "optimizer_step": 378, "train_examples_seen": 1992, "train_task_loss": 0.5596747187725511, "train_weighted_aux_loss": 0.3212966454555711, "train_total_loss": 0.8809713953470131, "val_task_loss": 0.5764730675632216, "active_experts": {"10": 9}, "peak_vram_gib": 15.39632797241211, "accuracy": 0.6947791164658634, "fold_val_selection_score": 0.6947791164658634, "holdout_split": "validation", "holdout_examples": 277, "holdout_task_loss": 0.6559068151759757, "holdout_accuracy": 0.6534296028880866, "router_W_norm": 127.49792430908434, "router_W_relative_change": 0.0005549091430025578, "router_grad_norm_mean": 0.0025775931760428734, "epoch_seconds": 73.80565249700066}
+ROUTER_SUMMARY {"10": {"train_mean_k": 4.474358693828727, "train_frac_k0": 0.0, "holdout_mean_k": 4.477554137347952, "holdout_frac_k0": 0.0, "rho_median": 0.006699355161191512, "w_norm_mean": 31.874473571777344, "active": 9}}
+
+ 60%|██████    | 379/630 [07:25<19:08,  4.58s/it]
+ 60%|██████    | 380/630 [07:26<14:34,  3.50s/it]
+ 60%|██████    | 381/630 [07:27<11:22,  2.74s/it]
+ 61%|██████    | 382/630 [07:28<09:08,  2.21s/it]
+ 61%|██████    | 383/630 [07:29<07:35,  1.84s/it]
+ 61%|██████    | 384/630 [07:30<06:29,  1.58s/it]
+ 61%|██████    | 385/630 [07:31<05:57,  1.46s/it]
+ 61%|██████▏   | 386/630 [07:32<05:21,  1.32s/it]
+ 61%|██████▏   | 387/630 [07:33<04:56,  1.22s/it]
+ 62%|██████▏   | 388/630 [07:34<04:37,  1.15s/it]
+ 62%|██████▏   | 389/630 [07:35<04:24,  1.10s/it]
+ 62%|██████▏   | 390/630 [07:36<04:14,  1.06s/it]
+ 62%|██████▏   | 391/630 [07:37<04:08,  1.04s/it]
+ 62%|██████▏   | 392/630 [07:38<04:03,  1.02s/it]
+ 62%|██████▏   | 393/630 [07:39<03:59,  1.01s/it]
+ 63%|██████▎   | 394/630 [07:40<03:55,  1.00it/s]
+ 63%|██████▎   | 395/630 [07:41<03:53,  1.01it/s]
+ 63%|██████▎   | 396/630 [07:42<03:51,  1.01it/s]
+ 63%|██████▎   | 397/630 [07:43<03:49,  1.01it/s]
+ 63%|██████▎   | 398/630 [07:44<03:48,  1.02it/s]
+ 63%|██████▎   | 399/630 [07:45<03:47,  1.02it/s]
+ 63%|██████▎   | 400/630 [07:46<03:45,  1.02it/s]
+ 64%|██████▎   | 401/630 [07:47<03:45,  1.02it/s]
+ 64%|██████▍   | 402/630 [07:48<03:43,  1.02it/s]
+ 64%|██████▍   | 403/630 [07:49<03:42,  1.02it/s]
+ 64%|██████▍   | 404/630 [07:50<03:41,  1.02it/s]
+ 64%|██████▍   | 405/630 [07:51<03:39,  1.02it/s]
+ 64%|██████▍   | 406/630 [07:52<03:39,  1.02it/s]
+ 65%|██████▍   | 407/630 [07:53<03:38,  1.02it/s]
+ 65%|██████▍   | 408/630 [07:54<03:37,  1.02it/s]
+ 65%|██████▍   | 409/630 [07:55<03:36,  1.02it/s]
+ 65%|██████▌   | 410/630 [07:56<03:35,  1.02it/s]
+ 65%|██████▌   | 411/630 [07:57<03:34,  1.02it/s]
+ 65%|██████▌   | 412/630 [07:58<03:33,  1.02it/s]
+ 66%|██████▌   | 413/630 [07:59<03:32,  1.02it/s]
+ 66%|██████▌   | 414/630 [08:00<03:31,  1.02it/s]
+ 66%|██████▌   | 415/630 [08:01<03:30,  1.02it/s]
+ 66%|██████▌   | 416/630 [08:02<03:29,  1.02it/s]
+ 66%|██████▌   | 417/630 [08:03<03:28,  1.02it/s]
+ 66%|██████▋   | 418/630 [08:03<03:27,  1.02it/s]
+ 67%|██████▋   | 419/630 [08:04<03:26,  1.02it/s]
+ 67%|██████▋   | 420/630 [08:05<03:25,  1.02it/s]
+ 67%|██████▋   | 421/630 [08:06<03:24,  1.02it/s]
+ 67%|██████▋   | 422/630 [08:07<03:25,  1.01it/s]
+ 67%|██████▋   | 423/630 [08:08<03:23,  1.02it/s]
+ 67%|██████▋   | 424/630 [08:09<03:22,  1.02it/s]
+ 67%|██████▋   | 425/630 [08:10<03:21,  1.02it/s]
+ 68%|██████▊   | 426/630 [08:11<03:21,  1.01it/s]Adaptive update: From 9 experts -> 9 experts
+
+ 68%|██████▊   | 427/630 [08:12<03:19,  1.02it/s]
+ 68%|██████▊   | 428/630 [08:13<03:18,  1.02it/s]
+ 68%|██████▊   | 429/630 [08:14<03:17,  1.02it/s]
+ 68%|██████▊   | 430/630 [08:15<03:16,  1.02it/s]
+ 68%|██████▊   | 431/630 [08:16<03:24,  1.03s/it]
+ 69%|██████▊   | 432/630 [08:17<03:21,  1.02s/it]
+ 69%|██████▊   | 433/630 [08:18<03:17,  1.00s/it]
+ 69%|██████▉   | 434/630 [08:19<03:15,  1.00it/s]
+ 69%|██████▉   | 435/630 [08:20<03:13,  1.01it/s]
+ 69%|██████▉   | 436/630 [08:21<03:11,  1.01it/s]
+ 69%|██████▉   | 437/630 [08:22<03:10,  1.01it/s]
+ 70%|██████▉   | 438/630 [08:23<03:10,  1.01it/s]
+ 70%|██████▉   | 439/630 [08:24<03:09,  1.01it/s]
+ 70%|██████▉   | 440/630 [08:25<03:07,  1.01it/s]
+ 70%|███████   | 441/630 [08:26<02:34,  1.22it/s]EPOCH_RESULT {"epoch": 7, "optimizer_step": 441, "train_examples_seen": 1992, "train_task_loss": 0.4260859834142478, "train_weighted_aux_loss": 0.32116591499512454, "train_total_loss": 0.7472517021209839, "val_task_loss": 0.6086634287393715, "active_experts": {"10": 9}, "peak_vram_gib": 15.396282196044922, "accuracy": 0.7048192771084337, "fold_val_selection_score": 0.7048192771084337, "holdout_split": "validation", "holdout_examples": 277, "holdout_task_loss": 0.7229452855642953, "holdout_accuracy": 0.6425992779783394, "router_W_norm": 127.45493995428345, "router_W_relative_change": 0.0004415618216839213, "router_grad_norm_mean": 0.00257633157294414, "epoch_seconds": 73.94835910500024}
+ROUTER_SUMMARY {"10": {"train_mean_k": 4.477480434417919, "train_frac_k0": 0.0, "holdout_mean_k": 4.4960999290896195, "holdout_frac_k0": 0.0, "rho_median": 0.00862952671137226, "w_norm_mean": 31.86372673511505, "active": 9}}
+
+ 70%|███████   | 442/630 [08:39<14:21,  4.58s/it]
+ 70%|███████   | 443/630 [08:40<10:54,  3.50s/it]
+ 70%|███████   | 444/630 [08:41<08:30,  2.74s/it]
+ 71%|███████   | 445/630 [08:42<06:50,  2.22s/it]
+ 71%|███████   | 446/630 [08:43<05:39,  1.84s/it]
+ 71%|███████   | 447/630 [08:44<04:49,  1.58s/it]
+ 71%|███████   | 448/630 [08:45<04:15,  1.40s/it]
+ 71%|███████▏  | 449/630 [08:46<03:51,  1.28s/it]
+ 71%|███████▏  | 450/630 [08:47<03:33,  1.19s/it]
+ 72%|███████▏  | 451/630 [08:48<03:21,  1.13s/it]
+ 72%|███████▏  | 452/630 [08:49<03:12,  1.08s/it]
+ 72%|███████▏  | 453/630 [08:50<03:06,  1.05s/it]
+ 72%|███████▏  | 454/630 [08:51<03:01,  1.03s/it]
+ 72%|███████▏  | 455/630 [08:52<02:57,  1.02s/it]
+ 72%|███████▏  | 456/630 [08:53<02:54,  1.00s/it]
+ 73%|███████▎  | 457/630 [08:54<02:52,  1.00it/s]
+ 73%|███████▎  | 458/630 [08:55<02:50,  1.01it/s]
+ 73%|███████▎  | 459/630 [08:56<02:48,  1.01it/s]
+ 73%|███████▎  | 460/630 [08:57<02:47,  1.01it/s]
+ 73%|███████▎  | 461/630 [08:58<02:46,  1.02it/s]
+ 73%|███████▎  | 462/630 [08:59<02:44,  1.02it/s]
+ 73%|███████▎  | 463/630 [09:00<02:43,  1.02it/s]
+ 74%|███████▎  | 464/630 [09:01<02:42,  1.02it/s]
+ 74%|███████▍  | 465/630 [09:02<02:41,  1.02it/s]
+ 74%|███████▍  | 466/630 [09:03<02:40,  1.02it/s]
+ 74%|███████▍  | 467/630 [09:04<02:39,  1.02it/s]
+ 74%|███████▍  | 468/630 [09:05<02:38,  1.02it/s]
+ 74%|███████▍  | 469/630 [09:06<02:37,  1.02it/s]
+ 75%|███████▍  | 470/630 [09:06<02:36,  1.02it/s]
+ 75%|███████▍  | 471/630 [09:07<02:35,  1.02it/s]
+ 75%|███████▍  | 472/630 [09:08<02:34,  1.02it/s]
+ 75%|███████▌  | 473/630 [09:09<02:33,  1.02it/s]
+ 75%|███████▌  | 474/630 [09:10<02:32,  1.02it/s]
+ 75%|███████▌  | 475/630 [09:11<02:31,  1.02it/s]
+ 76%|███████▌  | 476/630 [09:13<02:39,  1.03s/it]
+ 76%|███████▌  | 477/630 [09:14<02:35,  1.02s/it]
+ 76%|███████▌  | 478/630 [09:15<02:33,  1.01s/it]
+ 76%|███████▌  | 479/630 [09:16<02:31,  1.00s/it]
+ 76%|███████▌  | 480/630 [09:17<02:29,  1.00it/s]
+ 76%|███████▋  | 481/630 [09:17<02:27,  1.01it/s]
+ 77%|███████▋  | 482/630 [09:18<02:26,  1.01it/s]
+ 77%|███████▋  | 483/630 [09:19<02:24,  1.01it/s]
+ 77%|███████▋  | 484/630 [09:20<02:23,  1.01it/s]
+ 77%|███████▋  | 485/630 [09:21<02:22,  1.02it/s]
+ 77%|███████▋  | 486/630 [09:22<02:21,  1.02it/s]
+ 77%|███████▋  | 487/630 [09:23<02:20,  1.02it/s]
+ 77%|███████▋  | 488/630 [09:24<02:20,  1.01it/s]
+ 78%|███████▊  | 489/630 [09:25<02:19,  1.01it/s]Adaptive update: From 9 experts -> 9 experts
+
+ 78%|███████▊  | 490/630 [09:26<02:18,  1.01it/s]
+ 78%|███████▊  | 491/630 [09:27<02:17,  1.01it/s]
+ 78%|███████▊  | 492/630 [09:28<02:15,  1.02it/s]
+ 78%|███████▊  | 493/630 [09:29<02:14,  1.02it/s]
+ 78%|███████▊  | 494/630 [09:30<02:13,  1.02it/s]
+ 79%|███████▊  | 495/630 [09:31<02:12,  1.02it/s]
+ 79%|███████▊  | 496/630 [09:32<02:11,  1.02it/s]
+ 79%|███████▉  | 497/630 [09:33<02:10,  1.02it/s]
+ 79%|███████▉  | 498/630 [09:34<02:09,  1.02it/s]
+ 79%|███████▉  | 499/630 [09:35<02:08,  1.02it/s]
+ 79%|███████▉  | 500/630 [09:36<02:07,  1.02it/s]
+ 80%|███████▉  | 501/630 [09:37<02:06,  1.02it/s]
+ 80%|███████▉  | 502/630 [09:38<02:05,  1.02it/s]
+ 80%|███████▉  | 503/630 [09:39<02:04,  1.02it/s]
+ 80%|████████  | 504/630 [09:40<01:42,  1.23it/s]EPOCH_RESULT {"epoch": 8, "optimizer_step": 504, "train_examples_seen": 1992, "train_task_loss": 0.27035043230018463, "train_weighted_aux_loss": 0.3210671546468773, "train_total_loss": 0.5914174888028677, "val_task_loss": 0.682287085965934, "active_experts": {"10": 9}, "peak_vram_gib": 15.39632797241211, "accuracy": 0.7128514056224899, "fold_val_selection_score": 0.7128514056224899, "holdout_split": "validation", "holdout_examples": 277, "holdout_task_loss": 0.8305630184683128, "holdout_accuracy": 0.6498194945848376, "router_W_norm": 127.42401228281112, "router_W_relative_change": 0.0003181324296172036, "router_grad_norm_mean": 0.0025763287484988585, "epoch_seconds": 73.71889170400027}
+ROUTER_SUMMARY {"10": {"train_mean_k": 4.500244341845182, "train_frac_k0": 0.0, "holdout_mean_k": 4.515191185294278, "holdout_frac_k0": 0.0, "rho_median": 0.00988195135483591, "w_norm_mean": 31.855992317199707, "active": 9}}
+EARLY_STOPPING epoch=8 best_val_loss=0.576473
+
+ 80%|████████  | 504/630 [09:52<02:28,  1.18s/it]
+FOLD_FINISHED {"status": "completed", "mode": "full", "config_hash": "e1c500b16b15bd7c62e613a203b8175d3ae1955df018ed7f41319ff353231e18", "task": "rte", "fold": 3, "model_seed": 0, "gate_init_seed": 0, "router_initialization": {"gate_init": "gaussian", "gate_init_scale": 32.0, "gate_backward": "formula", "eval_k0_rule": "argmax_weight1", "model_seed": 0, "training_rng_reset_to_model_seed": true, "routers": ["bert.encoder.layer.10.mlp.gates.0.sim_matrix"], "max_column_norm_error": 1.71661376953125e-05}, "variant": "C", "learning_rate": 2e-05, "weight_decay": 0.01, "precision": "fp16", "gate": {"gate_init": "gaussian", "gate_init_scale": 32.0, "gate_backward": "formula", "eval_k0_rule": "argmax_weight1", "router_no_decay": true, "min_epochs": 5}, "min_train_task_loss": 0.27035043230018463, "train_stuck": false, "epochs_completed": 8, "selection": "validation_loss_min_delta", "best_epoch": 6, "selected_val_task_loss": 0.5764730675632216, "checkpoint": null, "checkpoint_estimated_bytes": 944183380, "fold_val_best": {"accuracy": 0.6947791164658634}, "fold_val_last": {"accuracy": 0.7128514056224899}, "holdout_split": "validation", "holdout_examples": 277, "holdout_best": {"accuracy": 0.6534296028880866}, "holdout_last": {"accuracy": 0.6498194945848376}, "total_epoch_seconds": 592.1334169350021, "wall_seconds_this_process": 599.1008128120002, "peak_vram_gib": 15.396377563476562, "run_directory": "/content/drive/MyDrive/dynmoe_project/runs/bs32_k5_467e2004a17a/seed_0/rte/fold_03/s0_lr2e-05"}
