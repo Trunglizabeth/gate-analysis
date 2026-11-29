@@ -199,7 +199,8 @@ def main():
     (out / f'audit_{opt.task}.json').write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding='utf-8')
     md = [f'# Kiểm kê tham số — {opt.task}, fold {opt.fold + 1}, model seed {opt.seed}, gate seed {gate_seed}', '',
           f"BERT dense trước khi chuyển MoE: {n_dense:,} tham số. Cấu hình: `{json.dumps(report['experiment'])}`", '',
-          pa.format_table(rows, 'Sau một lần backward trên batch thật (không gọi optimizer.step)'), '']
+          pa.format_table(pa.router_rows(rows), 'Chỉ phần gate MoE: W (sim_matrix), G (gates), mask'), '',
+          pa.format_table(rows, 'Toàn mô hình, sau một lần backward trên batch thật (không gọi optimizer.step)'), '']
     for i, info in report['layers'].items():
         e, f = info['experts'], info['ffn_equivalence_eval']
         md += [f'### Layer {i}', '',

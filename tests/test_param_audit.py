@@ -125,10 +125,13 @@ def test_totals_match_model_and_theory():
     exp = pa.expected_moe_layer_counts(H, INTER, P, REPEAT, N_ACTIVE)
     assert rows['moe_experts_active']['total'] == exp['experts_active']
     assert rows['moe_experts_inactive']['total'] == exp['experts_inactive']
-    assert rows['moe_router_W']['total'] == exp['router_W']
-    assert rows['moe_router_G']['total'] == exp['router_G']
+    assert rows['moe_router_W_active']['total'] == exp['router_W_active'] == H * N_ACTIVE
+    assert rows['moe_router_W_active']['total'] + rows['moe_router_W_inactive']['total'] == exp['router_W']
+    assert rows['moe_router_G_active']['total'] == N_ACTIVE
+    assert rows['moe_router_G_active']['total'] + rows['moe_router_G_inactive']['total'] == exp['router_G']
     assert rows['moe_ffn_unused']['total'] == exp['ffn_unused']
-    assert rows['moe_router_W']['weight_decay'] == [0.0]
+    assert rows['moe_router_W_active']['weight_decay'] == [0.0]
+    assert list(pa.router_rows(rows)) == list(pa.ROUTER_GROUPS)
     assert len(details) == len(list(model.parameters()))
 
 
@@ -142,7 +145,28 @@ def test_grad_only_reaches_used_parameters():
     assert rows['moe_experts_inactive']['got_grad'] == 0         # expert tắt không nhận gradient
     assert rows['moe_router_mask']['got_grad'] == 0
     assert rows['moe_experts_active']['got_grad'] > 0
-    assert rows['moe_router_W']['got_grad'] > 0
+    assert rows['moe_router_W_active']['got_grad'] == rows['moe_router_W_active']['total']
+    assert rows['moe_router_W_inactive']['got_grad'] == 0      # chưa có loss phụ
+    assert rows['moe_router_G_active']['got_grad'] > 0
+    assert rows['moe_router_G_inactive']['got_grad'] == 0
+
+
+def test_aux_loss_reaches_inactive_router_columns():
+    """L_simp lấy trung bình trên cả pool, không nhân mask: cột W của expert tắt vẫn nhận gradient, G thì không."""
+    import losses
+    model, opt = _model_and_opt()
+    model.train()
+    out = model(torch.randint(0, 50, (4, 6)))
+    gate = model.bert.encoder.layer[MOE].mlp.gates[0]
+    loss = torch.nn.functional.cross_entropy(out, torch.randint(0, 2, (24,)))
+    loss = loss + 0.01 * losses.diverse_and_simple_gate_loss(None, None, gate.sim_matrix, gate.experts_mask)
+    loss.backward()
+    rows, _ = pa.parameter_table(model, [MOE], opt, with_grad=True)
+    assert rows['moe_router_W_inactive']['got_grad'] == rows['moe_router_W_inactive']['total']
+    assert rows['moe_router_G_inactive']['got_grad'] == 0
+    g_inactive = gate.sim_matrix.grad[:, N_ACTIVE:]
+    W_hat = torch.nn.functional.normalize(gate.sim_matrix.detach()[:, N_ACTIVE:], dim=0)
+    assert torch.allclose(g_inactive, 0.01 * W_hat / P, atol=1e-7)   # đúng bằng α·ŵ_e/P
     assert rows['classifier']['got_grad'] == rows['classifier']['total']
 
 
@@ -165,13 +189,15 @@ def test_expected_counts_bert_large_dynmoe():
     assert exp['per_expert'] == exp['ffn_unused'] == 8_393_728
     assert exp['experts_total'] == 134_299_648
     assert exp['router_W'] + exp['router_G'] == 16_400
+    assert exp['router_W_active'] + exp['router_G_active'] == 9_225
+    assert exp['router_routing_dof_active'] == 9_216
 
 
 def test_format_table_runs():
     model, opt = _model_and_opt()
     rows, _ = pa.parameter_table(model, [MOE], opt)
     md = pa.format_table(rows, 'x')
-    assert '| moe_router_W |' in md and '**Tổng**' in md
+    assert '| moe_router_W_active |' in md and '**Tổng**' in md
 
 
 if __name__ == '__main__':

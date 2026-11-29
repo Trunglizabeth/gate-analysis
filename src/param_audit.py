@@ -31,8 +31,10 @@ GROUPS = (
     'moe_ffn_unused',           # intermediate.dense / output.dense gốc của layer MoE (không còn được gọi)
     'moe_experts_active',
     'moe_experts_inactive',
-    'moe_router_W',             # sim_matrix
-    'moe_router_G',             # gates (ngưỡng)
+    'moe_router_W_active',      # cột của sim_matrix ứng với expert đang bật
+    'moe_router_W_inactive',    # cột của expert đang tắt (chỉ nhận gradient của L_simp)
+    'moe_router_G_active',      # ngưỡng G_e của expert đang bật
+    'moe_router_G_inactive',
     'moe_router_mask',          # experts_mask (không học)
     'pooler',
     'classifier',
@@ -41,7 +43,8 @@ GROUPS = (
 
 
 def classify(name, moe_layers):
-    """Nhóm của một tham số theo tên. Expert trả về 'moe_experts' (chưa tách bật/tắt)."""
+    """Nhóm của một tham số theo tên. Expert, W, G trả về nhóm chưa tách bật/tắt
+    ('moe_experts', 'moe_router_W', 'moe_router_G'); parameter_table tách tiếp theo experts_mask."""
     if name.startswith('classifier.') or name.startswith('score.'):
         return 'classifier'
     if '.pooler.' in name or name.startswith('pooler.'):
@@ -97,14 +100,19 @@ def _optimizer_decay(optimizer):
     return {id(p): float(group.get('weight_decay', 0.0)) for group in optimizer.param_groups for p in group['params']}
 
 
-def _nonzero_grad_count(p, rows=None):
-    """Số phần tử có gradient khác 0 (rows: chỉ xét các hàng theo chiều đầu)."""
+def _nonzero_grad_count(p, sel=None, dim=0):
+    """Số phần tử có gradient khác 0 (sel: mask bool chọn lát cắt theo chiều `dim`)."""
     if p.grad is None:
         return 0
     g = p.grad.detach()
-    if rows is not None:
-        g = g[rows]
+    if sel is not None:
+        g = g.index_select(dim, torch.nonzero(sel.to(g.device), as_tuple=False).view(-1))
     return int((g != 0).sum().item())
+
+
+# Nhóm được tách theo expert bật/tắt: (tên nhóm, chiều mang chỉ số expert).
+_SPLIT = {'moe_experts': ('moe_experts', 0), 'moe_router_W': ('moe_router_W', 1),
+          'moe_router_G': ('moe_router_G', 0)}
 
 
 def parameter_table(model, moe_layers, optimizer=None, with_grad=False):
@@ -122,7 +130,7 @@ def parameter_table(model, moe_layers, optimizer=None, with_grad=False):
                        for g in GROUPS)
     details = []
 
-    def add(group, n, p, rows_sel=None):
+    def add(group, n, p, sel=None, dim=0):
         r = rows[group]
         r['total'] += n
         if p.requires_grad:
@@ -131,7 +139,7 @@ def parameter_table(model, moe_layers, optimizer=None, with_grad=False):
             r['in_optimizer'] += n
             r['weight_decay'].add(decay[id(p)])
         if with_grad:
-            r['got_grad'] += _nonzero_grad_count(p, rows_sel)
+            r['got_grad'] += _nonzero_grad_count(p, sel, dim)
 
     for name, p in model.named_parameters():
         group = classify(name, moe_layers)
@@ -142,21 +150,31 @@ def parameter_table(model, moe_layers, optimizer=None, with_grad=False):
         if with_grad:
             entry['got_grad'] = _nonzero_grad_count(p)
         details.append(entry)
-        if group != 'moe_experts':
+        if group not in _SPLIT:
             add(group, p.numel(), p)
             continue
+        prefix, dim = _SPLIT[group]
         mask = masks.get(_layer_of(name))
-        if mask is None or p.dim() == 0 or p.shape[0] != mask.numel():
+        if mask is None or p.dim() <= dim or p.shape[dim] != mask.numel():
             raise RuntimeError(f'Không tách được expert bật/tắt cho {name} (shape {tuple(p.shape)}).')
-        per_expert = p[0].numel()
+        per_expert = p.numel() // mask.numel()
         n_on = int(mask.sum())
-        add('moe_experts_active', per_expert * n_on, p, mask)
-        add('moe_experts_inactive', per_expert * (mask.numel() - n_on), p, ~mask)
+        add(prefix + '_active', per_expert * n_on, p, mask, dim)
+        add(prefix + '_inactive', per_expert * (mask.numel() - n_on), p, ~mask, dim)
 
     for r in rows.values():
         r['weight_decay'] = sorted(r['weight_decay'])
     rows = OrderedDict((g, r) for g, r in rows.items() if r['total'] > 0)
     return rows, details
+
+
+ROUTER_GROUPS = ('moe_router_W_active', 'moe_router_W_inactive', 'moe_router_G_active',
+                 'moe_router_G_inactive', 'moe_router_mask')
+
+
+def router_rows(rows):
+    """Chỉ phần gate của MoE (W, G, mask), cùng định dạng với parameter_table."""
+    return OrderedDict((g, rows[g]) for g in ROUTER_GROUPS if g in rows)
 
 
 def totals(rows):
@@ -211,6 +229,9 @@ def expected_moe_layer_counts(hidden, intermediate, max_expert_num, expert_repea
         'experts_active': active * per_expert,
         'experts_inactive': (P - active) * per_expert,
         'router_W': hidden * P, 'router_G': P, 'router_mask': P,
+        'router_W_active': hidden * active, 'router_G_active': active,
+        # Gate dùng cosine nên độ dài cột không ảnh hưởng routing: mỗi cột có d − 1 bậc tự do (hướng).
+        'router_routing_dof_active': (hidden - 1) * active + active,
         'ffn_unused': 2 * hidden * intermediate + intermediate + hidden,
     }
 
