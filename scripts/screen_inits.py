@@ -25,7 +25,7 @@ sys.path.insert(0, str(REPO_ROOT / 'src'))
 def parse():
     p = argparse.ArgumentParser()
     p.add_argument('--config', required=True)
-    p.add_argument('--tasks', nargs='+', default=['mrpc', 'cola', 'rte'])
+    p.add_argument('--tasks', nargs='+', default=None, help='mặc định: mọi task trong cấu hình')
     p.add_argument('--fold', type=int, default=0)
     p.add_argument('--gate_seeds', default='0-31')
     p.add_argument('--n_examples', type=int, default=1024, help='số mẫu train của fold dùng để lấy token')
@@ -45,7 +45,8 @@ def layer_inputs(cfg, task, fold, n, batch_size, device):
     pool = load_from_disk(str(data_path / 'dataset'))['train']
     split = json.loads((data_path / f'fold_{fold + 1:02d}.json').read_text())
     rows = pool.select(split['train_indices'][:n])
-    keys = {'cola': ('sentence', None), 'mrpc': ('sentence1', 'sentence2'), 'rte': ('sentence1', 'sentence2')}[task]
+    keys = {'cola': ('sentence', None), 'mrpc': ('sentence1', 'sentence2'), 'rte': ('sentence1', 'sentence2'),
+            'mnli': ('premise', 'hypothesis')}[task]
     snap = cfg['paths']['model_snapshot']
     tok = AutoTokenizer.from_pretrained(snap, cache_dir=cfg['paths']['cache'])
     model = AutoModel.from_pretrained(snap, cache_dir=cfg['paths']['cache']).to(device).eval()
@@ -83,7 +84,7 @@ def main():
               'gate_init': exp['gate_init'], 'gate_init_scale': exp['gate_init_scale'],
               'pool_size': exp['max_expert_num'], 'n_active': exp['num_experts'],
               'fold': opt.fold + 1, 'gate_seeds': seeds, 'tasks': {}}
-    for task in opt.tasks:
+    for task in (opt.tasks or exp['tasks']):
         x, layer = layer_inputs(cfg, task, opt.fold, opt.n_examples, opt.batch_size, device)
         rows = []
         for g in seeds:

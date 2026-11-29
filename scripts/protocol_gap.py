@@ -14,7 +14,7 @@ import json
 import statistics as st
 from pathlib import Path
 
-METRICS = {'mrpc': ['accuracy', 'f1'], 'cola': ['matthews_correlation'], 'rte': ['accuracy']}
+METRICS = {'mrpc': ['accuracy', 'f1'], 'cola': ['matthews_correlation'], 'rte': ['accuracy'], 'mnli': ['accuracy']}
 
 
 def label(run_dir):

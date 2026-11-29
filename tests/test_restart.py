@@ -132,7 +132,7 @@ def test_select_restarts_end_to_end():
                        check=True, capture_output=True, env=env)
         plan = json.loads((tmp / 'restarts' / 'full_plan.json').read_text())
         info = plan['tasks']['rte']
-        assert info['top'] == [3, 1, 0] and info['train'] == [3, 1] and info['reuse_baseline_gate0']
+        assert info['top'] == [3, 1, 0] and info['train'] == [3, 1] and info['gate0_source'] == 'baseline'
         assert info['gate0_vs_baseline_epoch1_val_loss_diff'] == 0.0
         # Tầng 2: gate 3 có val loss thấp nhất ở mọi fold nhưng holdout thấp hơn baseline 1 điểm.
         for fold in range(1, 6):

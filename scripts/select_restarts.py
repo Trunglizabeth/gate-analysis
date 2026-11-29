@@ -1,8 +1,9 @@
 """Tổng hợp các tầng khởi tạo nhiều lần và chọn ứng viên. Chỉ đọc file, không cần GPU.
 
   screen  Đọc tầng 1 (fold 1, mỗi gate seed), xếp hạng theo val task loss của fold, ghi full_plan.json với
-          top K mỗi task. Gate seed 0 = baseline cùng cấu hình: nếu lọt top K thì dùng lại run baseline,
-          không train lại. Kiểm tra tái lập: epoch 1 của gate 0 phải khớp epoch 1 của baseline.
+          top K mỗi task. Gate seed 0 luôn là mốc so sánh ở tầng 2: nếu run_dir đã có baseline đủ 5 fold
+          (seed_<s>/<task>/fold_<k>) thì dùng lại log đó, nếu không thì gate 0 được thêm vào danh sách train.
+          Kiểm tra tái lập: epoch 1 của gate 0 phải khớp epoch 1 của baseline (khi có baseline).
   full    Đọc tầng 2 + baseline, với mỗi (task, fold) chọn gate seed có val loss của fold nhỏ nhất, báo
           holdout của lượt được chọn, so với gate 0 và với phân bố của các ứng viên.
 
@@ -104,9 +105,14 @@ def cmd_screen(opt, cfg):
         sub = rs.rank([r for r in rows if r['task'] == task])
         top = [r['gate_seed'] for r in sub[:opt.k]]
         vals = [r['selected_val_task_loss'] for r in sub]
-        info = {'n_gate_seeds': len(sub), 'top': top,
-                'train': [g for g in top if not (g == 0 and opt.reuse_baseline)],
-                'reuse_baseline_gate0': 0 in top and opt.reuse_baseline,
+        base_ok = opt.reuse_baseline and all(
+            baseline_summary(opt.run_dir, opt.seed, task, f, lr, None, exp['early_stopping_min_delta'], layer)
+            for f in range(1, exp['n_splits'] + 1))
+        train = [g for g in top if not (g == 0 and base_ok)]
+        if not base_ok and 0 not in train:
+            train.append(0)               # mốc so sánh: gate 0 cùng giao thức tầng 2
+        info = {'n_gate_seeds': len(sub), 'top': top, 'train': train,
+                'gate0_source': 'baseline' if base_ok else 'full',
                 'val_loss': rs.spread(vals),
                 'holdout_primary': rs.spread(rs.primary_score(task, r['holdout']) for r in sub)}
         # Kiểm tra tái lập: gate 0 epoch 1 so với baseline epoch 1 (cùng model seed, cùng cấu hình).
@@ -138,10 +144,12 @@ def cmd_full(opt, cfg):
         chosen_scores, gate0_scores, cand_means = [], [], []
         for fold in range(1, exp['n_splits'] + 1):
             cands = [dict(r, source='full') for r in results if r['task'] == task and r['fold'] == fold]
-            base = baseline_summary(opt.run_dir, opt.seed, task, fold, lr, epochs, md, layer)
-            if base is not None:
-                cands.append(base)       # gate 0 luôn là mốc so sánh, cắt về cùng số epoch
-            missing = [g for g in info['top'] if g not in {c['gate_seed'] for c in cands}]
+            if not any(c['gate_seed'] == 0 for c in cands):
+                base = baseline_summary(opt.run_dir, opt.seed, task, fold, lr, epochs, md, layer)
+                if base is not None:
+                    cands.append(base)   # gate 0 từ baseline, cắt về cùng số epoch với tầng 2
+            gate0 = next((c for c in cands if c['gate_seed'] == 0), None)
+            missing = [g for g in set(info['top']) | {0} if g not in {c['gate_seed'] for c in cands}]
             if missing:
                 print(f'{task} fold {fold}: thiếu gate seed {missing}, bỏ qua fold này.')
                 continue
@@ -152,8 +160,7 @@ def cmd_full(opt, cfg):
                                  'chosen': c is best, 'primary_holdout': rs.primary_score(task, c['holdout'])})
             chosen_scores.append(rs.primary_score(task, best['holdout']))
             cand_means.append(sum(rs.primary_score(task, c['holdout']) for c in pool) / len(pool))
-            if base is not None:
-                gate0_scores.append(rs.primary_score(task, base['holdout']))
+            gate0_scores.append(rs.primary_score(task, gate0['holdout']))
         if chosen_scores:
             summary[task] = {'folds': len(chosen_scores), 'epochs_cap': epochs,
                              'best_of_k_holdout': rs.spread(chosen_scores),

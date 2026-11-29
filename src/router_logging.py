@@ -57,7 +57,7 @@ def find_gates(model, layers):
 
 
 class RouterMonitor:
-    PHASES = ('train', 'val', 'holdout')
+    PHASES = ('train', 'val', 'holdout', 'holdout2')   # holdout2: holdout phụ (MNLI mismatched)
 
     def __init__(self, model, layers, aux_weight, output_dir, capture_examples=64, aux_loss_fn=None):
         self.gates = find_gates(model, layers)

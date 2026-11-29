@@ -8,11 +8,12 @@ Nhóm: Trung, Kiên, Tiến, Nhân.
 
 | Thư mục | Nội dung |
 |---|---|
-| `configs/` | Mỗi thí nghiệm một file YAML (task, seed, init, lr, epoch…) |
-| `src/` | Code chính, viết thành module `.py` (gate, loss, data, train, logging) |
-| `scripts/` | Lệnh chạy: train K-fold, tổng hợp kết quả, vẽ hình |
+| `configs/` | Mỗi thí nghiệm một file JSON (task, init, lr, epoch, lấy mẫu MNLI…); notebook chọn bằng `DYNMOE_CONFIG` |
+| `src/` | Module dùng chung: gate, loss phụ, log router, kiểm kê tham số, khởi tạo nhiều lần |
+| `scripts/runner/` | Pipeline train: chuẩn bị dữ liệu và fold, trainer K-fold, worker một fold, vẽ hình |
+| `scripts/` | Kiểm kê tham số, khởi tạo nhiều lần (3 tầng), so sánh giao thức, tổng hợp |
 | `tests/` | Kiểm tra gradient (so với autograd), kiểm tra fold không trùng nhau |
-| `notebooks/` | Notebook khám phá / Colab. Đặt tên: `YYYY-MM-DD_nguoi-viet_noi-dung.ipynb` |
+| `notebooks/` | Notebook Colab chỉ cài môi trường và gọi script (bản hiện hành: `2026-11-29_group-gate_runner.ipynb`). Đặt tên: `YYYY-MM-DD_nguoi-viet_noi-dung.ipynb` |
 | `splits/` | Indices của từng fold (nhỏ, commit được) |
 | `results/tables/` | Bảng tổng hợp CSV/JSON (không lưu log thô) |
 | `results/figures/` | Hình PNG/PDF dùng trong bài |
@@ -28,6 +29,14 @@ Nhóm: Trung, Kiên, Tiến, Nhân.
 | Dữ liệu GLUE đã xử lý | GCS bucket: `gs://<ten-bucket>/data/` |
 | Log thô `runs/<RUN_ID>/` | GCS bucket: `gs://<ten-bucket>/runs/` |
 | Checkpoint | GCS bucket: `gs://<ten-bucket>/checkpoints/` |
+
+## Kiểm tra trên CPU
+
+```bash
+python tests/test_runner.py   # tương tự cho các file tests/test_*.py
+```
+
+`tests/test_gate.py`, `tests/test_losses.py` cần biến `DYNMOE_TUTEL_DIR` trỏ tới `<DynMoE>/EMoE/tutel/tutel`.
 
 ## Cài đặt
 
@@ -46,4 +55,6 @@ pip install -r requirements.txt
 
 - Không commit token, `.env`, file credential Google Cloud.
 - Mỗi kết quả trong bài phải truy ngược được về config và RUN_ID.
-- Code dùng lại nhiều lần thì chuyển từ `notebooks/` sang `src/`.
+- **Notebook gọi, `.py` làm.** Code chạy nằm trong `src/` hoặc `scripts/`, có test trong `tests/` (chạy được trên CPU);
+  notebook chỉ cài môi trường, chép file từ repo và gọi script. Không nhúng code vào notebook.
+- Chạy trên Colab ở một commit cố định (`DYNMOE_GROUP_COMMIT`); mỗi `result.json` ghi commit và sha256 của trainer.

@@ -19,7 +19,8 @@ import torch
 import torch.nn.functional as F
 
 RESTART_VERSION = 'restart-v1'
-TASK_METRICS = {'mrpc': ['accuracy', 'f1'], 'cola': ['matthews_correlation'], 'rte': ['accuracy']}
+TASK_METRICS = {'mrpc': ['accuracy', 'f1'], 'cola': ['matthews_correlation'], 'rte': ['accuracy'],
+                'mnli': ['accuracy']}
 STAGES = ('screen', 'full')
 
 
@@ -79,6 +80,9 @@ def trainer_argv(cfg, task, fold, seed, output_dir, epochs, patience, min_epochs
         '--cv_router_capture', str(exp['router_capture_examples']),
         '--cache_dir', cfg['paths']['cache'], '--output_dir', str(output_dir),
     ]
+    holdout2 = (exp.get('holdout2_split') or {}).get(task)
+    if holdout2:
+        argv += ['--cv_holdout2_split', holdout2]
     if exp.get('log_router_weights'):
         argv.append('--cv_w_diagnostics')
     if exp.get('router_no_decay'):
@@ -162,6 +166,9 @@ def summarize_history(history, task, max_epoch=None, min_delta=1e-4, layer=None)
            'fold_val': {m: row[m] for m in TASK_METRICS[task]},
            'holdout': {m: row['holdout_' + m] for m in TASK_METRICS[task]},
            'holdout_task_loss': row['holdout_task_loss']}
+    if 'holdout2_task_loss' in row:     # MNLI: validation_mismatched
+        out['holdout2'] = {m: row['holdout2_' + m] for m in TASK_METRICS[task]}
+        out['holdout2_task_loss'] = row['holdout2_task_loss']
     router = (row.get('router') or {}).get(str(layer)) if layer is not None else None
     if router:
         ho, gr = router.get('holdout') or {}, router.get('grad') or {}

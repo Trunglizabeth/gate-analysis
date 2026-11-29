@@ -52,6 +52,18 @@ def parse():
     return p.parse_args()
 
 
+def code_versions(cfg):
+    """sha256 của trainer thực sự được import và commit của repo nhóm, để truy ngược kết quả về code."""
+    trainer = Path(cfg['paths']['language']) / 'dynmoe_cv_train.py'
+    try:
+        commit = subprocess.check_output(['git', '-C', str(REPO_ROOT), 'rev-parse', 'HEAD'], text=True).strip()
+        dirty = bool(subprocess.check_output(['git', '-C', str(REPO_ROOT), 'status', '--porcelain'], text=True).strip())
+    except (OSError, subprocess.CalledProcessError):
+        commit, dirty = None, None
+    return {'trainer_sha256': hashlib.sha256(trainer.read_bytes()).hexdigest() if trainer.exists() else None,
+            'group_repo_commit': commit, 'group_repo_dirty': dirty}
+
+
 def run_one(opt, cfg, cfg_path, config_hash, gate_seed, train):
     exp = cfg['experiment']
     epochs = opt.epochs or (1 if opt.stage == 'screen' else 3)
@@ -101,7 +113,7 @@ def run_one(opt, cfg, cfg_path, config_hash, gate_seed, train):
                   'wall_seconds': time.perf_counter() - started,
                   'epoch_seconds': [r['epoch_seconds'] for r in history],
                   'peak_vram_gib': max(r['peak_vram_gib'] for r in history),
-                  'run_directory': str(run), **summary}
+                  'run_directory': str(run), **code_versions(cfg), **summary}
         atomic_json(success, record)
         atomic_json(base / 'status.json', {'status': 'completed', 'stage': stage, 'gate_seed': gate_seed})
         print('RESTART_FINISHED ' + json.dumps({k: record[k] for k in (

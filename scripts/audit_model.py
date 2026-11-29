@@ -29,7 +29,7 @@ sys.path.insert(0, str(REPO_ROOT / 'src'))
 def parse():
     p = argparse.ArgumentParser()
     p.add_argument('--config', required=True, help='run_config.json do notebook tạo')
-    p.add_argument('--task', choices=['mrpc', 'cola', 'rte'], required=True)
+    p.add_argument('--task', choices=['mrpc', 'cola', 'rte', 'mnli'], required=True)
     p.add_argument('--fold', type=int, default=0)
     p.add_argument('--seed', type=int, default=0, help='model seed')
     p.add_argument('--gate_seed', type=int, default=None, help='mặc định bằng --seed (như fold_worker)')
@@ -88,7 +88,8 @@ def load_batch(cfg, task, fold, n, tokenizer, max_length, device):
     split = json.loads((data_path / f'fold_{fold + 1:02d}.json').read_text())
     ids = split['train_indices'][:n]
     rows = pool.select(ids)
-    keys = {'cola': ('sentence', None), 'mrpc': ('sentence1', 'sentence2'), 'rte': ('sentence1', 'sentence2')}[task]
+    keys = {'cola': ('sentence', None), 'mrpc': ('sentence1', 'sentence2'), 'rte': ('sentence1', 'sentence2'),
+            'mnli': ('premise', 'hypothesis')}[task]
     texts = (rows[keys[0]],) if keys[1] is None else (rows[keys[0]], rows[keys[1]])
     enc = tokenizer(*texts, max_length=max_length, truncation=True)
     feats = [{k: enc[k][i] for k in enc} | {'labels': rows['label'][i]} for i in range(len(rows))]
