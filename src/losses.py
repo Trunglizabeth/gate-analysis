@@ -7,7 +7,12 @@ Ký hiệu: W = sim_matrix (d x P), P = kích thước pool, a = experts_mask (P
 
 File này chỉ phụ thuộc torch: notebook chép nó vào tutel/impls/group_losses.py và
 ghi đè `losses.diverse_and_simple_gate_loss` của Tutel.
+
+Ablation thành phần (Việc 5): biến môi trường DYNMOE_AUX_COMPONENTS = 'both' (mặc định, như DynMoE) | 'div' | 'simp',
+đọc mỗi lần gọi. Hệ số α nằm ngoài file này (--aux_loss_weight của trainer).
 """
+import os
+
 import torch
 import torch.nn.functional as F
 
@@ -30,12 +35,29 @@ def simplicity_loss(W):
     return W.norm(dim=0).mean()
 
 
+AUX_COMPONENTS = ('both', 'div', 'simp')
+
+
+def aux_components():
+    """(c_div, c_simp) theo DYNMOE_AUX_COMPONENTS."""
+    name = os.environ.get('DYNMOE_AUX_COMPONENTS', 'both')
+    assert name in AUX_COMPONENTS, f'DYNMOE_AUX_COMPONENTS không hợp lệ: {name}'
+    return {'both': (1.0, 1.0), 'div': (1.0, 0.0), 'simp': (0.0, 1.0)}[name]
+
+
 def diverse_and_simple_gate_loss(scores_w_noise, top_ids, gates, expert_mask):
     """Cùng chữ ký với tutel.impls.losses.diverse_and_simple_gate_loss.
 
     `gates` ở đây là sim_matrix (d x P), `expert_mask` là a (P). Hai tham số đầu không dùng.
+    Mặc định trả về L_div + L_simp như DynMoE; xem DYNMOE_AUX_COMPONENTS ở đầu file.
     """
-    return diversity_loss(gates, expert_mask) + simplicity_loss(gates)
+    c_div, c_simp = aux_components()
+    loss = 0.0
+    if c_div:
+        loss = loss + c_div * diversity_loss(gates, expert_mask)
+    if c_simp:
+        loss = loss + c_simp * simplicity_loss(gates)
+    return loss
 
 
 @torch.no_grad()

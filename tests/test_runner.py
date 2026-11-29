@@ -42,6 +42,7 @@ def parse_args():
     p.add_argument('--weight_decay', type=float)
     p.add_argument('--cv_min_delta', type=float, default=1e-4)
     p.add_argument('--use_fp16', action='store_true')
+    p.add_argument('--to_MoE', action='store_true')
     p.add_argument('--save_model', action='store_true')
     args, _ = p.parse_known_args()
     args.argv = list(sys.argv)
@@ -52,7 +53,8 @@ def main(args, seed=0, lr=3e-5):
     out = Path(args.output_dir) / f's{seed}_lr{lr}'
     out.mkdir(parents=True, exist_ok=True)
     gate_seed = int(os.environ['DYNMOE_GATE_INIT_SEED'])
-    (out / 'argv.json').write_text(json.dumps({'argv': args.argv, 'gate_seed': gate_seed}))
+    (out / 'argv.json').write_text(json.dumps({'argv': args.argv, 'gate_seed': gate_seed,
+                                               'env_aux': os.environ.get('DYNMOE_AUX_COMPONENTS')}))
     metrics = METRICS[args.task_name]
     n_ho = int(os.environ['FAKE_HOLDOUT_N'])
     n_ho2 = int(os.environ.get('FAKE_HOLDOUT2_N', '0'))
@@ -66,8 +68,9 @@ def main(args, seed=0, lr=3e-5):
                'fold_val_selection_score': sum(score.values()) / len(score),
                'holdout_split': args.cv_holdout_split, 'holdout_examples': n_ho,
                'holdout_task_loss': val + 0.01, **{'holdout_' + m: v - 0.02 for m, v in score.items()},
-               'router': {'10': {'params': {'active': [1] * 9 + [0] * 7}, 'holdout': {'mean_k': 4.0, 'frac_k0': 0.0},
-                                 'grad': {'rho_median': 0.02}}},
+               'router': {'10': {'params': {'active': [1] * 9 + [0] * 7, 'w_norm': [1.0] * 16, 'G': [0.0] * 16},
+                                 'holdout': {'mean_k': 4.0, 'frac_k0': 0.0},
+                                 'grad': {'rho_median': 0.02}}} if args.to_MoE else {},
                'epoch_seconds': 1.0, 'peak_vram_gib': 1.0}
         if args.cv_holdout2_split:
             row.update({'holdout2_split': args.cv_holdout2_split, 'holdout2_examples': n_ho2,
@@ -81,7 +84,8 @@ def main(args, seed=0, lr=3e-5):
                 'checkpoint': None}))
     (out / 'history.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))
     (out / 'router_init.json').write_text(json.dumps({
-        'gate_init': os.environ['DYNMOE_GATE_INIT'], 'gate_init_scale': float(os.environ['DYNMOE_GATE_INIT_SCALE']),
+        'gate_init': os.environ['DYNMOE_GATE_INIT'] if args.to_MoE else 'dense',
+        'gate_init_scale': float(os.environ['DYNMOE_GATE_INIT_SCALE']),
         'model_seed': seed, 'training_rng_reset_to_model_seed': True}))
     (out / 'done').write_text(json.dumps(best_metrics))
     return best_metrics, sum(best_metrics.values()) / len(best_metrics)
@@ -120,10 +124,14 @@ def test_trainer_only_changes_planned_spots():
     old = (OLD / 'dynmoe_cv_train.py').read_text(encoding='utf-8').splitlines()
     new = (RUNNER / 'dynmoe_cv_train.py').read_text(encoding='utf-8').splitlines()
     removed = [l for l in difflib.ndiff(old, new) if l.startswith('- ')]
-    assert len(removed) == 5, removed
     allowed = ("assert len(set(part['label'])) == 2", "raw_datasets = DatasetDict({'train': sub_train",
                'eval_dataset = processed_datasets["validation_matched"', 'if args.task_name == "mnli":',
-               "for part in (sub_train, sub_val, sub_holdout):")
+               "for part in (sub_train, sub_val, sub_holdout):",
+               # Việc 3–5: nhánh dense / đóng băng router bọc quanh hai dòng cũ (thụt lề thêm một mức).
+               'from router_logging import RouterMonitor', '_cv_reset_training_rng(model, seed, output_dir)',
+               'router_monitor = RouterMonitor(model, args.moe_layers', 'capture_examples=args.cv_router_capture)',
+               "'active_experts': _cv_active_experts(model, args.moe_layers),")
+    assert len(removed) == 10, removed
     for line in removed:
         assert any(a in line for a in allowed), line
 
@@ -225,7 +233,7 @@ def test_configs_consistent():
     assert exp['holdout_split']['mnli'] == 'validation_matched'
     assert exp['holdout2_split'] == {'mnli': 'validation_mismatched'}
     # Ngoài các khóa thêm cho MNLI, mọi giá trị giống run e142a3d9377f.
-    added = {'holdout2_split', 'train_subsample', 'subsample_seed', 'task_overrides'}
+    added = {'holdout2_split', 'train_subsample', 'subsample_seed', 'task_overrides', 'log_router_epoch0'}
     for k, v in run['experiment'].items():
         if k not in ('tasks', 'holdout_split'):
             assert exp[k] == v, k

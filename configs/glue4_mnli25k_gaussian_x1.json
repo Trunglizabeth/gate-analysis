@@ -1,5 +1,5 @@
 {
-  "_comment": "Gaussian ×1, 4 task. MNLI: 25.000 mẫu train lấy phân tầng (seed 42), holdout = validation_matched, holdout phụ = validation_mismatched, 3 epoch không dừng sớm. Task khác giữ cấu hình của e142a3d9377f.",
+  "_comment": "Gaussian ×1, 4 task. MNLI: 25.000 mẫu train lấy phân tầng (seed 42), holdout = validation_matched, holdout phụ = validation_mismatched, 3 epoch không dừng sớm. Task khác giữ cấu hình của e142a3d9377f. Có log routing ở epoch 0 (log_router_epoch0).",
   "experiment": {
     "gate_init": "gaussian",
     "gate_init_scale": 1.0,
@@ -64,7 +64,8 @@
     },
     "seeds": [
       0
-    ]
+    ],
+    "log_router_epoch0": true
   },
   "execution": {
     "smoke_steps": 8,

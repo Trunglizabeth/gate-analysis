@@ -49,6 +49,8 @@ def parse():
     p.add_argument('--epochs', type=int, default=None, help='mặc định: screen 1, full 3')
     p.add_argument('--smoke_steps', type=int, default=0, help='> 0: chỉ chạy thử vài bước, ghi vào stage_smoke')
     p.add_argument('--isolate', action='store_true', help='mỗi gate seed một process riêng')
+    p.add_argument('--variant_json', default=None,
+                   help='biến thể Việc 3–5, ví dụ \'{"name": "freeze_router", "trainer_args": ["--cv_freeze_router"]}\'')
     return p.parse_args()
 
 
@@ -64,30 +66,37 @@ def code_versions(cfg):
             'group_repo_commit': commit, 'group_repo_dirty': dirty}
 
 
-def run_one(opt, cfg, cfg_path, config_hash, gate_seed, train):
+def run_one(opt, cfg, cfg_path, config_hash, gate_seed, train, variant=None):
+    cfg = rs.apply_variant(cfg, variant)
     exp = cfg['experiment']
     epochs = opt.epochs or (1 if opt.stage == 'screen' else 3)
     stage = opt.stage + ('_smoke' if opt.smoke_steps else '')
-    base = rs.stage_dir(cfg_path.parent, stage, opt.seed, gate_seed, opt.task, opt.fold)
+    base = rs.stage_dir(cfg_path.parent, stage, opt.seed, gate_seed, opt.task, opt.fold,
+                        variant=variant['name'] if variant else None)
     base.mkdir(parents=True, exist_ok=True)
     success = base / 'result.json'
     if success.exists():
         old = json.loads(success.read_text())
         assert old['config_hash'] == config_hash and old['gate_seed'] == gate_seed and old['epochs'] == epochs, \
             f'{success} được tạo với cấu hình khác; xóa thư mục này nếu muốn chạy lại.'
+        assert old.get('variant') == variant, f'{success} thuộc biến thể khác; xóa thư mục này nếu muốn chạy lại.'
         print('SKIP_COMPLETED', base, flush=True)
         return old
     run = base / f"s{opt.seed}_lr{exp['learning_rate']}"
     for old_npz in run.glob('router_tokens_*.npz'):
         old_npz.unlink()
-    for name in ['history.jsonl', 'train.log', 'selection.json', 'router_init.json', 'done',
+    for name in ['history.jsonl', 'train.log', 'selection.json', 'router_init.json', 'router_epoch0.json', 'done',
                  'best_val_loss_ckpt.pth', 'best_val_loss_ckpt.pth.tmp']:
         (run / name).unlink(missing_ok=True)
 
     os.environ.update(rs.gate_env(exp, gate_seed))
+    if variant:
+        os.environ.update(variant['env'])
+    dense = bool(variant and variant['dense'])
     # Không dừng sớm: chạy đủ `epochs`, chọn epoch theo val loss trong số đó.
     sys.argv = rs.trainer_argv(cfg, opt.task, opt.fold, opt.seed, base, epochs, patience=0,
-                               min_epochs=epochs, max_train_steps=opt.smoke_steps or None)
+                               min_epochs=epochs, max_train_steps=opt.smoke_steps or None,
+                               dense=dense, extra=variant['trainer_args'] if variant else ())
     args = train.parse_args()
     args.with_tracking = True
     assert not args.save_model
@@ -99,7 +108,7 @@ def run_one(opt, cfg, cfg_path, config_hash, gate_seed, train):
         assert [r['epoch'] for r in history] == list(range(1, len(history) + 1))
         assert opt.smoke_steps or len(history) == epochs, 'Chưa chạy đủ số epoch.'
         audit = json.loads((run / 'router_init.json').read_text(encoding='utf-8'))
-        assert audit['gate_init'] == exp['gate_init'] and audit['model_seed'] == opt.seed
+        assert audit['gate_init'] == ('dense' if dense else exp['gate_init']) and audit['model_seed'] == opt.seed
         assert os.environ['DYNMOE_GATE_INIT_SEED'] == str(gate_seed)
         layer = int(exp['moe_layers'][0])
         summary = rs.summarize_history(history, opt.task, max_epoch=epochs,
@@ -108,7 +117,8 @@ def run_one(opt, cfg, cfg_path, config_hash, gate_seed, train):
         assert selection['selected_epoch'] == summary['selected_epoch'], 'Luật chọn epoch lệch với trainer.'
         record = {'status': 'completed', 'version': rs.RESTART_VERSION, 'stage': stage, 'epochs': epochs,
                   'config_hash': config_hash, 'task': opt.task, 'fold': opt.fold + 1,
-                  'model_seed': opt.seed, 'gate_seed': gate_seed,
+                  'model_seed': opt.seed, 'gate_seed': gate_seed, 'variant': variant,
+                  'aux_loss_weight': exp['aux_loss_weight'], 'learning_rate': exp['learning_rate'],
                   'gate_init': exp['gate_init'], 'gate_init_scale': exp['gate_init_scale'],
                   'wall_seconds': time.perf_counter() - started,
                   'epoch_seconds': [r['epoch_seconds'] for r in history],
@@ -132,6 +142,7 @@ def main():
     cfg = json.loads(cfg_path.read_text())
     config_hash = hashlib.sha256(cfg_path.read_bytes()).hexdigest()
     seeds = rs.parse_gate_seeds(opt.gate_seeds)
+    variant = rs.parse_variant(opt.variant_json) if opt.variant_json else None
     if opt.isolate and len(seeds) > 1:
         for g in seeds:
             cmd = [sys.executable, '-u', __file__, *[a for a in sys.argv[1:]]]
@@ -146,7 +157,7 @@ def main():
     failed = []
     for g in seeds:
         try:
-            run_one(opt, cfg, cfg_path, config_hash, g, train)
+            run_one(opt, cfg, cfg_path, config_hash, g, train, variant)
         except Exception as error:  # noqa: BLE001 - ghi lại rồi chạy gate seed kế tiếp
             failed.append((g, repr(error)))
             print(f'RESTART_FAILED gate {g}: {error!r}', flush=True)

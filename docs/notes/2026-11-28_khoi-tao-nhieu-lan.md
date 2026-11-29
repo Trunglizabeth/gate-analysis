@@ -44,6 +44,8 @@ L4 khoảng 4,8 CU/giờ (kiểm lại trong Colab → Resources). `R` và `K` �
    `RESTART_ISOLATE = True` (mỗi gate seed một process, chậm hơn ~30–40 s/lượt).
 6. Các cell sau Cell 19 theo thứ tự: tầng 0 → tầng 1 → chọn top K → tầng 2 → tổng hợp.
 7. Cell 13 (baseline đủ fold theo cấu hình, 10 epoch với task nhỏ, 3 epoch với MNLI) là tùy chọn, không cần cho Bước 2.
+8. Cell 20–24: Việc 3–5 (biến thể so với cấu hình gốc, chọn hyperparameter, ablation loss phụ, tổng hợp).
+   Xem `docs/notes/2026-11-29_viec-3-4-5.md`.
 
 Bị ngắt giữa chừng thì chạy lại đúng cell đó: lượt đã có `result.json` được bỏ qua, lượt dở được train lại từ đầu.
 Hai runtime: chia task cho mỗi runtime ở tầng 1 và tầng 2 (cùng Drive, thư mục khác nhau nên không đè nhau).

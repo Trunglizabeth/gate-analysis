@@ -19,7 +19,7 @@
 """ Finetuning a 🤗 Transformers model for sequence classification on GLUE."""
 import argparse
 import shutil
-from router_logging import RouterMonitor
+from router_logging import NullRouterMonitor, RouterMonitor
 import time
 from datasets import DatasetDict, load_from_disk
 import json
@@ -267,6 +267,12 @@ def parse_args():
     parser.add_argument('--cv_router_capture', type=int, default=64)
     parser.add_argument('--cv_min_delta', type=float, default=1e-4)
     parser.add_argument('--cv_w_diagnostics', action='store_true')
+    # Biến thể cho Việc 3–5 (mặc định tắt: chạy đúng như bản cũ).
+    parser.add_argument('--cv_router_lr', type=float, default=None,
+                        help='learning rate riêng cho router (sim_matrix, gates); mặc định dùng lr chung')
+    parser.add_argument('--cv_freeze_router', action='store_true', help='giữ router cố định tại khởi tạo')
+    parser.add_argument('--cv_router_epoch0', action='store_true',
+                        help='chấm holdout trước khi train để lưu routing ở epoch 0 (router_epoch0.json + npz)')
     args = parser.parse_args()
 
     # Sanity checks
@@ -571,9 +577,25 @@ def main(args, seed=0, lr=3e-5):
                     param.requires_grad = False
         # print(model)
     
-    _cv_reset_training_rng(model, seed, output_dir)
-    router_monitor = RouterMonitor(model, args.moe_layers, args.aux_loss_weight, output_dir,
-                                   capture_examples=args.cv_router_capture)
+    if args.to_MoE:
+        _cv_reset_training_rng(model, seed, output_dir)
+        if args.cv_freeze_router:
+            frozen = [n for n, p in model.named_parameters()
+                      if 'mlp.gates.' in n and (n.endswith('sim_matrix') or n.endswith('.gates'))]
+            assert frozen, 'Không thấy tham số router để đóng băng.'
+            for n, p in model.named_parameters():
+                if n in frozen:
+                    p.requires_grad = False
+            print('ROUTER_FROZEN', frozen, flush=True)
+        router_monitor = RouterMonitor(model, args.moe_layers, args.aux_loss_weight, output_dir,
+                                       capture_examples=args.cv_router_capture)
+    else:
+        # BERT dense (đối chứng của Việc 3): không có router; vẫn đặt lại RNG như nhánh MoE.
+        set_seed(int(seed))
+        Path(output_dir, 'router_init.json').write_text(json.dumps(
+            {'gate_init': 'dense', 'model_seed': int(seed), 'training_rng_reset_to_model_seed': True}, indent=2),
+            encoding='utf-8')
+        router_monitor = NullRouterMonitor()
 
     if args.freeze or args.freeze_layer or args.tune_moe_layers_only:
         print("====== Freeze ======")
@@ -739,6 +761,17 @@ def main(args, seed=0, lr=3e-5):
             "weight_decay": 0.0,
         },
     ]
+    if args.cv_router_lr is not None:
+        # Router thành nhóm riêng với lr riêng; scheduler tuyến tính giảm mọi nhóm theo cùng tỉ lệ.
+        router_ids = {id(p) for n, p in model.named_parameters() if 'mlp.gates.' in n}
+        assert router_ids, 'Không thấy tham số router.'
+        router_group = {'params': [p for n, p in model.named_parameters() if id(p) in router_ids],
+                        'weight_decay': 0.0 if args.cv_router_no_decay else args.weight_decay,
+                        'lr': args.cv_router_lr}
+        for group in optimizer_grouped_parameters:
+            group['params'] = [p for p in group['params'] if id(p) not in router_ids]
+        optimizer_grouped_parameters.append(router_group)
+        print('ROUTER_LR', args.cv_router_lr, flush=True)
     optimizer = torch.optim.AdamW(optimizer_grouped_parameters, lr=lr)
 
     # Scheduler and math around the number of training steps.
@@ -855,6 +888,22 @@ def main(args, seed=0, lr=3e-5):
     #         for i, layer in enumerate(model.transformer.h):
     #             if i in args.moe_layers:
     #                 layer.mlp.begin_record_routing()
+
+    if args.to_MoE and args.cv_router_epoch0:
+        # Routing trước khi train (epoch 0) trên holdout; giữ nguyên trạng thái RNG để phần train không đổi.
+        rng_state = (random.getstate(), np.random.get_state(), torch.get_rng_state(),
+                     torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None)
+        model.eval()
+        with torch.no_grad():
+            for holdout_batch in holdout_dataloader:
+                router_monitor.set_batch(holdout_batch, 'holdout', capture=True)
+                model(**holdout_batch)
+        epoch0 = router_monitor.end_epoch(0)
+        Path(output_dir, 'router_epoch0.json').write_text(json.dumps(epoch0, allow_nan=False), encoding='utf-8')
+        random.setstate(rng_state[0]); np.random.set_state(rng_state[1]); torch.set_rng_state(rng_state[2])
+        if rng_state[3] is not None:
+            torch.cuda.set_rng_state_all(rng_state[3])
+        print('ROUTER_EPOCH0 ' + json.dumps(_cv_router_brief(epoch0)), flush=True)
 
     for epoch in range(starting_epoch, args.num_train_epochs):
         
@@ -1043,7 +1092,7 @@ def main(args, seed=0, lr=3e-5):
             'train_weighted_aux_loss': train_aux_sum / train_examples_seen,
             'train_total_loss': total_loss.item() / train_examples_seen,
             'val_task_loss': val_loss_sum / val_examples_seen,
-            'active_experts': _cv_active_experts(model, args.moe_layers),
+            'active_experts': _cv_active_experts(model, args.moe_layers) if args.to_MoE else {},
             'peak_vram_gib': torch.cuda.max_memory_allocated() / 1024**3,
             **eval_metric,
             # Điểm tổng hợp trên fold validation, dùng để theo dõi.

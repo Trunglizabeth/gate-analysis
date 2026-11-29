@@ -113,6 +113,8 @@ def main():
         argv.append('--cv_w_diagnostics')
     if exp['router_no_decay']:
         argv.append('--cv_router_no_decay')
+    if exp.get('log_router_epoch0'):
+        argv.append('--cv_router_epoch0')
     if options.mode == 'smoke':
         argv += ['--max_train_steps', str(cfg['execution']['smoke_steps'])]
     elif options.mode == 'trend':

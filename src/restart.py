@@ -10,8 +10,10 @@ biệt quy được về khởi tạo router. Gate seed 0 với model seed 0 ch�
 
 File chỉ phụ thuộc torch (và gate.py của nhóm).
 """
+import copy
 import json
 import math
+import re
 import statistics as st
 from pathlib import Path
 
@@ -25,14 +27,49 @@ STAGES = ('screen', 'full')
 
 
 # ----------------------------------------------------------------------------- bố cục thư mục
-def stage_dir(run_root, stage, seed, gate_seed, task, fold):
+def stage_dir(run_root, stage, seed, gate_seed, task, fold, variant=None):
     """<run_root>/restarts/<stage>/seed_<s>/gate_<g>/<task>/fold_<k> (fold đánh số từ 0 như worker).
 
     stage: 'screen' | 'full', hoặc 'screen_smoke' | 'full_smoke' cho lượt chạy thử.
+    variant: tên biến thể (Việc 3–5) -> <run_root>/variants/<tên>/<stage>/...; None = cấu hình gốc.
     """
     assert stage in STAGES or stage in tuple(s + '_smoke' for s in STAGES), stage
-    return (Path(run_root) / 'restarts' / stage / f'seed_{seed}' / f'gate_{gate_seed:02d}'
-            / task / f'fold_{fold + 1:02d}')
+    root = Path(run_root) / ('restarts' if variant is None else Path('variants') / variant)
+    return root / stage / f'seed_{seed}' / f'gate_{gate_seed:02d}' / task / f'fold_{fold + 1:02d}'
+
+
+# ----------------------------------------------------------------------------- biến thể (Việc 3–5)
+VARIANT_KEYS = {'name', 'exp', 'trainer_args', 'env', 'dense', 'note'}
+ALLOWED_EXP_OVERRIDES = {'aux_loss_weight', 'learning_rate', 'weight_decay'}
+ALLOWED_TRAINER_ARGS = {'--cv_router_lr', '--cv_freeze_router'}
+ALLOWED_ENV = {'DYNMOE_AUX_COMPONENTS'}
+
+
+def parse_variant(spec):
+    """Chuẩn hóa và kiểm tra một biến thể: {'name', 'exp': {...}, 'trainer_args': [...], 'env': {...}, 'dense'}.
+
+    Chỉ cho phép đúng các nút cần cho Việc 3–5, để không lỡ đổi phần khác của cấu hình.
+    """
+    v = json.loads(spec) if isinstance(spec, str) else dict(spec)
+    assert set(v) <= VARIANT_KEYS, set(v) - VARIANT_KEYS
+    assert re.fullmatch(r'[a-z0-9][a-z0-9_.-]*', v.get('name', '')), f"tên biến thể không hợp lệ: {v.get('name')}"
+    out = {'name': v['name'], 'exp': dict(v.get('exp') or {}), 'trainer_args': [str(a) for a in v.get('trainer_args') or []],
+           'env': {k: str(x) for k, x in (v.get('env') or {}).items()}, 'dense': bool(v.get('dense', False)),
+           'note': v.get('note', '')}
+    assert set(out['exp']) <= ALLOWED_EXP_OVERRIDES, out['exp']
+    assert {a for a in out['trainer_args'] if a.startswith('--')} <= ALLOWED_TRAINER_ARGS, out['trainer_args']
+    assert set(out['env']) <= ALLOWED_ENV, out['env']
+    if out['env'].get('DYNMOE_AUX_COMPONENTS') not in (None, 'both', 'div', 'simp'):
+        raise ValueError(out['env'])
+    return out
+
+
+def apply_variant(cfg, variant):
+    """Bản sao cfg với các giá trị experiment bị ghi đè bởi biến thể."""
+    out = copy.deepcopy(cfg)
+    if variant:
+        out['experiment'].update(variant['exp'])
+    return out
 
 
 def parse_gate_seeds(text):
@@ -54,8 +91,12 @@ def parse_gate_seeds(text):
 
 
 # ----------------------------------------------------------------------------- lệnh cho trainer
-def trainer_argv(cfg, task, fold, seed, output_dir, epochs, patience, min_epochs, max_train_steps=None):
-    """Cùng các cờ fold_worker truyền cho dynmoe_cv_train; chỉ đổi số epoch và luật dừng."""
+def trainer_argv(cfg, task, fold, seed, output_dir, epochs, patience, min_epochs, max_train_steps=None,
+                 dense=False, extra=()):
+    """Cùng các cờ fold_worker truyền cho dynmoe_cv_train; chỉ đổi số epoch và luật dừng.
+
+    dense=True: BERT dense (bỏ --to_MoE), đối chứng của Việc 3. extra: cờ thêm của biến thể.
+    """
     exp = cfg['experiment']
     argv = [
         'dynmoe_cv_train.py', '--task_name', task,
@@ -85,11 +126,15 @@ def trainer_argv(cfg, task, fold, seed, output_dir, epochs, patience, min_epochs
         argv += ['--cv_holdout2_split', holdout2]
     if exp.get('log_router_weights'):
         argv.append('--cv_w_diagnostics')
-    if exp.get('router_no_decay'):
+    if exp.get('router_no_decay') and not dense:
         argv.append('--cv_router_no_decay')
+    if exp.get('log_router_epoch0') and not dense:
+        argv.append('--cv_router_epoch0')
     if max_train_steps:
         argv += ['--max_train_steps', str(int(max_train_steps))]
-    return argv
+    if dense:
+        argv.remove('--to_MoE')
+    return argv + [str(a) for a in extra]
 
 
 def gate_env(exp, gate_seed):
@@ -98,7 +143,10 @@ def gate_env(exp, gate_seed):
             'DYNMOE_GATE_INIT': exp['gate_init'],
             'DYNMOE_GATE_INIT_SCALE': str(float(exp['gate_init_scale'])),
             'DYNMOE_GATE_BACKWARD': exp['gate_backward'],
-            'DYNMOE_GATE_EVAL_K0': exp['eval_k0_rule']}
+            'DYNMOE_GATE_EVAL_K0': exp['eval_k0_rule'],
+            # Mặc định đủ hai thành phần (như DynMoE); biến thể ghi đè sau. Đặt lại mỗi lượt để
+            # các lượt chạy chung một process không thừa kế giá trị của lượt trước.
+            'DYNMOE_AUX_COMPONENTS': 'both'}
 
 
 # ----------------------------------------------------------------------------- tầng 0

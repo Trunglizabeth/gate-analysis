@@ -27,6 +27,73 @@ import torch
 ROUTER_LOGGING_VERSION = 'router-logging-v1'
 
 
+def _default_aux_parts():
+    """(diversity_loss, simplicity_loss, aux_components) cùng nguồn với loss đang train."""
+    try:
+        from tutel.impls.group_losses import aux_components, diversity_loss, simplicity_loss
+    except ImportError:
+        from losses import aux_components, diversity_loss, simplicity_loss
+    return diversity_loss, simplicity_loss, aux_components
+
+
+def _cos(a, b):
+    na, nb = float(a.norm()), float(b.norm())
+    return float((a * b).sum()) / (na * nb) if na > 0 and nb > 0 else float('nan')
+
+
+def _mean(values):
+    vals = [v for v in values if v is not None and math.isfinite(v)]
+    return float(np.mean(vals)) if vals else None
+
+
+EXPERT_TENSORS = ('batched_fc1_w', 'batched_fc1_bias', 'batched_fc2_w', 'batched_fc2_bias')
+
+
+def find_moe_layers(model, layers):
+    base = getattr(model, 'module', model)
+    return {int(i): base.bert.encoder.layer[int(i)].mlp for i in layers}
+
+
+@torch.no_grad()
+def expert_divergence(experts, mask, init):
+    """Expert tách khỏi nhau bao nhiêu (mọi expert bắt đầu là cùng một bản sao FFN).
+
+    init: {tên tensor: tensor của một expert lúc khởi tạo}. Trả về khoảng cách tương đối
+    ||θ_e − θ_init|| / ||θ_init|| cho mỗi expert đang bật và ||θ_e − θ_f|| / ||θ_init|| giữa các cặp đang bật.
+    """
+    ref = math.sqrt(sum(float(t.float().square().sum()) for t in init.values()))
+    active = [int(e) for e in torch.nonzero(mask.cpu() > 0.5, as_tuple=False).view(-1).tolist()]
+    tensors = {n: getattr(experts, n).detach() for n in EXPERT_TENSORS}
+
+    def dist(x_of, y_of):
+        return math.sqrt(sum(float((x_of(n).float() - y_of(n).float()).square().sum())
+                             for n in EXPERT_TENSORS)) / ref
+
+    from_init = {e: dist(lambda n, e=e: tensors[n][e], lambda n: init[n]) for e in active}
+    pairs = [dist(lambda n, e=e: tensors[n][e], lambda n, f=f: tensors[n][f])
+             for i, e in enumerate(active) for f in active[i + 1:]]
+    return {'active': active,
+            'from_init': {str(e): v for e, v in from_init.items()},
+            'from_init_mean': _mean(from_init.values()),
+            'pair_mean': _mean(pairs), 'pair_max': max(pairs) if pairs else 0.0}
+
+
+class NullRouterMonitor:
+    """Thay RouterMonitor khi chạy BERT dense (không có MoE): cùng giao diện, không ghi gì."""
+
+    def set_batch(self, batch, phase, capture=False):
+        pass
+
+    def on_after_backward(self, loss_scale=1.0):
+        pass
+
+    def end_epoch(self, epoch):
+        return {}
+
+    def close(self):
+        pass
+
+
 def _default_aux_loss():
     try:
         from tutel.impls.losses import diverse_and_simple_gate_loss  # bản đã được ghi đè bằng loss của nhóm
@@ -59,10 +126,20 @@ def find_gates(model, layers):
 class RouterMonitor:
     PHASES = ('train', 'val', 'holdout', 'holdout2')   # holdout2: holdout phụ (MNLI mismatched)
 
-    def __init__(self, model, layers, aux_weight, output_dir, capture_examples=64, aux_loss_fn=None):
+    def __init__(self, model, layers, aux_weight, output_dir, capture_examples=64, aux_loss_fn=None,
+                 track_experts=True):
         self.gates = find_gates(model, layers)
         self.aux_weight = float(aux_weight)
         self.aux_loss_fn = aux_loss_fn or _default_aux_loss()
+        self.div_fn, self.simp_fn, self.components_fn = _default_aux_parts()
+        # Bản sao một expert lúc khởi tạo (mọi expert là cùng một bản sao FFN) để đo độ tách theo epoch.
+        self.expert_init = {}
+        if track_experts:
+            for layer, mlp in find_moe_layers(model, layers).items():
+                experts = getattr(mlp, 'experts', None)
+                if experts is not None and all(hasattr(experts, n) for n in EXPERT_TENSORS):
+                    self.expert_init[layer] = (experts, {n: getattr(experts, n).detach()[0].float().clone()
+                                                         for n in EXPERT_TENSORS})
         self.output_dir = Path(output_dir)
         self.capture_examples = int(capture_examples)
         self.phase, self.mask, self.batch = None, None, None
@@ -79,7 +156,11 @@ class RouterMonitor:
     def _reset_epoch(self):
         self.stats = {}            # (phase, layer) -> dict tensor
         self.grad = {layer: {'steps': 0, 'skipped': 0, 'task_sq': None, 'aux_sq': None, 'G_sq': None,
-                             'rho': [], 'task_radial': []} for layer in self.gates}
+                             'rho': [], 'task_radial': [],
+                             # Việc 5: tách hai thành phần của loss phụ
+                             'L_div': [], 'L_simp': [], 'n_task': [], 'n_div': [], 'n_simp': [],
+                             'cos_task_div': [], 'cos_task_simp': [], 'cos_div_simp': []}
+                     for layer in self.gates}
         self.captured = {layer: [] for layer in self.gates}
         self.capture_left = self.capture_examples
 
@@ -186,6 +267,24 @@ class RouterMonitor:
                 aux = self.aux_weight * self.aux_loss_fn(None, None, Wg, a)
                 g_aux, = torch.autograd.grad(aux, Wg)
             g_task = gW - g_aux
+            # Hai thành phần, cùng hệ số α và cùng lựa chọn DYNMOE_AUX_COMPONENTS với loss đang train.
+            c_div, c_simp = self.components_fn()
+            with torch.enable_grad():
+                Wd = W.clone().requires_grad_(True)
+                L_div = self.div_fn(Wd, a)
+                g_div, = torch.autograd.grad(L_div, Wd)
+                Ws = W.clone().requires_grad_(True)
+                L_simp = self.simp_fn(Ws)
+                g_simp, = torch.autograd.grad(L_simp, Ws)
+            g_div, g_simp = self.aux_weight * c_div * g_div, self.aux_weight * c_simp * g_simp
+            acc['L_div'].append(float(L_div.detach()))
+            acc['L_simp'].append(float(L_simp.detach()))
+            acc['n_task'].append(float(g_task.norm()))
+            acc['n_div'].append(float(g_div.norm()))
+            acc['n_simp'].append(float(g_simp.norm()))
+            acc['cos_task_div'].append(_cos(g_task, g_div))
+            acc['cos_task_simp'].append(_cos(g_task, g_simp))
+            acc['cos_div_simp'].append(_cos(g_div, g_simp))
             W_hat = W / W.norm(dim=0, keepdim=True).clamp_min(1e-12)
             task_col = g_task.norm(dim=0).double()
             aux_col = g_aux.norm(dim=0).double()
@@ -250,8 +349,24 @@ class RouterMonitor:
                     'rho_median': _finite(np.median(rho)) if rho.size else None,
                     'task_radial_ratio_mean': _finite(np.mean(acc['task_radial'])),
                 }
+                c_div, c_simp = self.components_fn()
+                l_div, l_simp = _mean(acc['L_div']), _mean(acc['L_simp'])
+                entry['aux'] = {
+                    'components': {'div': c_div, 'simp': c_simp}, 'alpha': self.aux_weight,
+                    'L_div_mean': l_div, 'L_simp_mean': l_simp,
+                    'weighted_div_mean': None if l_div is None else self.aux_weight * c_div * l_div,
+                    'weighted_simp_mean': None if l_simp is None else self.aux_weight * c_simp * l_simp,
+                    'grad_norm_task_mean': _mean(acc['n_task']), 'grad_norm_div_mean': _mean(acc['n_div']),
+                    'grad_norm_simp_mean': _mean(acc['n_simp']),
+                    'cos_task_div_mean': _mean(acc['cos_task_div']),
+                    'cos_task_simp_mean': _mean(acc['cos_task_simp']),
+                    'cos_div_simp_mean': _mean(acc['cos_div_simp']),
+                }
             else:
                 entry['grad'] = {'steps': 0, 'skipped_nonfinite': acc['skipped']}
+            if layer in self.expert_init:
+                experts, init = self.expert_init[layer]
+                entry['experts'] = expert_divergence(experts, gate.experts_mask.detach(), init)
             if self.captured[layer]:
                 self._write_capture(layer, epoch)
                 entry['token_capture'] = f'router_tokens_layer{layer}_epoch{int(epoch):02d}.npz'
