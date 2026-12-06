@@ -1,0 +1,933 @@
+% ============================================================
+% Báo cáo kết quả chạy Việc 1--5
+% Biên dịch bằng XeLaTeX (hai lần):  xelatex bao_cao_viec_1_5.tex
+% Overleaf: Menu -> Compiler -> XeLaTeX
+% Hình nằm trong thư mục figures/ cạnh file này.
+% ============================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{amsmath}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\setmainfont{TeX Gyre Termes}}   % bản sao Times nếu máy không có Times New Roman
+\usepackage{unicode-math}
+\setmathfont{texgyretermes-math.otf}
+\usepackage[vietnamese]{babel}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{graphicx,float,booktabs,array,tabularx,caption,enumitem}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+
+\captionsetup{labelfont=bf,labelsep=period,font=small,skip=4pt}
+\captionsetup[table]{position=top}
+\setlist{nosep,leftmargin=*}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\newcommand{\Ldiv}{L_{\mathrm{div}}}
+\newcommand{\Lsimp}{L_{\mathrm{simp}}}
+\newcommand{\Ltask}{L_{\mathrm{task}}}
+\newcommand{\tpm}{\,\textpm\,}
+
+\hypersetup{pdftitle={Báo cáo kết quả Việc 1--5}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Báo cáo kết quả chạy Việc 1--5}\\[4pt]
+{\large DynMoE --- phân tích gate top-any và khởi tạo router}\\[2pt]
+{\normalsize Run \texttt{bs32\_k5\_4eb4291c0b30} và \texttt{bs32\_k5\_4eb4291c0b30\_r2}}
+\end{center}
+
+\tableofcontents
+
+% ============================================================
+\section{Tổng quan}
+
+\subsection{Năm việc được giao}
+
+\begin{table}[H]
+\centering\small
+\caption{Nội dung và phạm vi chạy của từng việc.}\label{tab:viec}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm}L>{\raggedright\arraybackslash}p{4.6cm}}
+\toprule
+\textbf{Việc} & \textbf{Nội dung} & \textbf{Phạm vi chạy} \\
+\midrule
+1. Kiểm kê tham số & Đếm số tham số toàn mô hình và của gate ($W$, $G$); số phần tử nhận gradient khác 0 & 4 task, fold 1, 1 lần backward \\
+2. Khởi tạo nhiều lần & 32 gate seed cho $W_g$; chọn theo val task loss của fold; so best-of-K với gate 0 & Tầng 1: fold 1, 1 epoch; tầng 2: 5 fold, 3 epoch \\
+3. Mô hình có học tối ưu & So mốc với đóng băng router và dense (BERT-large không MoE); động học router, expert & 5 fold (MNLI: fold 1), 3 epoch \\
+4. Hyperparameter & Hệ số $\alpha$ của loss phụ và lr riêng cho router: sàng lọc rồi chạy đầy đủ & Sàng lọc: fold 1, 1 epoch; đầy đủ: 5 fold, 3 epoch \\
+5. Loss thành phần & Chỉ $\Ldiv$, chỉ $\Lsimp$, $\alpha=0$; giá trị loss, chuẩn gradient, $\rho$, cos & 5 fold (MNLI: fold 1), 3 epoch \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Cấu hình chung}
+
+\begin{table}[H]
+\centering\small
+\caption{Cấu hình dùng chung cho mọi lượt chạy.}\label{tab:cauhinh}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.4cm}L}
+\toprule
+\textbf{Mục} & \textbf{Giá trị} \\
+\midrule
+Mô hình & \texttt{bert-large-cased}, MoE ở layer 10; 8 expert lúc đầu, tối đa 16 \\
+Khởi tạo $W_g$ & Gaussian, chuẩn hóa từng cột, scale 1 (\texttt{glue4\_mnli25k\_gaussian\_x1}) \\
+Loss & $L=\Ltask+\alpha\,(c_{\mathrm{div}}\Ldiv+c_{\mathrm{simp}}\Lsimp)$, $\alpha=0{,}01$, $c_{\mathrm{div}}=c_{\mathrm{simp}}=1$ \\
+Huấn luyện & lr $2\cdot10^{-5}$, batch 32, fp16, weight decay 0,01 (router không decay) \\
+Chia dữ liệu & 5 fold từ tập train, split seed 42, model seed 0; chọn epoch theo val task loss của fold \\
+Holdout ($\times100$) & CoLA: MCC (validation, 1.043); MRPC: (Acc+F1)/2 (test, 1.725); RTE: Acc (validation, 277); MNLI: Acc (\texttt{validation\_matched} 9.815; mismatched 9.832) \\
+MNLI & 25.000 mẫu train lấy phân tầng, seed 42 \\
+Mốc (reference) & Cấu hình gốc, gate 0, $\alpha=0{,}01$, lr router = lr chung \\
+Môi trường & GPU NVIDIA L4, torch 2.9.1 + CUDA 12.8, commit \texttt{b415962} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Ký hiệu.}
+\begin{itemize}
+\item $\Delta$ = cấu hình $-$ mốc, ghép cặp theo fold; ``a \textpm{} b'': trung bình \textpm{} độ lệch chuẩn giữa các fold.
+\item p: kiểm định hoán vị dấu hai phía; với n = 5, p nhỏ nhất có thể là 0,0625. n: số fold.
+\item ``+/$-$'': số fold có $\Delta>0$ / $\Delta<0$. Ô ``--'': không chạy hoặc không có giá trị.
+\item Số trong hình dùng dấu chấm thập phân.
+\end{itemize}
+
+% ============================================================
+\section{Việc 1 --- Kiểm kê tham số}
+
+\begin{itemize}
+\item Đo trên fold 1, model seed 0, gate seed 0, sau một lần backward trên batch thật (không cập nhật), lúc 8 expert bật.
+\end{itemize}
+
+\begin{table}[H]
+\centering\small
+\caption{Số tham số toàn mô hình theo task.}\label{tab:v1tong}
+\begin{tabularx}{\linewidth}{LRRR}
+\toprule
+\textbf{Task} & \textbf{Tổng} & \textbf{\texttt{requires\_grad}} & \textbf{Gradient $\neq0$} \\
+\midrule
+CoLA & 467.897.378 & 467.897.362 & 361.021.951 \\
+MRPC & 467.897.378 & 467.897.362 & 362.810.328 \\
+RTE  & 467.897.378 & 467.897.362 & 363.200.375 \\
+MNLI & 467.898.403 & 467.898.387 & 362.846.022 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Số tham số theo nhóm (MRPC).}\label{tab:v1nhom}
+\begin{tabularx}{\linewidth}{LRR}
+\toprule
+\textbf{Nhóm tham số} & \textbf{\texttt{requires\_grad}} & \textbf{Gradient $\neq0$} \\
+\midrule
+Router $W$ --- expert bật & 8.192 & 8.192 \\
+Router $W$ --- expert tắt & 8.192 & 8.192 \\
+Router $G$ --- expert bật & 8 & 8 \\
+Router $G$ --- expert tắt & 8 & 0 \\
+Router mask & 0 & 0 \\
+\textbf{Tổng gate ($W$, $G$)} & \textbf{16.400} & \textbf{16.392} \\
+\midrule
+Embeddings & 30.220.288 & 683.008 \\
+Các layer encoder dense & 289.713.152 & 289.707.038 \\
+Attention của layer MoE & 3.152.896 & 3.152.816 \\
+FFN gốc không dùng ở layer MoE & 9.443.328 & 1.049.600 \\
+Expert bật & 67.149.824 & 67.149.824 \\
+Expert tắt & 67.149.824 & 0 \\
+Pooler & 1.049.600 & 1.049.600 \\
+Classifier & 2.050 & 2.050 \\
+\midrule
+\textbf{Toàn mô hình} & \textbf{467.897.362} & \textbf{362.810.328} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\linewidth]{hinh01_tham_so}
+\caption{Số tham số theo nhóm (MRPC). Trục hoành: số tham số, thang log. Thanh xanh: số tham số \texttt{requires\_grad}; thanh cam gạch chéo: số phần tử có gradient khác 0 sau một lần backward. Giá trị 0 vẽ ở mép trái.}\label{fig:1}
+\end{figure}
+
+% ============================================================
+\section{Việc 2 --- Khởi tạo router nhiều lần}
+
+\subsection{Tầng 1: 32 gate seed, fold 1, 1 epoch}
+
+\begin{table}[H]
+\centering\small
+\caption{Thống kê trên 32 gate seed (gate 0--31), holdout $\times100$.}\label{tab:v2t1}
+\begin{tabularx}{\linewidth}{llRRrRR}
+\toprule
+\textbf{Task} & \textbf{Đại lượng} & \textbf{Min} & \textbf{Trung vị} & \textbf{TB \textpm{} std} & \textbf{Max} & \textbf{Gate 0} \\
+\midrule
+CoLA & Val loss & 0,3752 & 0,3897 & 0,3895\tpm 0,0092 & 0,4154 & 0,3991 \\
+     & Holdout  & 52,51 & 56,40 & 56,49\tpm 1,42 & 59,18 & 56,25 \\
+\midrule
+MRPC & Val loss & 0,4579 & 0,4814 & 0,4898\tpm 0,0207 & 0,5340 & 0,5283 \\
+     & Holdout  & 71,58 & 79,67 & 79,01\tpm 1,96 & 81,14 & 77,11 \\
+\midrule
+RTE  & Val loss & 0,6634 & 0,6770 & 0,6774\tpm 0,0095 & 0,6927 & 0,6770 \\
+     & Holdout  & 45,85 & 54,87 & 54,85\tpm 3,45 & 60,29 & 56,32 \\
+\midrule
+MNLI & Val loss & 0,5520 & 0,5654 & 0,5709\tpm 0,0211 & 0,6531 & 0,5613 \\
+     & Holdout  & 72,87 & 77,86 & 77,54\tpm 1,16 & 78,56 & 78,30 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Gate được chọn sang tầng 2 (val loss thấp nhất ở fold 1) và gate có holdout cao nhất; giá trị (val loss; holdout).}\label{tab:v2chon}
+\begin{tabularx}{\linewidth}{lLLL}
+\toprule
+\textbf{Task} & \textbf{Gate 0} & \textbf{Gate chọn sang tầng 2} & \textbf{Holdout cao nhất trong 32 gate} \\
+\midrule
+CoLA & (0,3991; 56,25) & g28 (0,3752; 58,33); g20 (0,3763; 55,74) & g2 (0,3811; 59,18) \\
+MRPC & (0,5283; 77,11) & g12 (0,4579; 79,69); g15 (0,4666; 79,28) & g16 (0,4817; 81,14) \\
+RTE  & (0,6770; 56,32) & g6 (0,6634; 57,76); g5 (0,6652; 59,57) & g9 (0,6755; 60,29) \\
+MNLI & (0,5613; 78,30) & g11 (0,5520; 78,28) & g4 (0,5592; 78,56) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hinh02_tang1_phan_bo}
+\caption{Phân bố val task loss và holdout của 32 gate seed (tầng 1). Histogram 8 khoảng. Hàng trên: val task loss của fold 1; hàng dưới: holdout $\times100$; trục tung: số gate. Vạch cam liền: gate 0; vạch xanh: các gate được train ở tầng 2; vạch đen đứt: trung vị.}\label{fig:2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hinh03_tang1_val_holdout}
+\caption{Holdout của 32 gate seed so với trung vị, xếp theo val task loss tăng dần (tầng 1). Mỗi cột là một gate seed (nhãn gN); chiều cao cột: holdout $\times100$ trừ trung vị holdout của 32 gate. Cột cam: gate 0; cột xanh gạch chéo: gate được train ở tầng 2; cột xám: gate khác.}\label{fig:3}
+\end{figure}
+
+\subsection{Tầng 2: best-of-K so với gate 0, 5 fold, 3 epoch}
+
+\begin{itemize}
+\item Gate đã train: CoLA 28, 20; MRPC 12, 15; RTE 6, 5 (K = 2); MNLI 11 (K = 1).
+\item Trong mỗi fold, best-of-K = gate có val loss nhỏ nhất trong các gate đã train.
+\item Các gate được chọn trên phần val của fold 1; phần này nằm trong tập train của fold 2--5.
+\end{itemize}
+
+\begin{table}[H]
+\centering\small
+\caption{Tầng 2 theo từng fold, holdout $\times100$ (gate chọn: best-of-K / gate 0 / $\Delta$).}\label{tab:v2t2fold}
+\begin{tabularx}{\linewidth}{lCCCCC}
+\toprule
+\textbf{Task} & \textbf{Fold 1} & \textbf{Fold 2} & \textbf{Fold 3} & \textbf{Fold 4} & \textbf{Fold 5} \\
+\midrule
+CoLA & g20: 57,24 / 59,65 / $-$2,41 & g28: 60,41 / 61,69 / $-$1,28 & g28: 61,46 / 60,59 / +0,87 & g28: 63,09 / 62,82 / +0,27 & g28: 63,11 / 62,33 / +0,79 \\
+MRPC & g15: 85,28 / 84,34 / +0,94 & g12: 83,86 / 83,97 / $-$0,12 & g15: 85,51 / 85,40 / +0,11 & g15: 84,92 / 85,65 / $-$0,73 & g15: 85,42 / 84,94 / +0,48 \\
+RTE  & g6: 66,43 / 63,90 / +2,53 & g5: 63,90 / 65,70 / $-$1,81 & g5: 65,34 / 64,62 / +0,72 & g6: 63,54 / 64,98 / $-$1,44 & g6: 65,34 / 68,23 / $-$2,89 \\
+MNLI & g11: 80,02 / 79,92 / +0,10 & g11: 80,32 / 78,92 / +1,40 & g11: 77,07 / 78,59 / $-$1,53 & g11: 80,46 / 80,69 / $-$0,23 & g11: 80,29 / 79,99 / +0,30 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Tầng 2, trung bình 5 fold (holdout $\times100$).}\label{tab:v2t2tb}
+\begin{tabularx}{\linewidth}{lRRRcR}
+\toprule
+\textbf{Task} & \textbf{Best-of-K} & \textbf{Gate 0} & \textbf{$\Delta$} & \textbf{+/$-$} & \textbf{p} \\
+\midrule
+CoLA (K = 2) & 61,06\tpm 2,42 & 61,42\tpm 1,29 & $-$0,35\tpm 1,44 & 3/2 & 0,6250 \\
+MRPC (K = 2) & 85,00\tpm 0,68 & 84,86\tpm 0,70 & +0,14\tpm 0,63 & 3/2 & 0,6875 \\
+RTE (K = 2)  & 64,91\tpm 1,18 & 65,49\tpm 1,67 & $-$0,58\tpm 2,18 & 2/3 & 0,6250 \\
+MNLI (K = 1) & 79,63\tpm 1,44 & 79,62\tpm 0,85 & +0,01\tpm 1,05 & 3/2 & 1,0000 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{MNLI, gate 0 và gate 11, 5 fold: matched và mismatched (holdout $\times100$).}\label{tab:v2mnli}
+\begin{tabularx}{\linewidth}{lRRR}
+\toprule
+\textbf{Gate} & \textbf{Val loss} & \textbf{Holdout matched} & \textbf{Holdout mismatched} \\
+\midrule
+0  & 0,5380\tpm 0,0101 & 79,62\tpm 0,85 & 80,58\tpm 0,75 \\
+11 & 0,5459\tpm 0,0213 & 79,63\tpm 1,44 & 80,53\tpm 1,16 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hinh04_tang2_ghep_cap}
+\caption{Gate 0 và best-of-K trên holdout, ghép cặp theo fold (tầng 2). Mỗi đường xám nối hai cấu hình của cùng một fold; hình thoi cam: trung bình 5 fold. Trục tung: holdout $\times100$.}\label{fig:4}
+\end{figure}
+
+% ============================================================
+\section{Việc 3 --- Mốc, đóng băng router, dense}
+
+\begin{itemize}
+\item \textbf{Đóng băng router}: $W$ và $G$ không cập nhật bằng gradient.
+\item \textbf{Dense}: BERT-large không có MoE.
+\item 3 epoch; CoLA, MRPC, RTE 5 fold; MNLI fold 1.
+\end{itemize}
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Việc 3: val loss và holdout $\times100$ tại epoch được chọn.}\label{tab:v3}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcrrrrrcr@{}}
+\toprule
+\textbf{Task} & \textbf{Cấu hình} & \textbf{n} & \textbf{Val loss} & \textbf{Val mốc} & \textbf{Holdout} & \textbf{Holdout mốc} & \textbf{$\Delta$ holdout} & \textbf{+/$-$} & \textbf{p} \\
+\midrule
+CoLA & đóng băng & 5 & 0,3740\tpm 0,0162 & 0,3693 & 62,18\tpm 1,66 & 61,42 & +0,76\tpm 1,11 & 4/1 & 0,1875 \\
+     & dense     & 5 & 0,3637\tpm 0,0133 & 0,3693 & 62,13\tpm 1,82 & 61,42 & +0,71\tpm 2,69 & 1/4 & 1,0000 \\
+\midrule
+MRPC & đóng băng & 5 & 0,4649\tpm 0,0962 & 0,4097 & 81,67\tpm 4,82 & 84,86 & $-$3,19\tpm 5,07 & 0/5 & 0,0625 \\
+     & dense     & 5 & 0,4346\tpm 0,0547 & 0,4097 & 83,49\tpm 2,85 & 84,86 & $-$1,37\tpm 2,60 & 1/4 & 0,3125 \\
+\midrule
+RTE  & đóng băng & 5 & 0,6213\tpm 0,0350 & 0,6244 & 64,19\tpm 4,15 & 65,49 & $-$1,30\tpm 3,34 & 1/4 & 0,5000 \\
+     & dense     & 5 & 0,6356\tpm 0,0317 & 0,6244 & 63,18\tpm 5,19 & 65,49 & $-$2,31\tpm 4,80 & 2/3 & 0,3750 \\
+\midrule
+MNLI & đóng băng & 1 & 0,5516 & 0,5410 & 79,23 & 79,92 & $-$0,69 & 0/1 & -- \\
+     & dense     & 1 & 0,5609 & 0,5410 & 80,06 & 79,92 & +0,14 & 1/0 & -- \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Đường học theo epoch}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hinh05_viec3_duong_hoc}
+\caption{Train loss, val loss và holdout theo epoch: mốc, đóng băng router, dense. Cột (a)--(d): CoLA, MRPC, RTE, MNLI. Hàng: train task loss, val task loss của fold, holdout $\times100$. Đường: trung bình các fold; vùng mờ: min--max giữa các fold (MNLI chỉ có fold 1).}\label{fig:5}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Giá trị trung bình fold tại epoch 1 / 2 / 3, ứng với Hình~\ref{fig:5}.}\label{tab:v3epoch}
+\begin{tabularx}{\linewidth}{llCCC}
+\toprule
+\textbf{Task} & \textbf{Cấu hình} & \textbf{Train task loss} & \textbf{Val task loss} & \textbf{Holdout $\times100$} \\
+\midrule
+CoLA & mốc       & 0,492 / 0,272 / 0,145 & 0,381 / 0,371 / 0,445 & 56,94 / 62,02 / 62,33 \\
+     & đóng băng & 0,480 / 0,257 / 0,128 & 0,385 / 0,379 / 0,453 & 58,01 / 62,88 / 62,54 \\
+     & dense     & 0,490 / 0,271 / 0,142 & 0,380 / 0,364 / 0,442 & 59,73 / 62,24 / 62,12 \\
+\midrule
+MRPC & mốc       & 0,610 / 0,381 / 0,209 & 0,469 / 0,410 / 0,444 & 80,68 / 84,86 / 86,10 \\
+     & đóng băng & 0,624 / 0,471 / 0,331 & 0,540 / 0,474 / 0,487 & 77,53 / 81,01 / 82,49 \\
+     & dense     & 0,630 / 0,453 / 0,313 & 0,532 / 0,438 / 0,447 & 78,44 / 83,21 / 84,15 \\
+\midrule
+RTE  & mốc       & 0,717 / 0,636 / 0,498 & 0,680 / 0,636 / 0,632 & 54,87 / 62,67 / 66,14 \\
+     & đóng băng & 0,720 / 0,633 / 0,501 & 0,670 / 0,637 / 0,626 & 57,26 / 61,73 / 64,62 \\
+     & dense     & 0,718 / 0,617 / 0,462 & 0,677 / 0,641 / 0,653 & 58,48 / 61,95 / 65,34 \\
+\midrule
+MNLI & mốc       & 0,711 / 0,352 / 0,156 & 0,541 / 0,543 / 0,671 & 79,92 / 80,56 / 80,70 \\
+     & đóng băng & 0,718 / 0,365 / 0,168 & 0,552 / 0,582 / 0,675 & 79,23 / 80,40 / 80,64 \\
+     & dense     & 0,729 / 0,369 / 0,176 & 0,580 / 0,561 / 0,657 & 78,62 / 80,06 / 80,22 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{\texorpdfstring{$\Delta$}{Delta} holdout so với mốc}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hinh06_viec3_delta}
+\caption{$\Delta$ holdout của đóng băng router và dense so với mốc ($\times100$). Vạch đứng: $\Delta=0$. Chấm rỗng: từng fold; dấu đặc: trung bình; thanh ngang: \textpm{}1 độ lệch chuẩn của $\Delta$ (MNLI n = 1 không có thanh). Số liệu ở Bảng~\ref{tab:v3}.}\label{fig:6}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hinh07_viec3_tung_fold}
+\caption{Holdout từng fold: mốc, đóng băng router, dense. Mỗi đường xám là một fold; hình thoi cam: trung bình 5 fold. Trục tung: holdout $\times100$. Chỉ gồm các task chạy 5 fold.}\label{fig:7}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Holdout $\times100$ từng fold, ứng với Hình~\ref{fig:7}.}\label{tab:v3fold}
+\begin{tabularx}{\linewidth}{llRRRRRR}
+\toprule
+\textbf{Task} & \textbf{Cấu hình} & \textbf{F1} & \textbf{F2} & \textbf{F3} & \textbf{F4} & \textbf{F5} & \textbf{TB} \\
+\midrule
+CoLA & mốc       & 59,65 & 61,69 & 60,59 & 62,82 & 62,33 & 61,42 \\
+     & đóng băng & 61,28 & 60,63 & 61,05 & 64,27 & 63,66 & 62,18 \\
+     & dense     & 65,12 & 61,28 & 60,31 & 61,67 & 62,26 & 62,13 \\
+\midrule
+MRPC & mốc       & 84,34 & 83,97 & 85,40 & 85,65 & 84,94 & 84,86 \\
+     & đóng băng & 83,40 & 82,57 & 73,18 & 84,32 & 84,87 & 81,67 \\
+     & dense     & 85,99 & 78,64 & 84,70 & 83,50 & 84,63 & 83,49 \\
+\midrule
+RTE  & mốc       & 63,90 & 65,70 & 64,62 & 64,98 & 68,23 & 65,49 \\
+     & đóng băng & 57,76 & 64,98 & 62,82 & 68,23 & 67,15 & 64,19 \\
+     & dense     & 64,62 & 61,73 & 54,87 & 67,51 & 67,15 & 63,18 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Động học router và expert}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hinh08_router_dong_hoc}
+\caption{Động học router theo epoch: mốc và đóng băng router. Hàng từ trên xuống: thay đổi tương đối của $W$ trong epoch; max $|G|$ trên expert đang bật; số expert trung bình mỗi token (mean k) trên holdout; tỉ lệ quyết định (token, expert) khác với epoch 0. Epoch 0: trước khi train. Đường: trung bình fold; vùng mờ: min--max; MNLI: fold 1.}\label{fig:8}
+\end{figure}
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Giá trị trung bình fold tại epoch 1 / 2 / 3, ứng với Hình~\ref{fig:8}. Mean k của mốc tại epoch 0: CoLA 3,54; MRPC 3,61; RTE 3,68; MNLI 3,61.}\label{tab:v3router}
+\begin{tabularx}{\linewidth}{llCCCC}
+\toprule
+\textbf{Task} & \textbf{Cấu hình} & \textbf{Thay đổi $W$} & \textbf{max $|G|$ ($\times10^{-4}$)} & \textbf{Mean k} & \textbf{Tỉ lệ quyết định đổi} \\
+\midrule
+CoLA & mốc       & 0,3690 / 0,0434 / 0,0144 & 5,70 / 7,99 / 8,61 & 4,74 / 4,83 / 4,81 & 0,0480 / 0,0533 / 0,0517 \\
+     & đóng băng & 0,3608 / 0 / 0 & 0 / 0 / 0 & 4,60 / 4,60 / 4,60 & 0,0399 / 0,0405 / 0,0429 \\
+\midrule
+MRPC & mốc       & 0,3574 / 0,0267 / 0,0088 & 3,77 / 5,59 / 5,55 & 4,58 / 4,93 / 5,06 & 0,0365 / 0,0521 / 0,0633 \\
+     & đóng băng & 0,3559 / 0 / 0 & 0 / 0 / 0 & 4,54 / 4,54 / 4,54 & 0,0481 / 0,0506 / 0,0519 \\
+\midrule
+RTE  & mốc       & 0,3579 / 0,0186 / 0,0063 & 2,57 / 3,07 / 3,00 & 4,69 / 4,88 / 4,94 & 0,0247 / 0,0331 / 0,0395 \\
+     & đóng băng & 0,3543 / 0 / 0 & 0 / 0 / 0 & 4,70 / 4,68 / 4,66 & 0,0258 / 0,0300 / 0,0306 \\
+\midrule
+MNLI & mốc       & 0,4044 / 0,1132 / 0,0385 & 6,62 / 10,4 / 10,1 & 4,99 / 4,89 / 4,94 & 0,0666 / 0,0602 / 0,0610 \\
+     & đóng băng & 0,3545 / 0 / 0 & 0 / 0 / 0 & 4,58 / 4,62 / 4,65 & 0,0477 / 0,0489 / 0,0499 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hinh09_expert_tach}
+\caption{Độ tách giữa các expert và khoảng cách tới khởi tạo theo epoch. Hàng trên: khoảng cách tương đối trung bình theo cặp giữa các expert đang bật; hàng dưới: khoảng cách tương đối trung bình của expert so với lúc khởi tạo. Đường: trung bình fold; vùng mờ: min--max; MNLI: fold 1.}\label{fig:9}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Giá trị tại epoch 1 $\to$ 2 $\to$ 3, ứng với Hình~\ref{fig:9}.}\label{tab:v3expert}
+\begin{tabularx}{\linewidth}{llCC}
+\toprule
+\textbf{Task} & \textbf{Cấu hình} & \textbf{Độ tách giữa expert} & \textbf{Khoảng cách tới khởi tạo} \\
+\midrule
+CoLA & mốc       & 0,0101 $\to$ 0,0115 $\to$ 0,0117 & 0,0081 $\to$ 0,0095 $\to$ 0,0096 \\
+     & đóng băng & 0,0101 $\to$ 0,0114 $\to$ 0,0116 & 0,0081 $\to$ 0,0093 $\to$ 0,0095 \\
+\midrule
+MRPC & mốc       & 0,0060 $\to$ 0,0074 $\to$ 0,0076 & 0,0048 $\to$ 0,0062 $\to$ 0,0064 \\
+     & đóng băng & 0,0061 $\to$ 0,0071 $\to$ 0,0072 & 0,0049 $\to$ 0,0058 $\to$ 0,0060 \\
+\midrule
+RTE  & mốc       & 0,0047 $\to$ 0,0056 $\to$ 0,0058 & 0,0038 $\to$ 0,0046 $\to$ 0,0048 \\
+     & đóng băng & 0,0047 $\to$ 0,0057 $\to$ 0,0059 & 0,0038 $\to$ 0,0047 $\to$ 0,0049 \\
+\midrule
+MNLI & mốc       & 0,0170 $\to$ 0,0196 $\to$ 0,0199 & 0,0136 $\to$ 0,0160 $\to$ 0,0164 \\
+     & đóng băng & 0,0174 $\to$ 0,0199 $\to$ 0,0203 & 0,0138 $\to$ 0,0161 $\to$ 0,0165 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hinh10_load_expert}
+\caption{Tỉ lệ token kích hoạt từng expert (load), cấu hình mốc, epoch 3. Trục hoành: chỉ số expert; trục tung: fold. Màu đậm: load lớn (thang 0--1); ô xám: expert tắt. Đo trên holdout.}\label{fig:10}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Load trung bình 5 fold của expert 0--8, mốc, epoch 3. Số expert bật tại epoch 3 là 9 (expert 0--8) ở cả 5 fold của 4 task.}\label{tab:v3load}
+\begin{tabularx}{\linewidth}{lRRRRRRRRR}
+\toprule
+\textbf{Task} & \textbf{e0} & \textbf{e1} & \textbf{e2} & \textbf{e3} & \textbf{e4} & \textbf{e5} & \textbf{e6} & \textbf{e7} & \textbf{e8} \\
+\midrule
+CoLA & 0,196 & 0,930 & 0,036 & 0,695 & 0,029 & 0,263 & 0,665 & 0,995 & 1,000 \\
+MRPC & 0,218 & 0,925 & 0,119 & 0,675 & 0,033 & 0,331 & 0,784 & 0,977 & 1,000 \\
+RTE  & 0,190 & 0,900 & 0,085 & 0,684 & 0,026 & 0,324 & 0,757 & 0,975 & 1,000 \\
+MNLI & 0,108 & 0,932 & 0,051 & 0,680 & 0,030 & 0,342 & 0,790 & 0,977 & 1,000 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hinh11_phan_bo_k}
+\caption{Phân bố số expert mỗi token (k), cấu hình mốc, epoch 3. Trục hoành: k; trục tung: tỉ lệ token (\%) trên holdout, gộp 5 fold.}\label{fig:11}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Tỉ lệ token (\%) theo k, ứng với Hình~\ref{fig:11} (giá trị dưới 0,005\% ghi ``--'').}\label{tab:v3k}
+\begin{tabularx}{\linewidth}{lRRRRRRRRR}
+\toprule
+\textbf{Task} & \textbf{k=1} & \textbf{k=2} & \textbf{k=3} & \textbf{k=4} & \textbf{k=5} & \textbf{k=6} & \textbf{k=7} & \textbf{k=8} & \textbf{k=9} \\
+\midrule
+CoLA & -- & 0,24 & 9,19 & 22,48 & 48,83 & 16,10 & 3,01 & 0,16 & -- \\
+MRPC & 0,01 & 0,24 & 3,43 & 23,43 & 42,88 & 23,58 & 5,76 & 0,65 & 0,03 \\
+RTE  & 0,02 & 0,44 & 5,28 & 24,90 & 43,13 & 21,88 & 4,05 & 0,30 & -- \\
+MNLI & 0,01 & 0,34 & 4,04 & 25,09 & 48,51 & 18,94 & 2,89 & 0,17 & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hinh12_trong_so_0_theo_expert}
+\caption{Tỉ lệ token có trọng số 0 theo expert, cấu hình mốc, epoch 3. Phần xanh: tắt vì $\cos\le0$; phần cam: tắt vì $\sigma(s)\le\sigma(G)$ khi $\cos>0$. Đo trên token holdout đã lưu, gộp 5 fold.}\label{fig:12}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Tỉ lệ token có trọng số 0 của expert 0--8, ứng với Hình~\ref{fig:12}. Cột cuối: khoảng giá trị của phần tắt vì $\sigma(s)\le\sigma(G)$ ($\cos>0$).}\label{tab:v3zero}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{lRRRRRRRRRc}
+\toprule
+\textbf{Task} & \textbf{e0} & \textbf{e1} & \textbf{e2} & \textbf{e3} & \textbf{e4} & \textbf{e5} & \textbf{e6} & \textbf{e7} & \textbf{e8} & \textbf{Phần $\sigma(s)\le\sigma(G)$} \\
+\midrule
+CoLA & 0,823 & 0,077 & 0,969 & 0,281 & 0,978 & 0,749 & 0,322 & 0,007 & 0,000 & 0--0,0044 \\
+MRPC & 0,779 & 0,079 & 0,879 & 0,305 & 0,963 & 0,642 & 0,215 & 0,024 & 0,000 & 0--0,0012 \\
+RTE  & 0,806 & 0,110 & 0,911 & 0,319 & 0,978 & 0,680 & 0,247 & 0,028 & 0,000 & 0--0,0012 \\
+MNLI & 0,890 & 0,065 & 0,944 & 0,317 & 0,968 & 0,613 & 0,198 & 0,020 & 0,000 & 0--0,0112 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================
+\section{Việc 4 --- Hệ số \texorpdfstring{$\alpha$}{alpha} và lr router}
+
+\subsection{Sàng lọc: fold 1, 1 epoch}
+
+\begin{itemize}
+\item Mốc: $\alpha=0{,}01$, lr router $=2\cdot10^{-5}$. n = 1.
+\item Lưới: $\alpha\in\{0;\ 2\cdot10^{-4};\ 2{,}88\cdot10^{-4}\ (\alpha\cdot\rho);\ 0{,}1\}$, lr router $\in\{10^{-4};\ 10^{-3}\}$.
+\item Mỗi task: 2 cấu hình có val loss thấp nhất được chạy đầy đủ (cột ``Đầy đủ'').
+\end{itemize}
+
+\begin{table}[H]
+\centering\small
+\caption{Việc 4, sàng lọc: $\Delta$ so với mốc (holdout $\times100$).}\label{tab:v4screen}
+\begin{tabularx}{\linewidth}{llRRRRc}
+\toprule
+\textbf{Task} & \textbf{Cấu hình} & \textbf{Val loss} & \textbf{$\Delta$ val loss} & \textbf{Holdout} & \textbf{$\Delta$ holdout} & \textbf{Đầy đủ} \\
+\midrule
+CoLA & mốc & 0,3991 & -- & 56,25 & -- & \\
+ & $\alpha=0$ & 0,3906 & $-$0,0085 & 56,29 & +0,04 & Có \\
+ & $\alpha=2\cdot10^{-4}$ & 0,3944 & $-$0,0047 & 56,32 & +0,07 & \\
+ & $\alpha=2{,}88\cdot10^{-4}$ & 0,4009 & +0,0018 & 56,06 & $-$0,18 & \\
+ & $\alpha=0{,}1$ & 0,3924 & $-$0,0068 & 57,30 & +1,05 & Có \\
+ & lr router $10^{-4}$ & 0,3963 & $-$0,0028 & 55,99 & $-$0,26 & \\
+ & lr router $10^{-3}$ & 0,3985 & $-$0,0006 & 57,08 & +0,83 & \\
+\midrule
+MRPC & mốc & 0,5283 & -- & 77,11 & -- & \\
+ & $\alpha=0$ & 0,5648 & +0,0365 & 75,75 & $-$1,36 & \\
+ & $\alpha=2\cdot10^{-4}$ & 0,4969 & $-$0,0314 & 77,68 & +0,57 & Có \\
+ & $\alpha=2{,}88\cdot10^{-4}$ & 0,5012 & $-$0,0271 & 79,85 & +2,74 & \\
+ & $\alpha=0{,}1$ & 0,5203 & $-$0,0080 & 73,18 & $-$3,93 & \\
+ & lr router $10^{-4}$ & 0,4743 & $-$0,0540 & 78,64 & +1,53 & Có \\
+ & lr router $10^{-3}$ & 0,4997 & $-$0,0285 & 78,59 & +1,48 & \\
+\midrule
+RTE & mốc & 0,6770 & -- & 56,32 & -- & \\
+ & $\alpha=0$ & 0,6968 & +0,0198 & 51,99 & $-$4,33 & \\
+ & $\alpha=2\cdot10^{-4}$ & 0,6878 & +0,0108 & 49,82 & $-$6,50 & \\
+ & $\alpha=2{,}88\cdot10^{-4}$ & 0,6869 & +0,0099 & 49,46 & $-$6,86 & \\
+ & $\alpha=0{,}1$ & 0,6732 & $-$0,0038 & 55,23 & $-$1,08 & Có \\
+ & lr router $10^{-4}$ & 0,6874 & +0,0104 & 54,15 & $-$2,17 & \\
+ & lr router $10^{-3}$ & 0,6720 & $-$0,0050 & 57,04 & +0,72 & Có \\
+\midrule
+MNLI & mốc & 0,5613 & -- & 78,30 & -- & \\
+ & $\alpha=0$ & 0,5676 & +0,0063 & 77,71 & $-$0,59 & \\
+ & $\alpha=2\cdot10^{-4}$ & 0,5596 & $-$0,0017 & 78,00 & $-$0,30 & Có \\
+ & $\alpha=2{,}88\cdot10^{-4}$ & 0,5601 & $-$0,0012 & 78,32 & +0,02 & \\
+ & $\alpha=0{,}1$ & 0,5579 & $-$0,0034 & 78,16 & $-$0,14 & Có \\
+ & lr router $10^{-4}$ & 0,5608 & $-$0,0005 & 78,20 & $-$0,10 & \\
+ & lr router $10^{-3}$ & 0,5949 & +0,0336 & 76,57 & $-$1,73 & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hinh13_viec4_sang_loc}
+\caption{$\Delta$ val task loss và $\Delta$ holdout của các cấu hình sàng lọc so với mốc. Hàng trên: $\Delta$ val task loss; hàng dưới: $\Delta$ holdout $\times100$; vạch đứng: $\Delta=0$. Dấu đặc: cấu hình được chạy đầy đủ; dấu rỗng: không. n = 1 (fold 1, 1 epoch).}\label{fig:13}
+\end{figure}
+
+\subsection{Chạy đầy đủ: 3 epoch, 5 fold (MNLI: fold 1)}
+
+\begin{itemize}
+\item $\alpha=0$ được chạy đầy đủ ở cả 4 task (dùng chung với Việc 5).
+\end{itemize}
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Việc 4, chạy đầy đủ (holdout $\times100$).}\label{tab:v4full}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcrrrrrcr@{}}
+\toprule
+\textbf{Task} & \textbf{Cấu hình} & \textbf{n} & \textbf{Val loss} & \textbf{Val mốc} & \textbf{Holdout} & \textbf{Holdout mốc} & \textbf{$\Delta$ holdout} & \textbf{+/$-$} & \textbf{p} \\
+\midrule
+CoLA & $\alpha=0$   & 5 & 0,3680\tpm 0,0132 & 0,3693 & 61,46\tpm 1,86 & 61,42 & +0,05\tpm 1,30 & 3/2 & 0,8750 \\
+     & $\alpha=0{,}1$ & 5 & 0,3615\tpm 0,0135 & 0,3693 & 62,01\tpm 1,24 & 61,42 & +0,60\tpm 2,44 & 3/2 & 0,6250 \\
+\midrule
+MRPC & $\alpha=0$   & 5 & 0,3976\tpm 0,0268 & 0,4097 & 85,29\tpm 0,45 & 84,86 & +0,43\tpm 0,41 & 4/1 & 0,1250 \\
+     & $\alpha=2\cdot10^{-4}$ & 5 & 0,4064\tpm 0,0218 & 0,4097 & 84,74\tpm 0,57 & 84,86 & $-$0,12\tpm 1,08 & 3/2 & 0,8125 \\
+     & lr router $10^{-4}$ & 5 & 0,4157\tpm 0,0263 & 0,4097 & 84,37\tpm 1,42 & 84,86 & $-$0,49\tpm 1,71 & 1/4 & 0,5625 \\
+\midrule
+RTE  & $\alpha=0$   & 5 & 0,6162\tpm 0,0270 & 0,6244 & 65,78\tpm 2,81 & 65,49 & +0,29\tpm 2,53 & 3/2 & 0,8750 \\
+     & $\alpha=0{,}1$ & 5 & 0,6156\tpm 0,0424 & 0,6244 & 65,49\tpm 4,99 & 65,49 & 0,00\tpm 4,01 & 4/1 & 1,0000 \\
+     & lr router $10^{-3}$ & 5 & 0,6242\tpm 0,0192 & 0,6244 & 65,34\tpm 3,81 & 65,49 & $-$0,14\tpm 3,78 & 2/3 & 0,8750 \\
+\midrule
+MNLI & $\alpha=0$   & 1 & 0,5392 & 0,5410 & 79,96 & 79,92 & +0,04 & 1/0 & -- \\
+     & $\alpha=2\cdot10^{-4}$ & 1 & 0,5652 & 0,5410 & 78,49 & 79,92 & $-$1,43 & 0/1 & -- \\
+     & $\alpha=0{,}1$ & 1 & 0,5474 & 0,5410 & 79,61 & 79,92 & $-$0,31 & 0/1 & -- \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hinh14_viec4_delta_holdout}
+\caption{$\Delta$ holdout của các cấu hình $\alpha$ và lr router so với mốc (chạy đầy đủ, $\times100$). Vạch đứng: $\Delta=0$. Chấm rỗng: từng fold; dấu đặc: trung bình; thanh ngang: \textpm{}1 độ lệch chuẩn (n = 1 không có thanh). ``Không chạy'': cấu hình không vào vòng đầy đủ của task đó.}\label{fig:14}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hinh15_viec4_delta_val}
+\caption{$\Delta$ val task loss tại epoch được chọn của các cấu hình $\alpha$ và lr router so với mốc (chạy đầy đủ). Ký hiệu như Hình~\ref{fig:14}.}\label{fig:15}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{$\Delta$ val loss trung bình so với mốc, ứng với Hình~\ref{fig:15} (+/$-$: số fold $\Delta>0$ / $\Delta<0$).}\label{tab:v4dval}
+\begin{tabularx}{\linewidth}{lLLL}
+\toprule
+\textbf{Task} & \textbf{$\alpha=0$} & \textbf{Cấu hình 2} & \textbf{Cấu hình 3} \\
+\midrule
+CoLA & $-$0,0013\tpm 0,0125 (2/3) & $\alpha=0{,}1$: $-$0,0078\tpm 0,0128 (1/4) & -- \\
+MRPC & $-$0,0121\tpm 0,0091 (0/5) & $\alpha=2\cdot10^{-4}$: $-$0,0033\tpm 0,0190 (2/3) & lr $10^{-4}$: +0,0061\tpm 0,0136 (4/1) \\
+RTE  & $-$0,0082\tpm 0,0134 (2/3) & $\alpha=0{,}1$: $-$0,0087\tpm 0,0233 (1/4) & lr $10^{-3}$: $-$0,0002\tpm 0,0287 (2/3) \\
+MNLI & $-$0,0018 & $\alpha=2\cdot10^{-4}$: +0,0242 & $\alpha=0{,}1$: +0,0064 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Cấu hình có val loss trung bình nhỏ nhất trong các cấu hình đã chạy đầy đủ (kể cả mốc).}\label{tab:v4chon}
+\begin{tabularx}{\linewidth}{lcLRRRR}
+\toprule
+\textbf{Task} & \textbf{Số fold} & \textbf{Cấu hình được chọn} & \textbf{Val loss} & \textbf{Val mốc} & \textbf{Holdout} & \textbf{Holdout mốc} \\
+\midrule
+CoLA & 5 & $\alpha=0{,}1$ & 0,3615 & 0,3693 & 62,01 & 61,42 \\
+MRPC & 5 & $\alpha=0$     & 0,3976 & 0,4097 & 85,29 & 84,86 \\
+RTE  & 5 & $\alpha=0{,}1$ & 0,6156 & 0,6244 & 65,49 & 65,49 \\
+MNLI & 1 & $\alpha=0$     & 0,5392 & 0,5410 & 79,96 & 79,92 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================
+\section{Việc 5 --- Từng thành phần loss phụ}
+
+\begin{itemize}
+\item $L=\Ltask+\alpha\,(c_{\mathrm{div}}\Ldiv+c_{\mathrm{simp}}\Lsimp)$, $\alpha=0{,}01$.
+\item Mốc: $c_{\mathrm{div}}=c_{\mathrm{simp}}=1$. Chỉ $\Ldiv$: $c_{\mathrm{simp}}=0$. Chỉ $\Lsimp$: $c_{\mathrm{div}}=0$. $\alpha=0$: không có loss phụ.
+\item 3 epoch; CoLA, MRPC, RTE 5 fold; MNLI fold 1.
+\end{itemize}
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Việc 5 (holdout $\times100$).}\label{tab:v5}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcrrrrrcr@{}}
+\toprule
+\textbf{Task} & \textbf{Cấu hình} & \textbf{n} & \textbf{Val loss} & \textbf{Val mốc} & \textbf{Holdout} & \textbf{Holdout mốc} & \textbf{$\Delta$ holdout} & \textbf{+/$-$} & \textbf{p} \\
+\midrule
+CoLA & chỉ $\Ldiv$  & 5 & 0,3627\tpm 0,0062 & 0,3693 & 61,52\tpm 2,95 & 61,42 & +0,11\tpm 2,17 & 3/2 & 0,9375 \\
+     & chỉ $\Lsimp$ & 5 & 0,3703\tpm 0,0252 & 0,3693 & 60,72\tpm 2,88 & 61,42 & $-$0,69\tpm 1,93 & 2/3 & 0,4375 \\
+     & $\alpha=0$   & 5 & 0,3680\tpm 0,0132 & 0,3693 & 61,46\tpm 1,86 & 61,42 & +0,05\tpm 1,30 & 3/2 & 0,8750 \\
+\midrule
+MRPC & chỉ $\Ldiv$  & 5 & 0,4235\tpm 0,0365 & 0,4097 & 83,96\tpm 1,50 & 84,86 & $-$0,90\tpm 1,91 & 1/4 & 0,3750 \\
+     & chỉ $\Lsimp$ & 5 & 0,4120\tpm 0,0299 & 0,4097 & 84,25\tpm 0,82 & 84,86 & $-$0,61\tpm 1,15 & 1/4 & 0,3125 \\
+     & $\alpha=0$   & 5 & 0,3976\tpm 0,0268 & 0,4097 & 85,29\tpm 0,45 & 84,86 & +0,43\tpm 0,41 & 4/1 & 0,1250 \\
+\midrule
+RTE  & chỉ $\Ldiv$  & 5 & 0,6399\tpm 0,0320 & 0,6244 & 62,74\tpm 3,92 & 65,49 & $-$2,74\tpm 4,50 & 1/4 & 0,2500 \\
+     & chỉ $\Lsimp$ & 5 & 0,6170\tpm 0,0088 & 0,6244 & 65,20\tpm 2,46 & 65,49 & $-$0,29\tpm 1,62 & 3/2 & 0,8125 \\
+     & $\alpha=0$   & 5 & 0,6162\tpm 0,0270 & 0,6244 & 65,78\tpm 2,81 & 65,49 & +0,29\tpm 2,53 & 3/2 & 0,8750 \\
+\midrule
+MNLI & chỉ $\Ldiv$  & 1 & 0,5406 & 0,5410 & 79,91 & 79,92 & $-$0,01 & 0/1 & -- \\
+     & chỉ $\Lsimp$ & 1 & 0,5620 & 0,5410 & 79,36 & 79,92 & $-$0,56 & 0/1 & -- \\
+     & $\alpha=0$   & 1 & 0,5392 & 0,5410 & 79,96 & 79,92 & +0,04 & 1/0 & -- \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hinh16_viec5_delta}
+\caption{$\Delta$ holdout khi giữ từng thành phần loss phụ, so với mốc ($\times100$). Vạch đứng: $\Delta=0$. Chấm rỗng: từng fold; dấu đặc: trung bình; thanh ngang: \textpm{}1 độ lệch chuẩn (n = 1 không có thanh). Số liệu ở Bảng~\ref{tab:v5}.}\label{fig:16}
+\end{figure}
+
+\subsection{Đường học theo epoch}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hinh17_viec5_duong_hoc}
+\caption{Train loss, val loss và holdout theo epoch khi giữ từng thành phần loss phụ. Cột (a)--(d): CoLA, MRPC, RTE, MNLI. Hàng: train task loss, val task loss của fold, holdout $\times100$. Đường: trung bình các fold; vùng mờ: min--max (MNLI chỉ có fold 1).}\label{fig:17}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Giá trị trung bình fold tại epoch 1 / 2 / 3, ứng với Hình~\ref{fig:17}.}\label{tab:v5epoch}
+\begin{tabularx}{\linewidth}{llCCC}
+\toprule
+\textbf{Task} & \textbf{Cấu hình} & \textbf{Train task loss} & \textbf{Val task loss} & \textbf{Holdout $\times100$} \\
+\midrule
+CoLA & mốc          & 0,492 / 0,272 / 0,145 & 0,381 / 0,371 / 0,445 & 56,94 / 62,02 / 62,33 \\
+     & chỉ $\Ldiv$  & 0,492 / 0,271 / 0,138 & 0,380 / 0,364 / 0,435 & 57,80 / 62,48 / 63,23 \\
+     & chỉ $\Lsimp$ & 0,495 / 0,289 / 0,165 & 0,392 / 0,370 / 0,439 & 56,26 / 60,72 / 61,06 \\
+     & $\alpha=0$   & 0,483 / 0,263 / 0,138 & 0,387 / 0,370 / 0,451 & 58,35 / 61,25 / 61,34 \\
+\midrule
+MRPC & mốc          & 0,610 / 0,381 / 0,209 & 0,469 / 0,410 / 0,444 & 80,68 / 84,86 / 86,10 \\
+     & chỉ $\Ldiv$  & 0,610 / 0,401 / 0,232 & 0,476 / 0,424 / 0,470 & 80,90 / 83,96 / 84,95 \\
+     & chỉ $\Lsimp$ & 0,616 / 0,408 / 0,241 & 0,510 / 0,413 / 0,437 & 77,50 / 83,99 / 85,22 \\
+     & $\alpha=0$   & 0,616 / 0,408 / 0,232 & 0,523 / 0,398 / 0,435 & 78,06 / 84,94 / 86,00 \\
+\midrule
+RTE  & mốc          & 0,717 / 0,636 / 0,498 & 0,680 / 0,636 / 0,632 & 54,87 / 62,67 / 66,14 \\
+     & chỉ $\Ldiv$  & 0,722 / 0,653 / 0,554 & 0,685 / 0,652 / 0,648 & 53,07 / 60,72 / 63,25 \\
+     & chỉ $\Lsimp$ & 0,720 / 0,632 / 0,472 & 0,679 / 0,639 / 0,630 & 56,10 / 62,09 / 65,56 \\
+     & $\alpha=0$   & 0,720 / 0,614 / 0,466 & 0,675 / 0,627 / 0,637 & 57,62 / 63,47 / 66,35 \\
+\midrule
+MNLI & mốc          & 0,711 / 0,352 / 0,156 & 0,541 / 0,543 / 0,671 & 79,92 / 80,56 / 80,70 \\
+     & chỉ $\Ldiv$  & 0,714 / 0,347 / 0,152 & 0,541 / 0,565 / 0,678 & 79,91 / 80,39 / 80,90 \\
+     & chỉ $\Lsimp$ & 0,781 / 0,427 / 0,212 & 0,596 / 0,562 / 0,664 & 77,60 / 79,36 / 79,76 \\
+     & $\alpha=0$   & 0,720 / 0,368 / 0,180 & 0,539 / 0,551 / 0,654 & 79,96 / 81,30 / 80,86 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Giá trị loss phụ và độ dài cột \texorpdfstring{$W$}{W}}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hinh18_viec5_gia_tri_loss}
+\caption{Giá trị $\Ldiv$ và $\Lsimp$ theo epoch. Hàng trên: $\Ldiv$ (thang log); hàng dưới: $\Lsimp$. Trung bình theo bước trong epoch, chưa nhân $\alpha$; được ghi cả khi thành phần không tham gia loss. Đường: trung bình fold; vùng mờ: min--max; MNLI: fold 1.}\label{fig:18}
+\end{figure}
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Giá trị tại epoch 1 $\to$ 2 $\to$ 3, ứng với Hình~\ref{fig:18}.}\label{tab:v5loss}
+\begin{tabularx}{\linewidth}{llCC}
+\toprule
+\textbf{Task} & \textbf{Cấu hình} & \textbf{$\Ldiv$} & \textbf{$\Lsimp$} \\
+\midrule
+CoLA & mốc          & $6{,}30\!\cdot\!10^{-2}\to3{,}27\!\cdot\!10^{-3}\to4{,}00\!\cdot\!10^{-5}$ & 0,974 $\to$ 0,938 $\to$ 0,919 \\
+     & chỉ $\Ldiv$  & $6{,}13\!\cdot\!10^{-2}\to1{,}43\!\cdot\!10^{-3}\to3{,}69\!\cdot\!10^{-5}$ & 1,000 $\to$ 1,000 $\to$ 1,000 \\
+     & chỉ $\Lsimp$ & $2{,}23\!\cdot\!10^{-1}\to2{,}45\!\cdot\!10^{-1}\to2{,}46\!\cdot\!10^{-1}$ & 0,955 $\to$ 0,892 $\to$ 0,860 \\
+     & $\alpha=0$   & $2{,}24\!\cdot\!10^{-1}\to2{,}49\!\cdot\!10^{-1}\to2{,}48\!\cdot\!10^{-1}$ & 1,000 $\to$ 1,000 $\to$ 1,000 \\
+\midrule
+MRPC & mốc          & $1{,}35\!\cdot\!10^{-1}\to7{,}65\!\cdot\!10^{-2}\to2{,}07\!\cdot\!10^{-2}$ & 0,989 $\to$ 0,974 $\to$ 0,966 \\
+     & chỉ $\Ldiv$  & $1{,}31\!\cdot\!10^{-1}\to6{,}17\!\cdot\!10^{-2}\to9{,}19\!\cdot\!10^{-3}$ & 1,000 $\to$ 1,000 $\to$ 1,000 \\
+     & chỉ $\Lsimp$ & $2{,}29\!\cdot\!10^{-1}\to2{,}71\!\cdot\!10^{-1}\to2{,}70\!\cdot\!10^{-1}$ & 0,980 $\to$ 0,952 $\to$ 0,937 \\
+     & $\alpha=0$   & $2{,}26\!\cdot\!10^{-1}\to2{,}62\!\cdot\!10^{-1}\to2{,}61\!\cdot\!10^{-1}$ & 1,000 $\to$ 1,000 $\to$ 1,000 \\
+\midrule
+RTE  & mốc          & $1{,}59\!\cdot\!10^{-1}\to1{,}14\!\cdot\!10^{-1}\to6{,}92\!\cdot\!10^{-2}$ & 0,993 $\to$ 0,982 $\to$ 0,977 \\
+     & chỉ $\Ldiv$  & $1{,}57\!\cdot\!10^{-1}\to1{,}07\!\cdot\!10^{-1}\to6{,}02\!\cdot\!10^{-2}$ & 1,000 $\to$ 1,000 $\to$ 1,000 \\
+     & chỉ $\Lsimp$ & $2{,}26\!\cdot\!10^{-1}\to2{,}61\!\cdot\!10^{-1}\to2{,}60\!\cdot\!10^{-1}$ & 0,986 $\to$ 0,967 $\to$ 0,957 \\
+     & $\alpha=0$   & $2{,}25\!\cdot\!10^{-1}\to2{,}56\!\cdot\!10^{-1}\to2{,}56\!\cdot\!10^{-1}$ & 1,000 $\to$ 1,000 $\to$ 1,000 \\
+\midrule
+MNLI & mốc          & $2{,}33\!\cdot\!10^{-2}\to1{,}01\!\cdot\!10^{-4}\to3{,}50\!\cdot\!10^{-5}$ & 0,926 $\to$ 0,834 $\to$ 0,790 \\
+     & chỉ $\Ldiv$  & $2{,}31\!\cdot\!10^{-2}\to1{,}01\!\cdot\!10^{-4}\to3{,}02\!\cdot\!10^{-5}$ & 1,000 $\to$ 1,000 $\to$ 1,000 \\
+     & chỉ $\Lsimp$ & $2{,}31\!\cdot\!10^{-1}\to2{,}69\!\cdot\!10^{-1}\to2{,}73\!\cdot\!10^{-1}$ & 0,874 $\to$ 0,710 $\to$ 0,632 \\
+     & $\alpha=0$   & $2{,}27\!\cdot\!10^{-1}\to2{,}61\!\cdot\!10^{-1}\to2{,}58\!\cdot\!10^{-1}$ & 1,000 $\to$ 1,000 $\to$ 1,000 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hinh19_viec5_do_dai_w}
+\caption{Độ dài cột $W$ của expert bật và expert tắt theo epoch. Hàng trên: trung bình $\|w_e\|$ trên expert bật; hàng dưới: trên expert tắt; đo cuối epoch. Đường: trung bình fold; vùng mờ: min--max; MNLI: fold 1.}\label{fig:19}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Trung bình $\|w_e\|$ tại epoch 1 $\to$ 2 $\to$ 3, ứng với Hình~\ref{fig:19}. Chỉ $\Ldiv$ và $\alpha=0$: 1,000 ở mọi task và epoch (MNLI chỉ $\Ldiv$, $\alpha=0$ expert bật: 1,000--1,001).}\label{tab:v5w}
+\begin{tabularx}{\linewidth}{llCC}
+\toprule
+\textbf{Task} & \textbf{Cấu hình} & \textbf{Expert bật} & \textbf{Expert tắt} \\
+\midrule
+CoLA & mốc          & 0,985 $\to$ 0,975 $\to$ 0,972 & 0,912 $\to$ 0,862 $\to$ 0,845 \\
+     & chỉ $\Lsimp$ & 0,922 $\to$ 0,877 $\to$ 0,862 & 0,913 $\to$ 0,862 $\to$ 0,845 \\
+\midrule
+MRPC & mốc          & 0,996 $\to$ 0,991 $\to$ 0,990 & 0,962 $\to$ 0,939 $\to$ 0,931 \\
+     & chỉ $\Lsimp$ & 0,966 $\to$ 0,945 $\to$ 0,937 & 0,962 $\to$ 0,939 $\to$ 0,931 \\
+\midrule
+RTE  & mốc          & 0,997 $\to$ 0,995 $\to$ 0,994 & 0,973 $\to$ 0,958 $\to$ 0,952 \\
+     & chỉ $\Lsimp$ & 0,976 $\to$ 0,962 $\to$ 0,957 & 0,973 $\to$ 0,958 $\to$ 0,952 \\
+\midrule
+MNLI & mốc          & 0,962 $\to$ 0,939 $\to$ 0,932 & 0,758 $\to$ 0,630 $\to$ 0,590 \\
+     & chỉ $\Lsimp$ & 0,792 $\to$ 0,679 $\to$ 0,643 & 0,758 $\to$ 0,630 $\to$ 0,590 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Gradient trên \texorpdfstring{$W$}{W} của từng thành phần}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hinh20_gradient_thanh_phan}
+\caption{Chuẩn gradient trên $W$ của từng thành phần loss, cấu hình mốc. Trục tung: chuẩn gradient (thang log). Trung bình theo bước trong epoch rồi trung bình 5 fold; vùng mờ: min--max giữa các fold; gate 0.}\label{fig:20}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Chuẩn gradient trên $W$, mốc, epoch 1 $\to$ 2 $\to$ 3, ứng với Hình~\ref{fig:20}. $\|\alpha\nabla\Lsimp\|=2{,}50\cdot10^{-3}$ ở mọi task và epoch.}\label{tab:v5grad}
+\begin{tabularx}{\linewidth}{lCC}
+\toprule
+\textbf{Task} & \textbf{$\|\nabla\Ltask\|$ ($\times10^{-4}$)} & \textbf{$\|\alpha\nabla\Ldiv\|$ ($\times10^{-2}$)} \\
+\midrule
+CoLA & 6,37 $\to$ 8,38 $\to$ 7,22 & 2,00 $\to$ 2,04 $\to$ 2,06 \\
+MRPC & 2,63 $\to$ 5,07 $\to$ 5,69 & 1,99 $\to$ 2,01 $\to$ 2,01 \\
+RTE  & 1,57 $\to$ 2,20 $\to$ 3,78 & 1,99 $\to$ 2,00 $\to$ 2,01 \\
+MNLI & 7,67 $\to$ 9,33 $\to$ 8,81 & 2,04 $\to$ 2,12 $\to$ 2,15 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hinh21_rho_cos}
+\caption{Tỉ số $\rho$ và cos giữa gradient task với từng thành phần loss phụ, cấu hình mốc. (a) $\rho=\|\nabla_W\Ltask\|/\|\alpha\nabla_W L_{\mathrm{aux}}\|$, trung vị; (b) $\cos(\nabla\Ltask,\nabla\Ldiv)$; (c) $\cos(\nabla\Ltask,\nabla\Lsimp)$, trục tung có hệ số $10^{-9}$. Mỗi đường là một task, trung bình 5 fold.}\label{fig:21}
+\end{figure}
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Giá trị tại epoch 1 $\to$ 2 $\to$ 3, mốc, ứng với Hình~\ref{fig:21}.}\label{tab:v5rho}
+\begin{tabularx}{\linewidth}{lCCC}
+\toprule
+\textbf{Task} & \textbf{$\rho$} & \textbf{cos(task, div) ($\times10^{-3}$)} & \textbf{cos(task, simp) ($\times10^{-10}$)} \\
+\midrule
+CoLA & 0,0282 $\to$ 0,0356 $\to$ 0,0281 & 0,468 $\to$ $-$0,530 $\to$ $-$2,15 & 5,46 $\to$ 1,14 $\to$ $-$7,09 \\
+MRPC & 0,0115 $\to$ 0,0223 $\to$ 0,0245 & 0,051 $\to$ 13,5 $\to$ 7,62 & 3,03 $\to$ $-$6,19 $\to$ $-$21,0 \\
+RTE  & 0,0064 $\to$ 0,0096 $\to$ 0,0161 & 1,14 $\to$ 6,28 $\to$ 5,10 & 39,3 $\to$ 7,88 $\to$ $-$33,0 \\
+MNLI & 0,0352 $\to$ 0,0399 $\to$ 0,0368 & 0,447 $\to$ $-$0,193 $\to$ $-$0,317 & 0,685 $\to$ 1,87 $\to$ $-$0,819 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Trung vị theo epoch 1--3 rồi trung bình fold, các cấu hình Việc 5 (MNLI: fold 1).}\label{tab:v5gradall}
+\begin{tabularx}{\linewidth}{llRRRRRR}
+\toprule
+\textbf{Task} & \textbf{Cấu hình} & \textbf{$\|\nabla\Ltask\|$} & \textbf{$\|\alpha\nabla\Ldiv\|$} & \textbf{$\|\alpha\nabla\Lsimp\|$} & \textbf{cos(task, div)} & \textbf{cos(task, simp)} & \textbf{$\rho$} \\
+\midrule
+CoLA & mốc          & $7{,}27\!\cdot\!10^{-4}$ & $2{,}04\!\cdot\!10^{-2}$ & $2{,}50\!\cdot\!10^{-3}$ & $4{,}68\!\cdot\!10^{-4}$ & $1{,}10\!\cdot\!10^{-10}$ & 0,0299 \\
+     & chỉ $\Ldiv$  & $6{,}85\!\cdot\!10^{-4}$ & $2{,}00\!\cdot\!10^{-2}$ & 0 & $1{,}34\!\cdot\!10^{-3}$ & -- & 0,0307 \\
+     & chỉ $\Lsimp$ & $1{,}00\!\cdot\!10^{-3}$ & 0 & $2{,}50\!\cdot\!10^{-3}$ & -- & $-2{,}05\!\cdot\!10^{-10}$ & 0,2961 \\
+     & $\alpha=0$   & $7{,}28\!\cdot\!10^{-4}$ & 0 & 0 & -- & -- & -- \\
+\midrule
+MRPC & mốc          & $5{,}07\!\cdot\!10^{-4}$ & $2{,}01\!\cdot\!10^{-2}$ & $2{,}50\!\cdot\!10^{-3}$ & $9{,}24\!\cdot\!10^{-3}$ & $-4{,}61\!\cdot\!10^{-10}$ & 0,0223 \\
+     & chỉ $\Ldiv$  & $5{,}65\!\cdot\!10^{-4}$ & $2{,}00\!\cdot\!10^{-2}$ & 0 & $6{,}34\!\cdot\!10^{-3}$ & -- & 0,0243 \\
+     & chỉ $\Lsimp$ & $4{,}82\!\cdot\!10^{-4}$ & 0 & $2{,}50\!\cdot\!10^{-3}$ & -- & $7{,}41\!\cdot\!10^{-10}$ & 0,1727 \\
+     & $\alpha=0$   & $4{,}88\!\cdot\!10^{-4}$ & 0 & 0 & -- & -- & -- \\
+\midrule
+RTE  & mốc          & $2{,}41\!\cdot\!10^{-4}$ & $2{,}00\!\cdot\!10^{-2}$ & $2{,}50\!\cdot\!10^{-3}$ & $4{,}39\!\cdot\!10^{-3}$ & $-1{,}94\!\cdot\!10^{-11}$ & 0,0104 \\
+     & chỉ $\Ldiv$  & $2{,}92\!\cdot\!10^{-4}$ & $2{,}00\!\cdot\!10^{-2}$ & 0 & $4{,}77\!\cdot\!10^{-3}$ & -- & 0,0112 \\
+     & chỉ $\Lsimp$ & $2{,}70\!\cdot\!10^{-4}$ & 0 & $2{,}50\!\cdot\!10^{-3}$ & -- & $7{,}08\!\cdot\!10^{-10}$ & 0,0953 \\
+     & $\alpha=0$   & $3{,}48\!\cdot\!10^{-4}$ & 0 & 0 & -- & -- & -- \\
+\midrule
+MNLI & mốc          & $8{,}15\!\cdot\!10^{-4}$ & $2{,}12\!\cdot\!10^{-2}$ & $2{,}50\!\cdot\!10^{-3}$ & $-1{,}43\!\cdot\!10^{-4}$ & $4{,}27\!\cdot\!10^{-10}$ & 0,0349 \\
+     & chỉ $\Ldiv$  & $7{,}82\!\cdot\!10^{-4}$ & $2{,}00\!\cdot\!10^{-2}$ & 0 & $1{,}32\!\cdot\!10^{-3}$ & -- & 0,0348 \\
+     & chỉ $\Lsimp$ & $1{,}27\!\cdot\!10^{-3}$ & 0 & $2{,}50\!\cdot\!10^{-3}$ & -- & $-1{,}36\!\cdot\!10^{-10}$ & 0,4731 \\
+     & $\alpha=0$   & $8{,}59\!\cdot\!10^{-4}$ & 0 & 0 & -- & -- & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================
+\section{Tổng hợp và so sánh}
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Holdout $\times100$ của mọi cấu hình chạy đầy đủ (CoLA, MRPC, RTE: 5 fold; MNLI: fold 1).}\label{tab:tonghop}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.1cm}RRRRR}
+\toprule
+\textbf{Cấu hình} & \textbf{CoLA MCC} & \textbf{MRPC (Acc+F1)/2} & \textbf{RTE Acc} & \textbf{MNLI-m} & \textbf{MNLI-mm} \\
+\midrule
+Mốc                    & 61,42\tpm 1,29 & 84,86\tpm 0,70 & 65,49\tpm 1,67 & 79,92 & 81,34 \\
+Best-of-K (Việc 2)     & 61,06\tpm 2,42 & 85,00\tpm 0,68 & 64,91\tpm 1,18 & 80,02 & -- \\
+Đóng băng router       & 62,18\tpm 1,66 & 81,67\tpm 4,82 & 64,19\tpm 4,15 & 79,23 & 80,63 \\
+Dense (không MoE)      & 62,13\tpm 1,82 & 83,49\tpm 2,85 & 63,18\tpm 5,19 & 80,06 & 81,18 \\
+$\alpha=0$             & 61,46\tpm 1,86 & 85,29\tpm 0,45 & 65,78\tpm 2,81 & 79,96 & 80,42 \\
+$\alpha=2\cdot10^{-4}$ & -- & 84,74\tpm 0,57 & -- & 78,49 & 79,39 \\
+$\alpha=0{,}1$         & 62,01\tpm 1,24 & -- & 65,49\tpm 4,99 & 79,61 & 80,58 \\
+lr router $10^{-4}$    & -- & 84,37\tpm 1,42 & -- & -- & -- \\
+lr router $10^{-3}$    & -- & -- & 65,34\tpm 3,81 & -- & -- \\
+Chỉ $\Ldiv$            & 61,52\tpm 2,95 & 83,96\tpm 1,50 & 62,74\tpm 3,92 & 79,91 & 80,52 \\
+Chỉ $\Lsimp$           & 60,72\tpm 2,88 & 84,25\tpm 0,82 & 65,20\tpm 2,46 & 79,36 & 80,00 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{$\Delta$ holdout trung bình so với mốc ($\times100$), ứng với Hình~\ref{fig:22}.}\label{tab:delta}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.6cm}RRRR}
+\toprule
+\textbf{Cấu hình} & \textbf{CoLA} & \textbf{MRPC} & \textbf{RTE} & \textbf{MNLI (n = 1)} \\
+\midrule
+Đóng băng router       & +0,76 & $-$3,19 & $-$1,30 & $-$0,69 \\
+Dense                  & +0,71 & $-$1,37 & $-$2,31 & +0,14 \\
+$\alpha=0$             & +0,05 & +0,43 & +0,29 & +0,04 \\
+$\alpha=2\cdot10^{-4}$ & -- & $-$0,12 & -- & $-$1,43 \\
+$\alpha=0{,}1$         & +0,60 & -- & 0,00 & $-$0,31 \\
+lr router $10^{-4}$    & -- & $-$0,49 & -- & -- \\
+lr router $10^{-3}$    & -- & -- & $-$0,14 & -- \\
+Chỉ $\Ldiv$            & +0,11 & $-$0,90 & $-$2,74 & $-$0,01 \\
+Chỉ $\Lsimp$           & $-$0,69 & $-$0,61 & $-$0,29 & $-$0,56 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\linewidth]{hinh22_tong_hop_delta}
+\caption{$\Delta$ holdout trung bình so với mốc của mọi cấu hình chạy đầy đủ. Hàng: cấu hình; cột: task. Số trong ô: $\Delta$ holdout ($\times100$); xanh: $\Delta>0$; đỏ: $\Delta<0$; ô xám: không chạy. CoLA, MRPC, RTE: n = 5; MNLI: n = 1.}\label{fig:22}
+\end{figure}
+
+\begin{itemize}
+\item Số ô $\Delta>0$ / $\Delta<0$ trên CoLA, MRPC, RTE (Bảng~\ref{tab:delta}): đóng băng router 1/2; dense 1/2; $\alpha=0$ 3/0; $\alpha=0{,}1$ 1/0 (RTE: 0,00); chỉ $\Ldiv$ 1/2; chỉ $\Lsimp$ 0/3.
+\item Không cấu hình nào có p < 0,0625 (giá trị nhỏ nhất có thể với 5 fold); MRPC đóng băng router đạt p = 0,0625 (0/5 fold $\Delta>0$).
+\item Cấu hình được chọn theo val loss (Bảng~\ref{tab:v4chon}): CoLA, RTE $\alpha=0{,}1$; MRPC, MNLI $\alpha=0$.
+\end{itemize}
+
+\begin{table}[H]
+\centering\small
+\caption{Thời gian và VRAM đo được (run \texttt{\_r2}, L4). Tổng thời gian train 160 lượt: 21,5 giờ.}\label{tab:thoigian}
+\begin{tabularx}{\linewidth}{llLRRR}
+\toprule
+\textbf{Task} & \textbf{Tầng} & \textbf{Mô hình} & \textbf{Số lượt} & \textbf{Phút/lượt} & \textbf{VRAM đỉnh (GiB)} \\
+\midrule
+CoLA & full   & Dense & 5  & 3,0  & 7,3 \\
+     & full   & MoE   & 30 & 5,4  & 10,4 \\
+     & screen & MoE   & 7  & 2,0  & 10,4 \\
+\midrule
+MRPC & full   & Dense & 5  & 2,1  & 10,2 \\
+     & full   & MoE   & 35 & 5,1  & 14,4 \\
+     & screen & MoE   & 7  & 2,0  & 14,2 \\
+\midrule
+RTE  & full   & Dense & 5  & 1,6  & 10,9 \\
+     & full   & MoE   & 35 & 3,9  & 15,4 \\
+     & screen & MoE   & 7  & 1,4  & 15,4 \\
+\midrule
+MNLI & full   & Dense & 1  & 16,0 & 10,9 \\
+     & full   & MoE   & 16 & 39,1 & 15,4 \\
+     & screen & MoE   & 7  & 14,4 & 15,4 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}
