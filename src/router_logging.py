@@ -64,6 +64,8 @@ def expert_divergence(experts, mask, init):
     ref = math.sqrt(sum(float(t.float().square().sum()) for t in init.values()))
     active = [int(e) for e in torch.nonzero(mask.cpu() > 0.5, as_tuple=False).view(-1).tolist()]
     tensors = {n: getattr(experts, n).detach() for n in EXPERT_TENSORS}
+    # Bản chụp lúc khởi tạo có thể nằm ở CPU (chụp trước khi accelerator đưa model lên GPU).
+    init = {n: t.to(tensors[n].device) for n, t in init.items()}
 
     def dist(x_of, y_of):
         return math.sqrt(sum(float((x_of(n).float() - y_of(n).float()).square().sum())
@@ -366,6 +368,11 @@ class RouterMonitor:
                 entry['grad'] = {'steps': 0, 'skipped_nonfinite': acc['skipped']}
             if layer in self.expert_init:
                 experts, init = self.expert_init[layer]
+                device = getattr(experts, EXPERT_TENSORS[0]).device
+                if any(t.device != device for t in init.values()):
+                    # Chuyển một lần rồi giữ lại, khỏi chép CPU -> GPU mỗi epoch.
+                    init = {n: t.to(device) for n, t in init.items()}
+                    self.expert_init[layer] = (experts, init)
                 entry['experts'] = expert_divergence(experts, gate.experts_mask.detach(), init)
             if self.captured[layer]:
                 self._write_capture(layer, epoch)

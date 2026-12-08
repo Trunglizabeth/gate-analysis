@@ -125,6 +125,9 @@ def collect(roots):
             if ident is None:
                 continue
             task, fold, gate, group, stage = ident
+            # Bỏ lượt chạy thử (*_smoke) và lượt dở dang (thư mục fold chưa có result.json).
+            if stage.endswith('_smoke') or not (hist.parent.parent / 'result.json').exists():
+                continue
             exp = cfg['experiment']
             layer = int(exp['moe_layers'][0])
             history = rs.read_history(hist)

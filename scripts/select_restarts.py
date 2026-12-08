@@ -133,6 +133,16 @@ def cmd_screen(opt, cfg):
     print('Đã ghi', out_dir / 'full_plan.json')
 
 
+def k_for(spec, task, default):
+    # spec: None (lấy cả info['top']), '3' (mọi task), hoặc 'cola=2,mrpc=2,mnli=1' (task không nêu: lấy cả).
+    if not spec:
+        return default
+    if '=' not in spec:
+        return int(spec)
+    pairs = dict(item.split('=') for item in spec.split(',') if item)
+    return int(pairs[task]) if task in pairs else default
+
+
 def cmd_full(opt, cfg):
     exp = cfg['experiment']
     plan = json.loads((Path(opt.run_dir) / 'restarts' / 'full_plan.json').read_text())
@@ -141,35 +151,39 @@ def cmd_full(opt, cfg):
     lr, layer, md = exp['learning_rate'], int(exp['moe_layers'][0]), exp['early_stopping_min_delta']
     per_fold, summary = [], {}
     for task, info in plan['tasks'].items():
+        # Chỉ lấy đúng K gate đã train ở tầng 2 (notebook cắt info['top'][:K] theo task).
+        top = info['top'][:k_for(opt.k, task, len(info['top']))]
         chosen_scores, gate0_scores, cand_means = [], [], []
         for fold in range(1, exp['n_splits'] + 1):
             cands = [dict(r, source='full') for r in results if r['task'] == task and r['fold'] == fold]
             if not any(c['gate_seed'] == 0 for c in cands):
-                base = baseline_summary(opt.run_dir, opt.seed, task, fold, lr, epochs, md, layer)
+                # Baseline Cell 13 (10 epoch, dừng sớm) có lịch lr khác tầng 2 (3 epoch) nên notebook tắt nhánh này.
+                base = (baseline_summary(opt.run_dir, opt.seed, task, fold, lr, epochs, md, layer)
+                        if opt.reuse_baseline else None)
                 if base is not None:
                     cands.append(base)   # gate 0 từ baseline, cắt về cùng số epoch với tầng 2
             gate0 = next((c for c in cands if c['gate_seed'] == 0), None)
-            missing = [g for g in set(info['top']) | {0} if g not in {c['gate_seed'] for c in cands}]
+            missing = [g for g in set(top) | {0} if g not in {c['gate_seed'] for c in cands}]
             if missing:
                 print(f'{task} fold {fold}: thiếu gate seed {missing}, bỏ qua fold này.')
                 continue
-            pool = [c for c in cands if c['gate_seed'] in info['top']]
+            pool = [c for c in cands if c['gate_seed'] in top]
             best = rs.best_of(pool)
             for c in cands:
-                per_fold.append({**flat(c), 'in_top_k': c['gate_seed'] in info['top'],
+                per_fold.append({**flat(c), 'in_top_k': c['gate_seed'] in top,
                                  'chosen': c is best, 'primary_holdout': rs.primary_score(task, c['holdout'])})
             chosen_scores.append(rs.primary_score(task, best['holdout']))
             cand_means.append(sum(rs.primary_score(task, c['holdout']) for c in pool) / len(pool))
             gate0_scores.append(rs.primary_score(task, gate0['holdout']))
         if chosen_scores:
-            summary[task] = {'folds': len(chosen_scores), 'epochs_cap': epochs,
+            summary[task] = {'folds': len(chosen_scores), 'epochs_cap': epochs, 'top_k': top,
                              'best_of_k_holdout': rs.spread(chosen_scores),
                              'mean_over_top_k_holdout': rs.spread(cand_means),
                              'gate0_holdout': rs.spread(gate0_scores) if gate0_scores else None,
                              'note': 'top K chọn trên fold 1; fold 2–5 dùng lại phần val của fold 1 trong train'}
             g0 = summary[task]['gate0_holdout']
             g0_text = 'n/a' if not g0 else '{:.2f}'.format(100 * g0['mean'])
-            print(f"{task}: best-of-{len(info['top'])} {100 * summary[task]['best_of_k_holdout']['mean']:.2f} | "
+            print(f"{task}: best-of-{len(top)} {100 * summary[task]['best_of_k_holdout']['mean']:.2f} | "
                   f"trung bình top K {100 * summary[task]['mean_over_top_k_holdout']['mean']:.2f} | "
                   f"gate 0 {g0_text}")
     out = Path(opt.run_dir) / 'restarts'
@@ -188,7 +202,11 @@ def main():
         if name == 'screen':
             s.add_argument('--k', type=int, default=3)
             s.add_argument('--screen0', default=None)
-            s.add_argument('--no_reuse_baseline', dest='reuse_baseline', action='store_false')
+        else:
+            s.add_argument('--k', default=None,
+                           help="K gate đã train ở tầng 2: '2' hoặc 'cola=2,mrpc=2,rte=2,mnli=1'; mặc định cả top")
+        s.add_argument('--no_reuse_baseline', dest='reuse_baseline', action='store_false',
+                       help='không lấy log baseline Cell 13 thay cho gate 0')
     opt = p.parse_args()
     cfg = json.loads((Path(opt.run_dir) / 'run_config.json').read_text())
     (cmd_screen if opt.cmd == 'screen' else cmd_full)(opt, cfg)

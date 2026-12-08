@@ -108,11 +108,21 @@ def cmd(opt):
         if opt.select:
             group = [REFERENCE] + [g for g in opt.select.split(',') if g]
             cands = {g: summary[task][g] for g in group if g in summary[task]}
-            full = {g: c for g, c in cands.items() if c['n_folds'] == max(c['n_folds'] for c in cands.values())}
+            # So trên cùng tập fold. MNLI: biến thể chỉ chạy fold 1 còn reference có 5 fold, nên lấy tập fold của biến
+            # thể chạy nhiều fold nhất; ứng viên thiếu fold trong tập đó (chưa chạy xong) thì chưa được xét.
+            folds_of = {g: {x['fold'] for x in data[g] if x['task'] == task} for g in cands}
+            others = [folds_of[g] for g in cands if g != REFERENCE]
+            common = max(others, key=len) if others else folds_of.get(REFERENCE, set())
+            full = {g: describe([x for x in data[g] if x['fold'] in common], task)
+                    for g in cands if common and common <= folds_of[g]}
+            if not full:
+                continue
             best = min(full, key=lambda g: full[g]['val_loss']['mean'])
-            summary[task]['_selection'] = {'group': group, 'considered': sorted(full), 'chosen_by_val_loss': best,
+            summary[task]['_selection'] = {'group': group, 'considered': sorted(full), 'folds': sorted(common),
+                                           'not_complete': sorted(set(cands) - set(full)),
+                                           'chosen_by_val_loss': best,
                                            'chosen_holdout_primary': full[best]['holdout_primary']['mean'],
-                                           'reference_holdout_primary': (summary[task].get(REFERENCE) or {}).get(
+                                           'reference_holdout_primary': (full.get(REFERENCE) or {}).get(
                                                'holdout_primary', {}).get('mean')}
     out = Path(opt.run_dir) / 'variants'
     out.mkdir(parents=True, exist_ok=True)
